@@ -1,0 +1,19 @@
+{
+  "name": "紅果日劇記憶劇場 — JLPT N1–N5 單字×文法×敬語",
+  "short_name": "紅果日劇JLPT",
+  "description": "結合紅果微短劇、雙軌 FSRS 間隔重複與敬語特訓的 JLPT N1–N5 單字文法同步記憶遊戲",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#131114",
+  "theme_color": "#d93829",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

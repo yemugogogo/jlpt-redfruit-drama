@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="42" fill="#181416"/>
+  <rect x="14" y="14" width="164" height="164" rx="32" fill="none" stroke="#d93829" stroke-width="6"/>
+  <circle cx="96" cy="78" r="34" fill="#d93829"/>
+  <polygon points="86,62 86,94 114,78" fill="#faf7f2"/>
+  <text x="96" y="148" text-anchor="middle" fill="#faf7f2" font-family="sans-serif" font-weight="800" font-size="28" letter-spacing="2">紅果JLPT</text>
+</svg>

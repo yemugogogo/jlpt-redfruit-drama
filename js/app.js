@@ -1,0 +1,1503 @@
+/* 紅果日劇記憶劇場 — 主程式控制器 */
+(() => {
+  const FSRS = window.AkamiFSRS;
+  const Store = window.AkamiStorage;
+  const Speech = window.AkamiSpeech;
+  const CSV = window.AkamiCSV;
+
+  let state = Store.loadState();
+  let activeTab = 'drama'; // 'drama' | 'blitz' | 'forge' | 'studio'
+  let dramaFilter = state.levelFilter || 'N1-N3';
+
+  // 進行中的劇場狀態
+  let dramaRun = null; // { ep, sceneIdx, step: 0|1|2, hintLevel: 0..3, mistakes: 0, slotOrder: ['vocab','grammar'], filled: {}, recapMode: false, recapIdx: 0, recapScore: 0, sceneStart: ts }
+  // 進行中的閃擊狀態
+  let blitzRun = null; // { modeSeconds, filter, timeLeft, timerId, score, combo, total, current, answered, startedAt }
+  // 進行中的構文鍊金台狀態
+  let forgeRun = null; // { queue, retryQueue, idx, step, hintLevel, mistakes, totalOriginal, inRetry, done, score, currentStart }
+  let importedCache = [];
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+
+  function getAllEpisodes() {
+    return [...(window.AKAMI_EPISODES || []), ...(state.customEpisodes || [])];
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function showToast(msg) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function ensureCard(track, item) {
+    const key = `${track === 'vocab' ? 'v' : 'g'}:${item.id}`;
+    if (!state.cards[key]) {
+      state.cards[key] = FSRS.createCard(item.id, track, {
+        level: item.level,
+        isKeigo: item.isKeigo,
+        label: track === 'vocab' ? `${item.word}（${item.reading}）` : item.pattern,
+        meaning: item.meaning
+      });
+    }
+    return { key, card: state.cards[key] };
+  }
+
+  function recordFSRS(track, item, rating) {
+    const { key, card } = ensureCard(track, item);
+    state.cards[key] = FSRS.review(card, rating);
+    Store.saveState(state);
+    return state.cards[key];
+  }
+
+  function getStatsSummary() {
+    const allEps = getAllEpisodes();
+    const vocabMap = new Map();
+    const grammarMap = new Map();
+    allEps.forEach((ep) => {
+      ep.scenes.forEach((s) => {
+        vocabMap.set(s.vocab.id, s.vocab);
+        grammarMap.set(s.grammar.id, s.grammar);
+      });
+    });
+
+    const now = Date.now();
+    let vLearned = 0, vMastered = 0, gLearned = 0, gMastered = 0, kLearned = 0, kTotal = 0, dueCount = 0;
+
+    vocabMap.forEach((v, id) => {
+      if (v.isKeigo) kTotal++;
+      const c = state.cards[`v:${id}`];
+      if (c && c.reps > 0) {
+        vLearned++;
+        if (v.isKeigo) kLearned++;
+        if (FSRS.stageOf(c) === 'mastered') vMastered++;
+        if (c.due <= now) dueCount++;
+      }
+    });
+    grammarMap.forEach((g, id) => {
+      if (g.isKeigo) kTotal++;
+      const c = state.cards[`g:${id}`];
+      if (c && c.reps > 0) {
+        gLearned++;
+        if (g.isKeigo) kLearned++;
+        if (FSRS.stageOf(c) === 'mastered') gMastered++;
+        if (c.due <= now) dueCount++;
+      }
+    });
+
+    const today = state.daily[Store.todayStr()] || { reviews: 0, seconds: 0, dramas: 0 };
+    return {
+      vTotal: vocabMap.size,
+      vLearned,
+      vMastered,
+      gTotal: grammarMap.size,
+      gLearned,
+      gMastered,
+      kTotal,
+      kLearned,
+      dueCount,
+      todayReviews: today.reviews,
+      todayMins: Math.max(0, Math.round(today.seconds / 60)),
+      streak: state.streak.count || 0
+    };
+  }
+
+  function applyBodyPrefs() {
+    document.body.classList.toggle('light', state.theme === 'light');
+    document.body.classList.toggle('hide-furigana', !state.showFurigana);
+  }
+
+  /* ===================== 主畫面渲染 ===================== */
+  function render() {
+    applyBodyPrefs();
+    const stats = getStatsSummary();
+    const root = $('#app');
+
+    root.innerHTML = `
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">紅果</div>
+          <div>
+            <h1 class="brand-title">紅果日劇記憶劇場</h1>
+            <div class="brand-sub">JLPT N1–N5 單字 × 文法 × 敬語｜雙軌 FSRS 記憶引擎</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn ${state.showFurigana ? 'active' : ''}" id="btn-furigana" title="開關假名注音（關閉可練漢字讀音）">
+            ${state.showFurigana ? 'あ 假名開' : '漢 假名關'}
+          </button>
+          <button class="icon-btn ${state.autoSpeak ? 'active' : ''}" id="btn-speak-toggle" title="自動日文朗讀">
+            ${state.autoSpeak ? '🔊 朗讀開' : '🔇 靜音'}
+          </button>
+          <button class="icon-btn" id="btn-theme" title="切換深淺色主題">
+            ${state.theme === 'light' ? '🌙' : '☀️'}
+          </button>
+        </div>
+      </header>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab ${activeTab === 'drama' ? 'active' : ''}" data-tab="drama">🎬 紅果微劇場</button>
+        <button class="nav-tab ${activeTab === 'blitz' ? 'active' : ''}" data-tab="blitz">⚡ 5秒閃擊</button>
+        <button class="nav-tab ${activeTab === 'forge' ? 'active' : ''}" data-tab="forge">🔨 構文鍊金台</button>
+        <button class="nav-tab ${activeTab === 'studio' ? 'active' : ''}" data-tab="studio">📊 雙軌進度與擴充</button>
+      </nav>
+
+      <section class="quick-strip">
+        <div class="mini-stat">
+          <div class="mini-stat-label">今日檢索次數</div>
+          <div class="mini-stat-val">${stats.todayReviews} <span style="font-size:12px;color:var(--muted)">次</span></div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">單字 × 文法已啟動</div>
+          <div class="mini-stat-val">${stats.vLearned}<span style="font-size:12px;color:var(--muted)">/${stats.vTotal}</span> · ${stats.gLearned}<span style="font-size:12px;color:var(--muted)">/${stats.gTotal}</span></div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">🙇 敬語專精</div>
+          <div class="mini-stat-val" style="color:var(--keigo)">${stats.kLearned}<span style="font-size:12px;color:var(--muted)">/${stats.kTotal}</span></div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">到期複習 / 連勝</div>
+          <div class="mini-stat-val">${stats.dueCount} <span style="font-size:12px;color:var(--muted)">項 · 🔥${stats.streak}天</span></div>
+        </div>
+      </section>
+
+      <main id="view-container"></main>
+    `;
+
+    $('#btn-furigana').onclick = () => {
+      state.showFurigana = !state.showFurigana;
+      Store.saveState(state);
+      applyBodyPrefs();
+      render();
+      showToast(state.showFurigana ? '已顯示振假名注音' : '已隱藏假名：漢字讀音強化模式');
+    };
+    $('#btn-speak-toggle').onclick = () => {
+      state.autoSpeak = !state.autoSpeak;
+      if (!state.autoSpeak) Speech.stop();
+      Store.saveState(state);
+      render();
+    };
+    $('#btn-theme').onclick = () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      Store.saveState(state);
+      render();
+    };
+    root.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.onclick = () => {
+        if (blitzRun && blitzRun.timerId) clearInterval(blitzRun.timerId);
+        activeTab = btn.dataset.tab;
+        render();
+      };
+    });
+
+    const container = $('#view-container');
+    if (activeTab === 'drama') renderDramaTab(container);
+    else if (activeTab === 'blitz') renderBlitzTab(container);
+    else if (activeTab === 'forge') renderForgeTab(container);
+    else renderStudioTab(container);
+  }
+
+  /* ===================== TAB 1: 紅果微劇場 ===================== */
+  function renderDramaTab(container) {
+    if (dramaRun) {
+      renderDramaPlayer(container);
+      return;
+    }
+
+    const filters = [
+      { id: 'N1-N3', label: '🔥 N1–N3 主力' },
+      { id: 'ALL', label: '全部 N1–N5' },
+      { id: 'KEIGO', label: '🙇 敬語專區', keigo: true },
+      { id: 'N1', label: 'N1' },
+      { id: 'N2', label: 'N2' },
+      { id: 'N3', label: 'N3' },
+      { id: 'N4', label: 'N4' },
+      { id: 'N5', label: 'N5' }
+    ];
+
+    const eps = getAllEpisodes().filter((ep) => {
+      if (dramaFilter === 'ALL') return true;
+      if (dramaFilter === 'N1-N3') return ['N1', 'N2', 'N3'].includes(ep.level);
+      if (dramaFilter === 'KEIGO') return ep.hasKeigo;
+      return ep.level === dramaFilter;
+    });
+
+    container.innerHTML = `
+      <div class="filter-row">
+        ${filters.map((f) => `
+          <button class="chip ${f.keigo ? 'keigo-chip' : ''} ${dramaFilter === f.id ? 'active' : ''}" data-filter="${f.id}">${f.label}</button>
+        `).join('')}
+      </div>
+
+      <div class="episode-grid">
+        ${eps.map((ep) => {
+          const prog = state.episodeProgress[ep.id] || { sceneIndex: 0, completed: false };
+          const pct = prog.completed ? 100 : Math.round((prog.sceneIndex / ep.scenes.length) * 100);
+          return `
+            <article class="ep-card" data-genre="${ep.genre}" data-ep="${ep.id}">
+              <div class="ep-badges">
+                <span class="badge badge-level">${ep.number} · ${ep.level}</span>
+                ${ep.hasKeigo ? '<span class="badge badge-keigo">🙇 含敬語</span>' : ''}
+                <span class="badge badge-genre">${ep.genreLabel}</span>
+                ${prog.completed ? '<span class="badge badge-done">✓ 已追完</span>' : ''}
+              </div>
+              <h2 class="ep-title">${escapeHtml(ep.title)}</h2>
+              <p class="ep-hook">${escapeHtml(ep.hook)}</p>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <div class="ep-meta">
+                <span>⏱ ${ep.duration}（${ep.scenes.length} 幕＋閃回）</span>
+                <strong style="color:var(--scarlet)">${prog.completed ? '重溫名場面 →' : prog.sceneIndex > 0 ? `續追第 ${prog.sceneIndex + 1} 幕 →` : '立即開追 →'}</strong>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    container.querySelectorAll('.chip').forEach((btn) => {
+      btn.onclick = () => {
+        dramaFilter = btn.dataset.filter;
+        state.levelFilter = dramaFilter;
+        Store.saveState(state);
+        renderDramaTab(container);
+      };
+    });
+
+    container.querySelectorAll('.ep-card').forEach((card) => {
+      card.onclick = () => startEpisode(card.dataset.ep);
+    });
+  }
+
+  function startEpisode(epId, restart = false) {
+    const ep = getAllEpisodes().find((e) => e.id === epId);
+    if (!ep) return;
+    const saved = state.episodeProgress[epId];
+    const startIdx = (!restart && saved && !saved.completed && saved.sceneIndex < ep.scenes.length) ? saved.sceneIndex : 0;
+    dramaRun = createSceneState(ep, startIdx);
+    render();
+  }
+
+  function createSceneState(ep, sceneIdx) {
+    const scene = ep.scenes[sceneIdx];
+    const slotOrder = scene.swapOrder ? ['grammar', 'vocab'] : ['vocab', 'grammar'];
+    return {
+      ep,
+      sceneIdx,
+      step: 0, // 0: 填第1槽, 1: 填第2槽, 2: 完成解析
+      hintLevel: 0,
+      mistakes: 0,
+      slotOrder,
+      filled: {},
+      ngMsg: '',
+      recapMode: false,
+      recapIdx: 0,
+      recapScore: 0,
+      recapAnswered: false,
+      recapSelected: null,
+      finished: false,
+      sceneStart: Date.now(),
+      choicesCache: {
+        vocab: shuffle([scene.vocab.answer, ...scene.vocab.distractors]),
+        grammar: shuffle([scene.grammar.answer, ...scene.grammar.distractors])
+      }
+    };
+  }
+
+  function renderDramaPlayer(container) {
+    const run = dramaRun;
+    const ep = run.ep;
+
+    // 結算＋懸念斷章畫面
+    if (run.finished) {
+      const nextEp = getAllEpisodes().find((e) => e.id !== ep.id && !(state.episodeProgress[e.id]?.completed));
+      container.innerHTML = `
+        <div class="theater-wrap">
+          <div class="stage-card genre-${ep.genre}">
+            <div class="ep-badges" style="margin-bottom:10px">
+              <span class="badge badge-done">🎬 本集追完！</span>
+              <span class="badge badge-level">${ep.number} · ${ep.level}</span>
+              ${ep.hasKeigo ? '<span class="badge badge-keigo">🙇 敬語解鎖</span>' : ''}
+            </div>
+            <h2 style="margin:0 0 8px;font-size:20px">${escapeHtml(ep.title)}</h2>
+            <p style="margin:0;color:var(--muted);font-size:14px">
+              名場面閃回快考得分：<strong>${run.recapScore} / ${ep.recap.length}</strong> ｜ 單字與文法已同步寫入雙軌 FSRS 排程！
+            </p>
+            <div class="cliffhanger-box">
+              <div style="font-size:12px;font-weight:800;color:var(--scarlet);margin-bottom:4px">🔥 下集預告・懸念卡點（Cliffhanger）</div>
+              <div style="font-size:15px;font-weight:700;line-height:1.6">${escapeHtml(ep.cliffhanger)}</div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              ${nextEp ? `<button class="primary-btn" id="btn-next-ep">▶ 續追下一部：${escapeHtml(nextEp.number)}（${nextEp.level} ${nextEp.genreLabel}）</button>` : ''}
+              <button class="secondary-btn" id="btn-replay-ep" style="flex:1">↺ 再刷一次本集</button>
+              <button class="secondary-btn" id="btn-back-list" style="flex:1">← 返回片單</button>
+            </div>
+          </div>
+        </div>
+      `;
+      if (nextEp) $('#btn-next-ep').onclick = () => startEpisode(nextEp.id, true);
+      $('#btn-replay-ep').onclick = () => startEpisode(ep.id, true);
+      $('#btn-back-list').onclick = () => { dramaRun = null; render(); };
+      return;
+    }
+
+    // 集末 20 秒閃回快考
+    if (run.recapMode) {
+      const rq = ep.recap[run.recapIdx];
+      if (!run._recapOpts || run._recapOptsIdx !== run.recapIdx) {
+        run._recapOpts = shuffle(rq.options);
+        run._recapOptsIdx = run.recapIdx;
+      }
+      container.innerHTML = `
+        <div class="theater-wrap">
+          <div class="theater-header">
+            <button class="secondary-btn" id="btn-exit-drama">← 返回片單</button>
+            <span class="badge badge-level">⚡ 集末 20 秒名場面閃回 ${run.recapIdx + 1}/${ep.recap.length}</span>
+          </div>
+          <div class="stage-card genre-${ep.genre}">
+            <div style="font-size:12px;color:var(--gold);font-weight:800;margin-bottom:6px">記憶固化（Intra-Session Retrieval）</div>
+            <h3 style="margin:0 0 14px;font-size:17px;line-height:1.5">${escapeHtml(rq.q)}</h3>
+            <div class="choices-grid" style="grid-template-columns:1fr">
+              ${run._recapOpts.map((opt, idx) => {
+                let cls = '';
+                if (run.recapAnswered) {
+                  if (opt === rq.answer) cls = 'correct';
+                  else if (opt === run.recapSelected) cls = 'wrong';
+                }
+                return `
+                  <button class="choice-btn ${cls}" data-ropt="${escapeHtml(opt)}" ${run.recapAnswered ? 'disabled' : ''}>
+                    <span class="choice-key">${idx + 1}</span>
+                    <span>${escapeHtml(opt)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${run.recapAnswered ? `
+              <div class="breakdown-card">
+                <strong>${run.recapSelected === rq.answer ? '✅ 記憶鎖定成功！' : '💡 趁熱再記一次：'}</strong>
+                <div style="font-size:13px;margin-top:4px;color:var(--muted)">${escapeHtml(rq.explain)}</div>
+                <button class="primary-btn" id="btn-recap-next" style="margin-top:12px">
+                  ${run.recapIdx + 1 < ep.recap.length ? '下一題閃回 →' : '解鎖本集懸念斷章 🔥'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      $('#btn-exit-drama').onclick = () => { dramaRun = null; render(); };
+      container.querySelectorAll('[data-ropt]').forEach((btn) => {
+        btn.onclick = () => {
+          const picked = btn.dataset.ropt;
+          run.recapAnswered = true;
+          run.recapSelected = picked;
+          if (picked === rq.answer) run.recapScore += 1;
+          Store.bumpDaily(state, { reviews: 1, seconds: 6 });
+          Store.saveState(state);
+          renderDramaPlayer(container);
+        };
+      });
+      const nextBtn = $('#btn-recap-next');
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          if (run.recapIdx + 1 < ep.recap.length) {
+            run.recapIdx += 1;
+            run.recapAnswered = false;
+            run.recapSelected = null;
+            renderDramaPlayer(container);
+          } else {
+            run.finished = true;
+            state.episodeProgress[ep.id] = { sceneIndex: ep.scenes.length, completed: true, bestRecall: run.recapScore };
+            Store.bumpDaily(state, { dramas: 1 });
+            Store.saveState(state);
+            render();
+          }
+        };
+      }
+      return;
+    }
+
+    // 單幕演出與雙槽解碼
+    const scene = ep.scenes[run.sceneIdx];
+    const currentTrack = run.step < 2 ? run.slotOrder[run.step] : null;
+    const firstTrack = run.slotOrder[0];
+    const secondTrack = run.slotOrder[1];
+
+    function renderSlot(track) {
+      const isFilled = Boolean(run.filled[track]);
+      const isActive = currentTrack === track;
+      const label = track === 'vocab' ? '① 單字／活用' : (scene.grammar.isKeigo ? '② 敬語／文法' : '② 文法骨幹');
+      const cls = isFilled
+        ? (track === 'vocab' ? 'filled-vocab' : 'filled-grammar')
+        : (track === 'vocab' ? 'slot-vocab' : 'slot-grammar') + (isActive ? ' active-slot' : '');
+      return `<span class="slot-pill ${cls}">${isFilled ? escapeHtml(run.filled[track]) : label}</span>`;
+    }
+
+    const hintTexts = [];
+    if (currentTrack === 'vocab') {
+      if (run.hintLevel >= 1) hintTexts.push(`讀音／詞性：<strong>${escapeHtml(scene.vocab.reading)}</strong>（${escapeHtml(scene.vocab.pos)}）`);
+      if (run.hintLevel >= 2) hintTexts.push(`活用提示：${escapeHtml(scene.vocab.conjHint)}`);
+      if (run.hintLevel >= 3) hintTexts.push(`中文意思：<strong>${escapeHtml(scene.vocab.meaning)}</strong>`);
+    } else if (currentTrack === 'grammar') {
+      if (run.hintLevel >= 1) hintTexts.push(`文法家族：<strong>${escapeHtml(scene.grammar.family)}</strong>（${scene.grammar.level}${scene.grammar.isKeigo ? '・敬語' : ''}）`);
+      if (run.hintLevel >= 2) hintTexts.push(`接續公式：<code>${escapeHtml(scene.grammar.connection)}</code>`);
+      if (run.hintLevel >= 3) hintTexts.push(`中文語氣：<strong>${escapeHtml(scene.grammar.meaning)}</strong>`);
+    }
+
+    const choices = currentTrack ? run.choicesCache[currentTrack] : [];
+
+    container.innerHTML = `
+      <div class="theater-wrap">
+        <div class="theater-header">
+          <button class="secondary-btn" id="btn-exit-drama">← 片單（已自動存檔）</button>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="badge badge-level">${ep.number} · ${ep.level}</span>
+            <span class="badge badge-genre">第 ${run.sceneIdx + 1}/${ep.scenes.length} 幕</span>
+          </div>
+        </div>
+
+        <div class="stage-card genre-${ep.genre}">
+          <div class="scene-dots">
+            ${ep.scenes.map((_, i) => `<div class="scene-dot ${i < run.sceneIdx ? 'done' : i === run.sceneIdx ? 'current' : ''}"></div>`).join('')}
+          </div>
+
+          <div class="stage-direction">${escapeHtml(scene.stage)}</div>
+
+          <div class="speaker-row">
+            <div class="avatar-chip">${scene.avatar}</div>
+            <div>
+              <div class="speaker-name">${escapeHtml(scene.speaker)}</div>
+              <div class="speaker-role">${escapeHtml(scene.role)}</div>
+            </div>
+            ${run.step === 2 ? `<button class="icon-btn" id="btn-speak-scene" style="margin-left:auto">🔊 朗讀台詞</button>` : ''}
+          </div>
+
+          <div class="dialogue-box">
+            <div class="jp-line">
+              ${run.step === 2
+                ? scene.fullRuby
+                : `${escapeHtml(scene.before)}${renderSlot(firstTrack)}${escapeHtml(scene.mid)}${renderSlot(secondTrack)}${escapeHtml(scene.after)}`}
+            </div>
+            <div class="zh-sub">台詞情境：${escapeHtml(scene.zh)}</div>
+          </div>
+
+          ${run.step < 2 ? `
+            <div class="beat-header">
+              <div class="beat-title">
+                ${currentTrack === 'vocab'
+                  ? `<span style="color:var(--scarlet)">●</span> 第 ${run.step + 1} 拍：填入單字／活用（${escapeHtml(scene.vocab.meaning)}）`
+                  : `<span style="color:var(--teal)">●</span> 第 ${run.step + 1} 拍：填入${scene.grammar.isKeigo ? '敬語' : '文法'}句型（${escapeHtml(scene.grammar.family)}）`}
+              </div>
+              <button class="icon-btn" id="btn-hint" ${run.hintLevel >= 3 ? 'disabled' : ''}>
+                💡 提示 (${run.hintLevel}/3)
+              </button>
+            </div>
+
+            ${hintTexts.length ? `<div class="hint-box">${hintTexts.join('<br>')}</div>` : ''}
+
+            <div class="choices-grid">
+              ${choices.map((opt, idx) => `
+                <button class="choice-btn" data-opt="${escapeHtml(opt)}">
+                  <span class="choice-key">${idx + 1}</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            ${run.ngMsg ? `<div class="ng-banner">🎬 <strong>NG 重拍！</strong> ${escapeHtml(run.ngMsg)}</div>` : ''}
+          ` : `
+            <div class="breakdown-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <strong style="color:var(--ok)">✨ 演出成功！雙軌記憶已同步強化</strong>
+                <span style="font-size:12px;color:var(--muted)">FSRS 已更新下次複習間隔</span>
+              </div>
+              <div class="breakdown-grid">
+                <div class="track-pill">
+                  <span style="color:var(--scarlet);font-weight:800">單字軌道 · ${scene.vocab.level}${scene.vocab.isKeigo ? ' · 敬語' : ''}</span>
+                  <strong>${escapeHtml(scene.vocab.word)}（${escapeHtml(scene.vocab.reading)}）</strong>
+                  <div>${escapeHtml(scene.vocab.meaning)}｜${escapeHtml(scene.vocab.pos)}</div>
+                  <div style="color:var(--muted);margin-top:4px">${escapeHtml(scene.vocab.conjHint)}</div>
+                </div>
+                <div class="track-pill">
+                  <span style="color:var(--teal);font-weight:800">文法軌道 · ${scene.grammar.level}${scene.grammar.isKeigo ? ' · 敬語' : ''}</span>
+                  <strong>${escapeHtml(scene.grammar.pattern)}</strong>
+                  <div>${escapeHtml(scene.grammar.meaning)}</div>
+                  <div style="color:var(--muted);margin-top:4px">接續：${escapeHtml(scene.grammar.connection)}<br>${escapeHtml(scene.grammar.nuance)}</div>
+                </div>
+              </div>
+              <button class="primary-btn" id="btn-next-scene" style="margin-top:14px">
+                ${run.sceneIdx + 1 < ep.scenes.length ? `下一幕反轉（第 ${run.sceneIdx + 2}/${ep.scenes.length} 幕）→` : '進入 20 秒名場面閃回快考 ⚡'}
+              </button>
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+
+    $('#btn-exit-drama').onclick = () => { Speech.stop(); dramaRun = null; render(); };
+
+    const hintBtn = $('#btn-hint');
+    if (hintBtn) {
+      hintBtn.onclick = () => {
+        run.hintLevel = Math.min(3, run.hintLevel + 1);
+        renderDramaPlayer(container);
+      };
+    }
+
+    const speakBtn = $('#btn-speak-scene');
+    if (speakBtn) speakBtn.onclick = () => Speech.speak(scene.fullPlain, state.speechRate);
+
+    container.querySelectorAll('[data-opt]').forEach((btn) => {
+      btn.onclick = () => handleDramaChoice(btn.dataset.opt, btn, container);
+    });
+
+    const nextSceneBtn = $('#btn-next-scene');
+    if (nextSceneBtn) {
+      nextSceneBtn.onclick = () => {
+        Speech.stop();
+        if (run.sceneIdx + 1 < ep.scenes.length) {
+          dramaRun = createSceneState(ep, run.sceneIdx + 1);
+          renderDramaPlayer(container);
+        } else {
+          run.recapMode = true;
+          run.recapIdx = 0;
+          renderDramaPlayer(container);
+        }
+      };
+    }
+  }
+
+  function handleDramaChoice(picked, btnEl, container) {
+    const run = dramaRun;
+    const scene = run.ep.scenes[run.sceneIdx];
+    const track = run.slotOrder[run.step];
+    const target = track === 'vocab' ? scene.vocab : scene.grammar;
+
+    if (picked === target.answer) {
+      run.filled[track] = picked;
+      run.ngMsg = '';
+      const rating = run.mistakes > 0 ? 1 : (run.hintLevel >= 2 ? 2 : (run.hintLevel === 0 ? 4 : 3));
+      recordFSRS(track, target, rating);
+
+      run.step += 1;
+      run.hintLevel = 0;
+      run.mistakes = 0;
+
+      if (run.step >= 2) {
+        const elapsedSec = Math.max(4, Math.min(90, Math.round((Date.now() - run.sceneStart) / 1000)));
+        Store.bumpDaily(state, { reviews: 2, seconds: elapsedSec });
+        const prev = state.episodeProgress[run.ep.id] || { sceneIndex: 0, completed: false };
+        state.episodeProgress[run.ep.id] = {
+          ...prev,
+          sceneIndex: Math.max(prev.sceneIndex, run.sceneIdx + 1)
+        };
+        Store.saveState(state);
+        if (state.autoSpeak) Speech.speak(scene.fullPlain, state.speechRate);
+      }
+      renderDramaPlayer(container);
+    } else {
+      run.mistakes += 1;
+      run.ngMsg = scene.ng;
+      btnEl.classList.add('wrong');
+      recordFSRS(track, target, 1);
+      setTimeout(() => renderDramaPlayer(container), 260);
+    }
+  }
+
+  /* ===================== TAB 2: 5 秒閃擊 ===================== */
+  function buildBlitzQuestion(filter) {
+    const allEps = getAllEpisodes();
+    const scenes = [];
+    allEps.forEach((ep) => {
+      ep.scenes.forEach((s) => scenes.push({ ep, s }));
+    });
+
+    const matchLevel = (lv, isKeigo) => {
+      if (filter === 'ALL' || filter === 'DUE') return true;
+      if (filter === 'N1-N3') return ['N1', 'N2', 'N3'].includes(lv);
+      if (filter === 'KEIGO') return Boolean(isKeigo);
+      return lv === filter;
+    };
+
+    const tfPool = (window.AKAMI_TF_BANK || []).filter((t) => matchLevel(t.level, t.isKeigo));
+    const scenePool = scenes.filter(({ ep, s }) => matchLevel(s.grammar.level, s.grammar.isKeigo || s.vocab.isKeigo) || matchLevel(ep.level, ep.hasKeigo));
+    const csvPool = importedCache.filter((w) => matchLevel(w.level, false));
+
+    const roll = Math.random();
+    // 32% 是非快判（含敬語地雷）
+    if (tfPool.length && roll < 0.34) {
+      const item = tfPool[Math.floor(Math.random() * tfPool.length)];
+      return { type: 'tf', item };
+    }
+    // 若使用者匯入了 wynick27 萬詞 CSV，25% 機率穿插匯入詞彙題！
+    if (csvPool.length >= 4 && roll > 0.72) {
+      const target = csvPool[Math.floor(Math.random() * csvPool.length)];
+      const others = shuffle(csvPool.filter((x) => x.id !== target.id)).slice(0, 3).map((x) => x.meaning);
+      return {
+        type: 'csv',
+        target,
+        options: shuffle([target.meaning, ...others])
+      };
+    }
+
+    const pool = scenePool.length ? scenePool : scenes;
+    // FSRS 優先挑到期或難度高的題目
+    const now = Date.now();
+    const scored = pool.map((entry) => {
+      const vc = state.cards[`v:${entry.s.vocab.id}`];
+      const gc = state.cards[`g:${entry.s.grammar.id}`];
+      const dueBoost = ((vc && vc.due <= now) || (gc && gc.due <= now)) ? 50 : 0;
+      const diffBoost = ((vc?.difficulty || 5) + (gc?.difficulty || 5)) * 2;
+      return { entry, score: dueBoost + diffBoost + Math.random() * 25 };
+    }).sort((a, b) => b.score - a.score);
+
+    const pick = scored[0].entry;
+    const askGrammar = Math.random() < 0.55;
+    const target = askGrammar ? pick.s.grammar : pick.s.vocab;
+    return {
+      type: askGrammar ? 'grammar' : 'vocab',
+      ep: pick.ep,
+      scene: pick.s,
+      target,
+      options: shuffle([target.answer, ...target.distractors])
+    };
+  }
+
+  function renderBlitzTab(container) {
+    if (!blitzRun) {
+      const filters = [
+        { id: 'N1-N3', label: '🔥 N1–N3 衝刺' },
+        { id: 'KEIGO', label: '🙇 敬語排雷', keigo: true },
+        { id: 'ALL', label: '全部 N1–N5' },
+        { id: 'DUE', label: '⏰ 到期複習優先' },
+        { id: 'N1', label: 'N1' },
+        { id: 'N2', label: 'N2' },
+        { id: 'N3', label: 'N3' },
+        { id: 'N4', label: 'N4' },
+        { id: 'N5', label: 'N5' }
+      ];
+      container.innerHTML = `
+        <div class="mode-card">
+          <div class="ep-badges" style="margin-bottom:8px">
+            <span class="badge badge-level">⚡ 5 秒微反應模式</span>
+            <span class="badge badge-keigo">單字 × 文法 × 敬語是非交錯</span>
+          </div>
+          <h2 style="margin:0 0 6px;font-size:19px">等紅燈 5 秒就能練 1 題</h2>
+          <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">
+            混合「語境單字秒選」、「易混淆文法辨析」與「敬語接續是非秒判」。隨時做完 1 題就能收工，進度即刻寫入 FSRS。
+            ${state.importedStats.total > 0 ? `<br><strong style="color:var(--ok)">✓ 已載入您匯入的 ${state.importedStats.total} 筆萬詞 CSV，將自動穿插出題！</strong>` : ''}
+          </p>
+
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">1. 挑選範圍</div>
+          <div class="filter-row" id="blitz-filters">
+            ${filters.map((f) => `<button class="chip ${f.keigo ? 'keigo-chip' : ''} ${dramaFilter === f.id ? 'active' : ''}" data-bf="${f.id}">${f.label}</button>`).join('')}
+          </div>
+
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 6px">2. 選擇時長（直接開戰）</div>
+          <div class="choices-grid">
+            <button class="primary-btn" data-bsec="0">⚡ 自由快刷（5 秒 1 題起）</button>
+            <button class="secondary-btn" data-bsec="30">⏱ 30 秒極限連擊</button>
+            <button class="secondary-btn" data-bsec="60">⏱ 1 分鐘通勤快閃</button>
+            <button class="secondary-btn" data-bsec="180">🔥 3 分鐘專注衝刺</button>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-bf]').forEach((btn) => {
+        btn.onclick = () => {
+          dramaFilter = btn.dataset.bf;
+          renderBlitzTab(container);
+        };
+      });
+      container.querySelectorAll('[data-bsec]').forEach((btn) => {
+        btn.onclick = () => startBlitz(Number(btn.dataset.bsec), dramaFilter);
+      });
+      return;
+    }
+
+    // 限時結束結算
+    if (blitzRun.ended) {
+      const acc = blitzRun.total ? Math.round((blitzRun.score / blitzRun.total) * 100) : 0;
+      container.innerHTML = `
+        <div class="mode-card" style="text-align:center">
+          <div style="font-size:32px;margin-bottom:6px">⚡</div>
+          <h2 style="margin:0 0 8px">閃擊回合完成！</h2>
+          <p style="color:var(--muted);font-size:14px">
+            共答 <strong>${blitzRun.total}</strong> 題｜答對 <strong>${blitzRun.score}</strong> 題（正確率 <strong>${acc}%</strong>）｜最高連擊 <strong>${blitzRun.maxCombo}</strong> 🔥
+          </p>
+          <div style="display:flex;gap:10px;margin-top:16px">
+            <button class="primary-btn" id="btn-blitz-again">再來一局 ⚡</button>
+            <button class="secondary-btn" id="btn-blitz-menu">回設定</button>
+          </div>
+        </div>
+      `;
+      $('#btn-blitz-again').onclick = () => startBlitz(blitzRun.modeSeconds, blitzRun.filter);
+      $('#btn-blitz-menu').onclick = () => { blitzRun = null; render(); };
+      return;
+    }
+
+    const q = blitzRun.current;
+    const pct = blitzRun.modeSeconds > 0 ? Math.max(0, (blitzRun.timeLeft / blitzRun.modeSeconds) * 100) : 100;
+
+    let bodyHtml = '';
+    if (q.type === 'tf') {
+      bodyHtml = `
+        <div class="ep-badges" style="margin-bottom:10px">
+          <span class="badge badge-keigo">${q.item.isKeigo ? '🙇 敬語排雷' : '⚠️ 接續是非快判'}</span>
+          <span class="badge badge-level">${q.item.level}</span>
+        </div>
+        <div class="dialogue-box">
+          <div style="font-size:16px;font-weight:700;white-space:pre-line;line-height:1.7">${escapeHtml(q.item.prompt)}</div>
+        </div>
+        <div class="tf-actions">
+          <button class="tf-btn yes ${blitzRun.answered && q.item.isValid ? 'correct' : blitzRun.answered && blitzRun.selected === true && !q.item.isValid ? 'wrong' : ''}" data-tf="true" ${blitzRun.answered ? 'disabled' : ''}>✅ 正確自然（←）</button>
+          <button class="tf-btn no ${blitzRun.answered && !q.item.isValid ? 'correct' : blitzRun.answered && blitzRun.selected === false && q.item.isValid ? 'wrong' : ''}" data-tf="false" ${blitzRun.answered ? 'disabled' : ''}>❌ 有文法／敬語地雷（→）</button>
+        </div>
+        ${blitzRun.answered ? `
+          <div class="breakdown-card">
+            <div>${escapeHtml(q.item.correction)}</div>
+            <button class="primary-btn" id="btn-blitz-next" style="margin-top:10px">下一題（Enter）→</button>
+          </div>
+        ` : ''}
+      `;
+    } else if (q.type === 'csv') {
+      bodyHtml = `
+        <div class="ep-badges" style="margin-bottom:10px">
+          <span class="badge badge-level">📥 匯入萬詞庫 · ${q.target.level}</span>
+          <span class="badge badge-genre">${escapeHtml(q.target.pos)}</span>
+        </div>
+        <div class="dialogue-box">
+          <div class="jp-line">${escapeHtml(q.target.word)} <span style="font-size:15px;color:var(--muted)">（${escapeHtml(q.target.reading)}）</span></div>
+          ${q.target.example ? `<div class="zh-sub">${escapeHtml(q.target.example)}</div>` : ''}
+        </div>
+        <div class="choices-grid">
+          ${q.options.map((opt, idx) => {
+            let cls = '';
+            if (blitzRun.answered) {
+              if (opt === q.target.meaning) cls = 'correct';
+              else if (opt === blitzRun.selected) cls = 'wrong';
+            }
+            return `<button class="choice-btn ${cls}" data-bopt="${escapeHtml(opt)}" ${blitzRun.answered ? 'disabled' : ''}><span class="choice-key">${idx + 1}</span><span>${escapeHtml(opt)}</span></button>`;
+          }).join('')}
+        </div>
+        ${blitzRun.answered ? `
+          <div class="breakdown-card">
+            <strong>${escapeHtml(q.target.word)}（${escapeHtml(q.target.reading)}）＝ ${escapeHtml(q.target.meaning)}</strong>
+            ${q.target.exampleZh ? `<div style="font-size:13px;color:var(--muted);margin-top:4px">${escapeHtml(q.target.exampleZh)}</div>` : ''}
+            <button class="primary-btn" id="btn-blitz-next" style="margin-top:10px">下一題（Enter）→</button>
+          </div>
+        ` : ''}
+      `;
+    } else {
+      const s = q.scene;
+      const isGram = q.type === 'grammar';
+      const firstIsGram = Boolean(s.swapOrder);
+      const firstPart = firstIsGram
+        ? (isGram ? `<span class="slot-pill slot-grammar active-slot">？文法</span>` : `<span class="slot-pill filled-grammar">${escapeHtml(s.grammar.answer)}</span>`)
+        : (!isGram ? `<span class="slot-pill slot-vocab active-slot">？單字</span>` : `<span class="slot-pill filled-vocab">${escapeHtml(s.vocab.answer)}</span>`);
+      const secondPart = firstIsGram
+        ? (!isGram ? `<span class="slot-pill slot-vocab active-slot">？單字</span>` : `<span class="slot-pill filled-vocab">${escapeHtml(s.vocab.answer)}</span>`)
+        : (isGram ? `<span class="slot-pill slot-grammar active-slot">？文法</span>` : `<span class="slot-pill filled-grammar">${escapeHtml(s.grammar.answer)}</span>`);
+
+      bodyHtml = `
+        <div class="ep-badges" style="margin-bottom:10px">
+          <span class="badge badge-level">${q.target.level} · ${isGram ? '文法辨析' : '語境單字'}</span>
+          ${q.target.isKeigo ? '<span class="badge badge-keigo">🙇 敬語</span>' : ''}
+          <span class="badge badge-genre">${q.ep.genreLabel}</span>
+        </div>
+        <div class="dialogue-box">
+          <div class="jp-line">${blitzRun.answered ? s.fullRuby : `${escapeHtml(s.before)}${firstPart}${escapeHtml(s.mid)}${secondPart}${escapeHtml(s.after)}`}</div>
+          <div class="zh-sub">${escapeHtml(s.zh)}</div>
+        </div>
+        <div class="choices-grid">
+          ${q.options.map((opt, idx) => {
+            let cls = '';
+            if (blitzRun.answered) {
+              if (opt === q.target.answer) cls = 'correct';
+              else if (opt === blitzRun.selected) cls = 'wrong';
+            }
+            return `<button class="choice-btn ${cls}" data-bopt="${escapeHtml(opt)}" ${blitzRun.answered ? 'disabled' : ''}><span class="choice-key">${idx + 1}</span><span>${escapeHtml(opt)}</span></button>`;
+          }).join('')}
+        </div>
+        ${blitzRun.answered ? `
+          <div class="breakdown-card">
+            <strong>${isGram ? `${escapeHtml(s.grammar.pattern)}｜${escapeHtml(s.grammar.meaning)}` : `${escapeHtml(s.vocab.word)}（${escapeHtml(s.vocab.reading)}）｜${escapeHtml(s.vocab.meaning)}`}</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">${isGram ? `接續：${escapeHtml(s.grammar.connection)} — ${escapeHtml(s.grammar.nuance)}` : escapeHtml(s.vocab.conjHint)}</div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="secondary-btn" id="btn-blitz-speak">🔊 朗讀</button>
+              <button class="primary-btn" id="btn-blitz-next">下一題（Enter）→</button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="mode-card">
+        <div class="theater-header" style="margin-bottom:8px">
+          <button class="secondary-btn" id="btn-blitz-stop">■ 結束收工</button>
+          <div style="font-size:13px;font-weight:800">
+            🔥 ${blitzRun.combo} 連擊 ｜ ✅ ${blitzRun.score}/${blitzRun.total}
+            ${blitzRun.modeSeconds > 0 ? ` ｜ ⏱ ${blitzRun.timeLeft}s` : ''}
+          </div>
+        </div>
+        ${blitzRun.modeSeconds > 0 ? `<div class="timer-bar"><div class="timer-fill" style="width:${pct}%"></div></div>` : ''}
+        ${bodyHtml}
+      </div>
+    `;
+
+    $('#btn-blitz-stop').onclick = () => {
+      if (blitzRun.timerId) clearInterval(blitzRun.timerId);
+      blitzRun.ended = true;
+      renderBlitzTab(container);
+    };
+
+    container.querySelectorAll('[data-tf]').forEach((btn) => {
+      btn.onclick = () => submitBlitzAnswer(btn.dataset.tf === 'true', container);
+    });
+    container.querySelectorAll('[data-bopt]').forEach((btn) => {
+      btn.onclick = () => submitBlitzAnswer(btn.dataset.bopt, container);
+    });
+    const speakBtn = $('#btn-blitz-speak');
+    if (speakBtn && q.scene) speakBtn.onclick = () => Speech.speak(q.scene.fullPlain, state.speechRate);
+    const nextBtn = $('#btn-blitz-next');
+    if (nextBtn) nextBtn.onclick = () => nextBlitzQuestion(container);
+  }
+
+  function startBlitz(seconds, filter) {
+    if (blitzRun && blitzRun.timerId) clearInterval(blitzRun.timerId);
+    blitzRun = {
+      modeSeconds: seconds,
+      filter,
+      timeLeft: seconds,
+      timerId: null,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      total: 0,
+      answered: false,
+      selected: null,
+      ended: false,
+      current: buildBlitzQuestion(filter),
+      qStart: Date.now()
+    };
+    if (seconds > 0) {
+      blitzRun.timerId = setInterval(() => {
+        if (!blitzRun || blitzRun.ended) return;
+        blitzRun.timeLeft -= 1;
+        if (blitzRun.timeLeft <= 0) {
+          clearInterval(blitzRun.timerId);
+          blitzRun.ended = true;
+        }
+        if (activeTab === 'blitz') renderBlitzTab($('#view-container'));
+      }, 1000);
+    }
+    render();
+  }
+
+  function submitBlitzAnswer(val, container) {
+    if (!blitzRun || blitzRun.answered) return;
+    const q = blitzRun.current;
+    blitzRun.answered = true;
+    blitzRun.selected = val;
+    blitzRun.total += 1;
+
+    let isCorrect = false;
+    if (q.type === 'tf') isCorrect = (val === q.item.isValid);
+    else if (q.type === 'csv') isCorrect = (val === q.target.meaning);
+    else isCorrect = (val === q.target.answer);
+
+    if (isCorrect) {
+      blitzRun.score += 1;
+      blitzRun.combo += 1;
+      blitzRun.maxCombo = Math.max(blitzRun.maxCombo, blitzRun.combo);
+    } else {
+      blitzRun.combo = 0;
+    }
+
+    const speedSec = (Date.now() - blitzRun.qStart) / 1000;
+    const rating = isCorrect ? (speedSec <= 4.5 ? 4 : 3) : 1;
+
+    if (q.type === 'grammar' || q.type === 'vocab') {
+      recordFSRS(q.type, q.target, rating);
+      if (state.autoSpeak && q.scene) Speech.speak(q.scene.fullPlain, state.speechRate);
+    } else if (q.type === 'csv') {
+      recordFSRS('vocab', { id: q.target.id, word: q.target.word, reading: q.target.reading, level: q.target.level, meaning: q.target.meaning, isKeigo: false }, rating);
+      if (state.autoSpeak) Speech.speak(q.target.example || q.target.word, state.speechRate);
+    }
+
+    Store.bumpDaily(state, { reviews: 1, seconds: Math.max(3, Math.min(30, Math.round(speedSec))) });
+    Store.saveState(state);
+    renderBlitzTab(container);
+  }
+
+  function nextBlitzQuestion(container) {
+    if (!blitzRun) return;
+    Speech.stop();
+    blitzRun.current = buildBlitzQuestion(blitzRun.filter);
+    blitzRun.answered = false;
+    blitzRun.selected = null;
+    blitzRun.qStart = Date.now();
+    renderBlitzTab(container);
+  }
+
+  /* ===================== TAB 3: 構文鍊金台（含局末錯題回馬槍） ===================== */
+  function startForge(count = 5, filter = dramaFilter) {
+    const allScenes = [];
+    getAllEpisodes().forEach((ep) => {
+      ep.scenes.forEach((s) => {
+        const match =
+          filter === 'ALL' ||
+          (filter === 'N1-N3' && ['N1', 'N2', 'N3'].includes(ep.level)) ||
+          (filter === 'KEIGO' && (s.grammar.isKeigo || s.vocab.isKeigo)) ||
+          ep.level === filter;
+        if (match) allScenes.push({ ep, scene: s });
+      });
+    });
+
+    const now = Date.now();
+    const pool = (allScenes.length ? allScenes : getAllEpisodes().flatMap((ep) => ep.scenes.map((scene) => ({ ep, scene }))))
+      .map((x) => {
+        const vc = state.cards[`v:${x.scene.vocab.id}`];
+        const gc = state.cards[`g:${x.scene.grammar.id}`];
+        const prio = ((vc && vc.due <= now) || (gc && gc.due <= now) ? 40 : 0) + ((vc?.lapses || 0) + (gc?.lapses || 0)) * 12 + Math.random() * 20;
+        return { ...x, prio };
+      })
+      .sort((a, b) => b.prio - a.prio)
+      .slice(0, count);
+
+    forgeRun = {
+      queue: pool,
+      retryQueue: [],
+      idx: 0,
+      step: 0,
+      filled: {},
+      hadMistakeThisItem: false,
+      inRetry: false,
+      done: false,
+      perfectCount: 0,
+      totalOriginal: pool.length,
+      optsCache: null
+    };
+    prepareForgeOpts();
+    render();
+  }
+
+  function prepareForgeOpts() {
+    if (!forgeRun || forgeRun.done) return;
+    const item = forgeRun.queue[forgeRun.idx];
+    if (!item) return;
+    forgeRun.optsCache = {
+      vocab: shuffle([item.scene.vocab.answer, ...item.scene.vocab.distractors]),
+      grammar: shuffle([item.scene.grammar.answer, ...item.scene.grammar.distractors])
+    };
+    forgeRun.step = 0;
+    forgeRun.filled = {};
+    forgeRun.hadMistakeThisItem = false;
+  }
+
+  function renderForgeTab(container) {
+    if (!forgeRun) {
+      container.innerHTML = `
+        <div class="mode-card">
+          <div class="ep-badges" style="margin-bottom:8px">
+            <span class="badge badge-level">🔨 構文鍊金台（方案 A）</span>
+            <span class="badge badge-keigo">強生成效應 × 局末錯題回馬槍</span>
+          </div>
+          <h2 style="margin:0 0 6px;font-size:19px">1–3 分鐘深度組句，徹底打通活用與接續</h2>
+          <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">
+            先組出「目標單字的正確活用形」，再扣進「易混淆文法／敬語骨架」。凡是本局出錯的句子，結束前會自動觸發<strong>「回馬槍再檢索」</strong>直到鎖死長期記憶！
+          </p>
+          <div class="choices-grid">
+            <button class="primary-btn" id="btn-forge-5">🔨 5 題快鍊（N1–N3 優先・約 2 分鐘）</button>
+            <button class="secondary-btn" id="btn-forge-keigo">🙇 敬語專場 5 題</button>
+            <button class="secondary-btn" id="btn-forge-all">🔥 全級別混戰 8 題（約 4 分鐘）</button>
+            <button class="secondary-btn" id="btn-forge-n1">👹 N1／N2 硬核 5 題</button>
+          </div>
+        </div>
+      `;
+      $('#btn-forge-5').onclick = () => startForge(5, 'N1-N3');
+      $('#btn-forge-keigo').onclick = () => startForge(5, 'KEIGO');
+      $('#btn-forge-all').onclick = () => startForge(8, 'ALL');
+      $('#btn-forge-n1').onclick = () => startForge(5, 'N1');
+      return;
+    }
+
+    if (forgeRun.done) {
+      container.innerHTML = `
+        <div class="mode-card" style="text-align:center">
+          <div style="font-size:32px;margin-bottom:6px">🏆</div>
+          <h2 style="margin:0 0 8px">構文鍊金完成！</h2>
+          <p style="color:var(--muted);font-size:14px">
+            本局 <strong>${forgeRun.totalOriginal}</strong> 組高密度單字×文法皆已通過檢索（一次全對 ${forgeRun.perfectCount} 組）！
+          </p>
+          <div style="display:flex;gap:10px;margin-top:16px">
+            <button class="primary-btn" id="btn-forge-more">再鍊 5 題 🔨</button>
+            <button class="secondary-btn" id="btn-forge-back">回主選單</button>
+          </div>
+        </div>
+      `;
+      $('#btn-forge-more').onclick = () => startForge(5, dramaFilter);
+      $('#btn-forge-back').onclick = () => { forgeRun = null; render(); };
+      return;
+    }
+
+    const item = forgeRun.queue[forgeRun.idx];
+    const s = item.scene;
+    const order = s.swapOrder ? ['grammar', 'vocab'] : ['vocab', 'grammar'];
+    const curTrack = forgeRun.step < 2 ? order[forgeRun.step] : null;
+    const opts = curTrack ? forgeRun.optsCache[curTrack] : [];
+
+    const slotHtml = (t) => {
+      const done = Boolean(forgeRun.filled[t]);
+      const act = curTrack === t;
+      const cls = done ? (t === 'vocab' ? 'filled-vocab' : 'filled-grammar') : (t === 'vocab' ? 'slot-vocab' : 'slot-grammar') + (act ? ' active-slot' : '');
+      return `<span class="slot-pill ${cls}">${done ? escapeHtml(forgeRun.filled[t]) : (t === 'vocab' ? '單字＋活用' : '文法／敬語')}</span>`;
+    };
+
+    container.innerHTML = `
+      <div class="mode-card">
+        <div class="theater-header" style="margin-bottom:10px">
+          <button class="secondary-btn" id="btn-forge-exit">← 退出</button>
+          <div style="display:flex;gap:6px">
+            ${forgeRun.inRetry ? '<span class="badge badge-keigo">🔁 局末錯題回馬槍</span>' : `<span class="badge badge-level">第 ${forgeRun.idx + 1} / ${forgeRun.queue.length} 題</span>`}
+            <span class="badge badge-genre">${s.grammar.level}${s.grammar.isKeigo ? '・敬語' : ''}</span>
+          </div>
+        </div>
+
+        <div class="dialogue-box">
+          <div class="jp-line">
+            ${forgeRun.step === 2 ? s.fullRuby : `${escapeHtml(s.before)}${slotHtml(order[0])}${escapeHtml(s.mid)}${slotHtml(order[1])}${escapeHtml(s.after)}`}
+          </div>
+          <div class="zh-sub">目標句意：${escapeHtml(s.zh)}</div>
+        </div>
+
+        ${forgeRun.step < 2 ? `
+          <div class="beat-header">
+            <div class="beat-title">
+              ${curTrack === 'vocab'
+                ? `🔨 拍 ${forgeRun.step + 1}：選出【${escapeHtml(s.vocab.meaning)}】的正確詞形（${escapeHtml(s.vocab.pos)}）`
+                : `🔨 拍 ${forgeRun.step + 1}：選出【${escapeHtml(s.grammar.family)}】對應句型`}
+            </div>
+          </div>
+          <div class="choices-grid">
+            ${opts.map((opt, idx) => `<button class="choice-btn" data-fopt="${escapeHtml(opt)}"><span class="choice-key">${idx + 1}</span><span>${escapeHtml(opt)}</span></button>`).join('')}
+          </div>
+        ` : `
+          <div class="breakdown-card">
+            <strong style="color:var(--ok)">✨ 構文合成完畢！</strong>
+            <div style="font-size:13px;margin-top:6px">
+              <strong>${escapeHtml(s.vocab.word)}（${escapeHtml(s.vocab.reading)}）</strong>：${escapeHtml(s.vocab.conjHint)}<br>
+              <strong>${escapeHtml(s.grammar.pattern)}</strong>：${escapeHtml(s.grammar.connection)} — ${escapeHtml(s.grammar.nuance)}
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="secondary-btn" id="btn-forge-speak">🔊 朗讀</button>
+              <button class="primary-btn" id="btn-forge-next">下一題 →</button>
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+
+    $('#btn-forge-exit').onclick = () => { forgeRun = null; render(); };
+    const speakBtn = $('#btn-forge-speak');
+    if (speakBtn) speakBtn.onclick = () => Speech.speak(s.fullPlain, state.speechRate);
+
+    container.querySelectorAll('[data-fopt]').forEach((btn) => {
+      btn.onclick = () => {
+        const picked = btn.dataset.fopt;
+        const target = curTrack === 'vocab' ? s.vocab : s.grammar;
+        if (picked === target.answer) {
+          forgeRun.filled[curTrack] = picked;
+          recordFSRS(curTrack, target, forgeRun.hadMistakeThisItem ? 2 : 4);
+          forgeRun.step += 1;
+          if (forgeRun.step === 2) {
+            Store.bumpDaily(state, { reviews: 2, seconds: 16 });
+            Store.saveState(state);
+            if (!forgeRun.hadMistakeThisItem && !forgeRun.inRetry) forgeRun.perfectCount += 1;
+            if (forgeRun.hadMistakeThisItem && !forgeRun.inRetry) forgeRun.retryQueue.push(item);
+            if (state.autoSpeak) Speech.speak(s.fullPlain, state.speechRate);
+          }
+          renderForgeTab(container);
+        } else {
+          forgeRun.hadMistakeThisItem = true;
+          btn.classList.add('wrong');
+          recordFSRS(curTrack, target, 1);
+          showToast('這題已加入局末「錯題回馬槍」，等會再強化一次！');
+        }
+      };
+    });
+
+    const nextBtn = $('#btn-forge-next');
+    if (nextBtn) {
+      nextBtn.onclick = () => {
+        Speech.stop();
+        if (forgeRun.idx + 1 < forgeRun.queue.length) {
+          forgeRun.idx += 1;
+          prepareForgeOpts();
+        } else if (!forgeRun.inRetry && forgeRun.retryQueue.length > 0) {
+          forgeRun.inRetry = true;
+          forgeRun.queue = forgeRun.retryQueue;
+          forgeRun.retryQueue = [];
+          forgeRun.idx = 0;
+          prepareForgeOpts();
+          showToast('🔁 進入局末錯題回馬槍，趁記憶猶新鎖死它們！');
+        } else {
+          forgeRun.done = true;
+        }
+        renderForgeTab(container);
+      };
+    }
+  }
+
+  /* ===================== TAB 4: 雙軌進度儀表板 ＋ 跨裝置同步 ＋ CSV／AI 工坊 ===================== */
+  function renderStudioTab(container) {
+    const stats = getStatsSummary();
+    const cards = Object.values(state.cards);
+    const weakCards = cards
+      .filter((c) => c.reps > 0)
+      .sort((a, b) => (b.lapses * 3 + b.difficulty) - (a.lapses * 3 + a.difficulty))
+      .slice(0, 10);
+
+    const vPct = stats.vTotal ? Math.round((stats.vLearned / stats.vTotal) * 100) : 0;
+    const gPct = stats.gTotal ? Math.round((stats.gLearned / stats.gTotal) * 100) : 0;
+    const kPct = stats.kTotal ? Math.round((stats.kLearned / stats.kTotal) * 100) : 0;
+
+    // 大終點進度計算（自動累計本 App 練習時間 + 手動記錄的日常聽說讀寫分鐘）
+    const goal = state.goal || { baselineHours: 1050, targetHours: 2200, dailyMin: 60, extraMinutes: 0 };
+    const appTotalSec = Object.values(state.daily || {}).reduce((acc, d) => acc + (d.seconds || 0), 0);
+    const earnedHours = +(appTotalSec / 3600 + (goal.extraMinutes || 0) / 60).toFixed(1);
+    const currentHours = +(goal.baselineHours + earnedHours).toFixed(1);
+    const grandPct = Math.min(100, +((currentHours / goal.targetHours) * 100).toFixed(1));
+    const remainHours = Math.max(0, +(goal.targetHours - currentHours).toFixed(1));
+    const remainDays = goal.dailyMin > 0 ? Math.ceil((remainHours * 60) / goal.dailyMin) : 0;
+    const cloudCfg = Store.loadCloudConfig();
+
+    container.innerHTML = `
+      <section class="panel" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+          <h3 style="margin:0">🏆 大終點進度條：熟記 N1–N5 → 靈活閱讀 → 自由寫作與說話</h3>
+          <span class="badge badge-level">總進度 ${grandPct}%（已累計 ${currentHours} / ${goal.targetHours} 小時）</span>
+        </div>
+        <div class="progress-track" style="height:10px;margin-bottom:10px">
+          <div class="progress-fill" style="width:${grandPct}%;background:linear-gradient(90deg,var(--scarlet),var(--gold))"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)">
+          <span>本裝置累計有效學習 <strong>+${earnedHours} 小時</strong>｜依每日 <strong>${goal.dailyMin} 分鐘</strong>推算，距離大終點約 <strong>${remainDays} 天</strong>（剩 ${remainHours}h）</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="icon-btn" id="btn-log-15">+15分 閱讀/聽力</button>
+            <button class="icon-btn" id="btn-log-30">+30分 說寫輸出</button>
+            <select id="goal-daily-min" class="icon-btn" title="每日投入目標">
+              <option value="30" ${goal.dailyMin === 30 ? 'selected' : ''}>每日 30 分</option>
+              <option value="45" ${goal.dailyMin === 45 ? 'selected' : ''}>每日 45 分</option>
+              <option value="60" ${goal.dailyMin === 60 ? 'selected' : ''}>每日 60 分</option>
+              <option value="90" ${goal.dailyMin === 90 ? 'selected' : ''}>每日 90 分</option>
+              <option value="120" ${goal.dailyMin === 120 ? 'selected' : ''}>每日 120 分</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="panel-grid">
+        <section class="panel">
+          <h3>📈 雙軌 FSRS 記憶儀表板</h3>
+          <div class="bar-row">
+            <div class="bar-head"><span>單字軌道（含活用）</span><strong>${stats.vLearned} / ${stats.vTotal}（精熟 ${stats.vMastered}）</strong></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${vPct}%;background:var(--scarlet)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>文法軌道（N1–N5）</span><strong>${stats.gLearned} / ${stats.gTotal}（精熟 ${stats.gMastered}）</strong></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${gPct}%;background:var(--teal)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>🙇 敬語專精軌道</span><strong>${stats.kLearned} / ${stats.kTotal}</strong></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${kPct}%;background:var(--keigo)"></div></div>
+          </div>
+
+          <h3 style="margin-top:16px">🩹 最易遺忘清單（FSRS 難度排序）</h3>
+          <div class="weak-list">
+            ${weakCards.length ? weakCards.map((c) => `
+              <div class="weak-item">
+                <div>
+                  <span class="badge ${c.track === 'vocab' ? 'badge-level' : 'badge-genre'}">${c.track === 'vocab' ? '單字' : '文法'}·${c.level}</span>
+                  <strong style="margin-left:6px">${escapeHtml(c.label)}</strong>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px">${escapeHtml(c.meaning)}｜錯 ${c.wrong} 次｜穩定度 ${c.stability} 天</div>
+                </div>
+                <span style="font-size:11px;color:var(--gold);white-space:nowrap">${FSRS.formatDue(c.due)}</span>
+              </div>
+            `).join('') : '<div style="font-size:13px;color:var(--muted)">先追一幕紅果短劇或玩 5 秒閃擊，這裡就會自動追蹤你的遺忘曲線！</div>'}
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>📱↔💻 手機／電腦跨裝置進度同步</h3>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 8px">
+            本機進度會自動保存。換手機或電腦時，可用<strong>「1 秒同步碼」</strong>或下方<strong>「免費 GitHub Gist 雲端同步」</strong>無痛接續！
+          </p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+            <button class="secondary-btn" id="btn-copy-sync" style="flex:1">📋 複製同步碼</button>
+            <button class="secondary-btn" id="btn-export-backup">💾 匯出檔</button>
+            <label class="secondary-btn" style="cursor:pointer">📂 匯入檔<input type="file" id="backup-file-input" accept=".json,.txt" hidden /></label>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:14px">
+            <input type="text" id="sync-code-input" class="code-box" style="min-height:38px;height:38px;resize:none;flex:1" placeholder="貼上別台裝置的 AKAMI1:... 同步碼" />
+            <button class="primary-btn" id="btn-apply-sync" style="width:auto;padding:8px 14px">還原</button>
+          </div>
+
+          <h3 style="margin-top:4px">☁️ 免費 GitHub Gist 雲端自動同步（選配）</h3>
+          <p style="font-size:11.5px;color:var(--muted);margin:0 0 8px">
+            於 GitHub 建立僅勾選 <code>gist</code> 權限的 Token（僅存在你自己的瀏覽器本機，不經第三方伺服器）。首次按「上傳雲端」會自動產生 Gist ID，貼到另一台裝置就能雙向同步！
+          </p>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">
+            <input type="password" id="gist-token" class="code-box" style="min-height:36px;height:36px;resize:none" value="${escapeHtml(cloudCfg.token || '')}" placeholder="GitHub Personal Access Token (僅需 gist 權限)" />
+            <input type="text" id="gist-id" class="code-box" style="min-height:36px;height:36px;resize:none" value="${escapeHtml(cloudCfg.gistId || '')}" placeholder="Gist ID（首次上傳會自動產生，另一台裝置貼上同一個 ID）" />
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+            <button class="primary-btn" id="btn-cloud-push" style="flex:1">☁️ 上傳進度到雲端</button>
+            <button class="secondary-btn" id="btn-cloud-pull" style="flex:1">⬇️ 從雲端拉回進度</button>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:14px">${cloudCfg.lastSync ? `上次雲端同步：${escapeHtml(cloudCfg.lastSync)}` : '尚未連結雲端 Gist'}</div>
+        </section>
+      </div>
+
+      <div class="panel-grid" style="margin-top:14px">
+        <section class="panel">
+          <h3>📥 匯入《新日檢完勝單語》全量 CSV（wynick27）</h3>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 10px">
+            支援一次多選 N1–N5 共 5 份 CSV（6,731 主詞），自動修正 <strong>N4 第 4–6 欄錯位</strong>、解析 <strong>N5 13 欄</strong>並轉繁中，存於瀏覽器 IndexedDB，立刻加入「5 秒閃擊」抽題！
+          </p>
+          <input type="file" id="csv-input" accept=".csv,.txt" multiple style="width:100%;margin-bottom:10px;font-size:12px" />
+          <div style="font-size:12px;color:var(--ok)">
+            目前已匯入：<strong>${state.importedStats.total}</strong> 筆
+            ${Object.entries(state.importedStats.byLevel || {}).map(([k, v]) => `｜${k}: ${v}`).join('')}
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>✨ 紅果短劇 AI 無限續集工坊</h3>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 8px">
+            一鍵把你目前最容易忘記的單字＋文法打包成劇本生成提示詞，貼給任何 AI 產出 JSON 後貼回下方，就能無限解鎖新劇集！
+          </p>
+          <div style="display:flex;gap:6px;margin-bottom:8px">
+            <select id="prompt-genre" class="secondary-btn" style="flex:1">
+              <option value="霸總打臉／真假千金">💘 霸總打臉</option>
+              <option value="深夜規則怪談恐怖">👻 規則怪談恐怖</option>
+              <option value="社畜重生復仇">⚡ 重生復仇</option>
+              <option value="異世界敬語搞笑系統">🤣 異世界搞笑</option>
+            </select>
+            <button class="secondary-btn" id="btn-gen-prompt">📋 複製弱點 Prompt</button>
+          </div>
+          <textarea id="custom-ep-json" class="code-box" placeholder='在此貼上新劇集 JSON（單一物件或陣列）後點擊「上架新劇」'></textarea>
+          <button class="primary-btn" id="btn-import-ep" style="margin-top:8px">🎬 上架新劇到片單</button>
+        </section>
+      </div>
+    `;
+
+    // 大終點進度條事件
+    const addExtra = (mins) => {
+      state.goal = state.goal || { baselineHours: 1050, targetHours: 2200, dailyMin: 60, extraMinutes: 0 };
+      state.goal.extraMinutes = (state.goal.extraMinutes || 0) + mins;
+      Store.bumpDaily(state, { seconds: mins * 60 });
+      Store.saveState(state);
+      showToast(`🏆 已記錄 +${mins} 分鐘，距離大終點又近一步！`);
+      renderStudioTab(container);
+    };
+    $('#btn-log-15').onclick = () => addExtra(15);
+    $('#btn-log-30').onclick = () => addExtra(30);
+    $('#goal-daily-min').onchange = (e) => {
+      state.goal.dailyMin = Number(e.target.value) || 60;
+      Store.saveState(state);
+      renderStudioTab(container);
+    };
+
+    // 跨裝置同步碼與檔案備份
+    $('#btn-copy-sync').onclick = () => {
+      const code = Store.exportSyncCode(state);
+      $('#sync-code-input').value = code;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(() => showToast('📋 已複製同步碼！貼到另一台裝置按「還原」即可'));
+      } else {
+        showToast('同步碼已填入下方欄位，請全選複製');
+      }
+    };
+    $('#btn-apply-sync').onclick = () => {
+      try {
+        const restored = Store.importSyncCode($('#sync-code-input').value);
+        state = restored;
+        Store.saveState(state);
+        showToast('✅ 已從同步碼還原所有學習進度！');
+        render();
+      } catch (err) {
+        showToast(`同步碼無效：${err.message}`);
+      }
+    };
+    $('#backup-file-input').onchange = async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        const restored = Store.importSyncCode(await f.text());
+        state = restored;
+        Store.saveState(state);
+        showToast('✅ 已從備份檔還原全部學習進度！');
+        render();
+      } catch (err) {
+        showToast(`備份檔格式錯誤：${err.message}`);
+      }
+    };
+
+    // GitHub Gist 免費雲端同步
+    $('#btn-cloud-push').onclick = async () => {
+      const token = $('#gist-token').value;
+      const gistId = $('#gist-id').value;
+      showToast('☁️ 正在上傳進度至私人 GitHub Gist...');
+      try {
+        const cfg = await Store.pushToGist(state, token, gistId);
+        showToast(`✅ 雲端上傳成功！Gist ID: ${cfg.gistId.slice(0, 8)}...`);
+        renderStudioTab(container);
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+    $('#btn-cloud-pull').onclick = async () => {
+      const token = $('#gist-token').value;
+      const gistId = $('#gist-id').value;
+      showToast('⬇️ 正在從雲端 Gist 拉回進度...');
+      try {
+        const { state: restored } = await Store.pullFromGist(token, gistId);
+        state = restored;
+        Store.saveState(state);
+        showToast('✅ 雲端進度同步完成！');
+        render();
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+
+    $('#csv-input').onchange = async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      let added = 0;
+      const byLevel = { ...(state.importedStats.byLevel || {}) };
+      for (const f of files) {
+        const text = await f.text();
+        const { level, items } = CSV.parseWynickCSV(text, f.name);
+        await Store.saveImportedVocab(items);
+        byLevel[level] = items.length;
+        added += items.length;
+      }
+      state.importedStats = {
+        total: Object.values(byLevel).reduce((a, b) => a + b, 0),
+        byLevel
+      };
+      Store.saveState(state);
+      importedCache = await Store.getImportedVocab('ALL', 400);
+      showToast(`✅ 成功匯入 ${added} 筆萬詞 CSV！`);
+      renderStudioTab(container);
+    };
+
+    $('#btn-gen-prompt').onclick = () => {
+      const genre = $('#prompt-genre').value;
+      const weakV = Object.values(state.cards).filter((c) => c.track === 'vocab').sort((a, b) => b.difficulty - a.difficulty).slice(0, 5).map((c) => `${c.label}:${c.meaning}`);
+      const weakG = Object.values(state.cards).filter((c) => c.track === 'grammar').sort((a, b) => b.difficulty - a.difficulty).slice(0, 3).map((c) => `${c.label}:${c.meaning}`);
+      const prompt = `請幫我創作一部「紅果短劇風格」的 JLPT 雙軌記憶微短劇 JSON（劇種：${genre}，共 6 幕，節奏超快、每幕有反轉、結尾有懸念斷章，務必融入自然日文敬語）。\n優先塞入這些我容易忘記的單字：${weakV.join('、') || 'N2/N1 高頻職場與生活詞'}\n優先塞入這些文法：${weakG.join('、') || 'N2/N1 易混淆文法＋敬語'}\n請嚴格回傳符合 Akami episodes.js 格式的 JSON 物件（包含 id, number, level, hasKeigo, genre, genreLabel, duration, title, hook, cliffhanger, scenes[6], recap[3]）。`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(prompt).then(() => showToast('📋 已複製弱點劇本 Prompt！'));
+      } else {
+        $('#custom-ep-json').value = prompt;
+        showToast('已將 Prompt 填入下方文字框，請直接複製！');
+      }
+    };
+
+    $('#btn-import-ep').onclick = () => {
+      try {
+        const raw = JSON.parse($('#custom-ep-json').value.trim());
+        const list = Array.isArray(raw) ? raw : [raw];
+        for (const ep of list) {
+          if (!ep.id || !ep.title || !Array.isArray(ep.scenes) || !ep.scenes.length) {
+            throw new Error('缺少 id / title / scenes 欄位');
+          }
+          state.customEpisodes = state.customEpisodes.filter((x) => x.id !== ep.id);
+          state.customEpisodes.push(ep);
+        }
+        Store.saveState(state);
+        showToast(`🎬 成功上架 ${list.length} 部新短劇！`);
+        activeTab = 'drama';
+        dramaFilter = 'ALL';
+        render();
+      } catch (err) {
+        showToast(`JSON 格式錯誤：${err.message}`);
+      }
+    };
+
+    $('#btn-export-backup').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `akami-jlpt-backup-${Store.todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('💾 已下載學習進度備份檔');
+    };
+  }
+
+  /* ===================== 鍵盤快捷鍵 ===================== */
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    if (['1', '2', '3', '4'].includes(e.key)) {
+      const idx = Number(e.key) - 1;
+      const btns = document.querySelectorAll('.choices-grid .choice-btn:not(:disabled)');
+      if (btns[idx]) btns[idx].click();
+    } else if (e.key === 'ArrowLeft') {
+      const b = document.querySelector('[data-tf="true"]:not(:disabled)');
+      if (b) b.click();
+    } else if (e.key === 'ArrowRight') {
+      const b = document.querySelector('[data-tf="false"]:not(:disabled)');
+      if (b) b.click();
+    } else if (e.key === 'Enter') {
+      const next = $('#btn-next-scene') || $('#btn-blitz-next') || $('#btn-forge-next') || $('#btn-recap-next');
+      if (next) next.click();
+    } else if (e.key.toLowerCase() === 's') {
+      const sp = $('#btn-speak-scene') || $('#btn-blitz-speak') || $('#btn-forge-speak');
+      if (sp) sp.click();
+    }
+  });
+
+  /* ===================== 啟動 ===================== */
+  function init() {
+    render();
+    try {
+      Promise.race([
+        Store.getImportedVocab('ALL', 400),
+        new Promise((r) => setTimeout(() => r([]), 1200))
+      ]).then((rows) => {
+        if (rows && rows.length) {
+          importedCache = rows;
+        }
+      }).catch(() => {});
+    } catch {}
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }
+
+  init();
+})();
