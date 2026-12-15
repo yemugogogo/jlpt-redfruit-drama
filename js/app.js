@@ -109,6 +109,17 @@
       }
     });
 
+    const pnBank = window.AKAMI_PERSONAL_NOTES || [];
+    let pnLearned = 0, pnMastered = 0;
+    pnBank.forEach((p) => {
+      const c = state.cards[`v:${p.id}`];
+      if (c && c.reps > 0) {
+        pnLearned++;
+        if (FSRS.stageOf(c) === 'mastered') pnMastered++;
+        if (c.due <= now) dueCount++;
+      }
+    });
+
     const today = state.daily[Store.todayStr()] || { reviews: 0, seconds: 0, dramas: 0 };
     return {
       vTotal: vocabMap.size,
@@ -119,6 +130,9 @@
       gMastered,
       kTotal,
       kLearned,
+      pnTotal: pnBank.length,
+      pnLearned,
+      pnMastered,
       dueCount,
       todayReviews: today.reviews,
       todayMins: Math.max(0, Math.round(today.seconds / 60)),
@@ -231,6 +245,7 @@
 
     const filters = [
       { id: 'N1-N3', label: '🔥 N1–N3 主力' },
+      { id: 'NOTES', label: '📓 歷年筆記', keigo: true },
       { id: 'ALL', label: '全部 N1–N5' },
       { id: 'KEIGO', label: '🙇 敬語專區', keigo: true },
       { id: 'N1', label: 'N1' },
@@ -242,6 +257,7 @@
 
     const eps = getAllEpisodes().filter((ep) => {
       if (dramaFilter === 'ALL') return true;
+      if (dramaFilter === 'NOTES') return Boolean(ep.isPersonalNote);
       if (dramaFilter === 'N1-N3') return ['N1', 'N2', 'N3'].includes(ep.level);
       if (dramaFilter === 'KEIGO') return ep.hasKeigo;
       return ep.level === dramaFilter;
@@ -262,6 +278,7 @@
             <article class="ep-card" data-genre="${ep.genre}" data-ep="${ep.id}">
               <div class="ep-badges">
                 <span class="badge badge-level">${ep.number} · ${ep.level}</span>
+                ${ep.isPersonalNote ? '<span class="badge badge-keigo">📓 歷年筆記</span>' : ''}
                 ${ep.hasKeigo ? '<span class="badge badge-keigo">🙇 含敬語</span>' : ''}
                 <span class="badge badge-genre">${ep.genreLabel}</span>
                 ${prog.completed ? '<span class="badge badge-done">✓ 已追完</span>' : ''}
@@ -629,39 +646,92 @@
   }
 
   /* ===================== TAB 2: 5 秒閃擊 ===================== */
+  function pickPersonalNoteQuestion(pool) {
+    const now = Date.now();
+    const scored = pool.map((p) => {
+      const c = state.cards[`v:${p.id}`];
+      const dueBoost = (c && c.due <= now) ? 60 : (!c ? 20 : 0);
+      const freqBoost = Math.min(24, (p.freq || 1) * 2.5);
+      const diffBoost = (c?.difficulty || 5) * 2;
+      return { p, score: dueBoost + freqBoost + diffBoost + Math.random() * 35 };
+    }).sort((a, b) => b.score - a.score);
+    const target = scored[0].p;
+    const allNotes = window.AKAMI_PERSONAL_NOTES || pool;
+    const sameCat = allNotes.filter((x) => x.id !== target.id && x.category === target.category);
+    const otherCat = allNotes.filter((x) => x.id !== target.id && x.category !== target.category);
+    const distractors = [
+      ...shuffle(sameCat).slice(0, 2),
+      ...shuffle(otherCat)
+    ].filter((x) => x.meaning !== target.meaning).slice(0, 3).map((x) => x.meaning);
+    return {
+      type: 'note',
+      target,
+      options: shuffle([target.meaning, ...distractors])
+    };
+  }
+
   function buildBlitzQuestion(filter) {
     const allEps = getAllEpisodes();
     const scenes = [];
     allEps.forEach((ep) => {
       ep.scenes.forEach((s) => scenes.push({ ep, s }));
     });
+    const noteBank = window.AKAMI_PERSONAL_NOTES || [];
 
     const matchLevel = (lv, isKeigo) => {
-      if (filter === 'ALL' || filter === 'DUE') return true;
+      if (filter === 'ALL' || filter === 'DUE' || filter === 'NOTES') return true;
       if (filter === 'N1-N3') return ['N1', 'N2', 'N3'].includes(lv);
       if (filter === 'KEIGO') return Boolean(isKeigo);
       return lv === filter;
     };
 
-    const tfPool = (window.AKAMI_TF_BANK || []).filter((t) => matchLevel(t.level, t.isKeigo));
-    const scenePool = scenes.filter(({ ep, s }) => matchLevel(s.grammar.level, s.grammar.isKeigo || s.vocab.isKeigo) || matchLevel(ep.level, ep.hasKeigo));
+    const tfPool = (window.AKAMI_TF_BANK || []).filter((t) =>
+      filter === 'NOTES' ? Boolean(t.isPersonalNote) : matchLevel(t.level, t.isKeigo)
+    );
+    const scenePool = scenes.filter(({ ep, s }) =>
+      filter === 'NOTES'
+        ? Boolean(ep.isPersonalNote)
+        : (matchLevel(s.grammar.level, s.grammar.isKeigo || s.vocab.isKeigo) || matchLevel(ep.level, ep.hasKeigo))
+    );
+    const notePool = noteBank.filter((p) => {
+      if (filter === 'NOTES' || filter === 'ALL' || filter === 'DUE') return true;
+      if (filter === 'KEIGO') return p.category === '自他動詞・敬語修正';
+      if (filter === 'N1-N3') return ['N1', 'N2', 'N3'].includes(p.level);
+      return p.level === filter;
+    });
     const csvPool = importedCache.filter((w) => matchLevel(w.level, false));
 
     const roll = Math.random();
-    // 32% 是非快判（含敬語地雷）
-    if (tfPool.length && roll < 0.34) {
-      const item = tfPool[Math.floor(Math.random() * tfPool.length)];
-      return { type: 'tf', item };
-    }
-    // 若使用者匯入了 wynick27 萬詞 CSV，25% 機率穿插匯入詞彙題！
-    if (csvPool.length >= 4 && roll > 0.72) {
-      const target = csvPool[Math.floor(Math.random() * csvPool.length)];
-      const others = shuffle(csvPool.filter((x) => x.id !== target.id)).slice(0, 3).map((x) => x.meaning);
-      return {
-        type: 'csv',
-        target,
-        options: shuffle([target.meaning, ...others])
-      };
+
+    // 專屬「📓 歷年筆記」模式：55% 個人筆記閃卡 + 20% 筆記錯題是非排雷 + 25% EP.08/EP.09 劇集抽題
+    if (filter === 'NOTES') {
+      if (notePool.length >= 4 && roll < 0.55) {
+        return pickPersonalNoteQuestion(notePool);
+      }
+      if (tfPool.length && roll < 0.75) {
+        const item = tfPool[Math.floor(Math.random() * tfPool.length)];
+        return { type: 'tf', item };
+      }
+    } else {
+      // 30% 是非快判（含敬語地雷與筆記錯題）
+      if (tfPool.length && roll < 0.30) {
+        const item = tfPool[Math.floor(Math.random() * tfPool.length)];
+        return { type: 'tf', item };
+      }
+      // 18% 穿插使用者歷年課堂筆記閃卡
+      if (notePool.length >= 4 && roll >= 0.30 && roll < 0.48) {
+        return pickPersonalNoteQuestion(notePool);
+      }
+      // 若使用者匯入了 wynick27 萬詞 CSV，22% 機率穿插匯入詞彙題！
+      if (csvPool.length >= 4 && roll > 0.76) {
+        const target = csvPool[Math.floor(Math.random() * csvPool.length)];
+        const others = shuffle(csvPool.filter((x) => x.id !== target.id)).slice(0, 3).map((x) => x.meaning);
+        return {
+          type: 'csv',
+          target,
+          options: shuffle([target.meaning, ...others])
+        };
+      }
     }
 
     const pool = scenePool.length ? scenePool : scenes;
@@ -689,8 +759,10 @@
 
   function renderBlitzTab(container) {
     if (!blitzRun) {
+      const noteCount = (window.AKAMI_PERSONAL_NOTES || []).length;
       const filters = [
         { id: 'N1-N3', label: '🔥 N1–N3 衝刺' },
+        { id: 'NOTES', label: `📓 歷年筆記 (${noteCount})`, keigo: true },
         { id: 'KEIGO', label: '🙇 敬語排雷', keigo: true },
         { id: 'ALL', label: '全部 N1–N5' },
         { id: 'DUE', label: '⏰ 到期複習優先' },
@@ -704,11 +776,11 @@
         <div class="mode-card">
           <div class="ep-badges" style="margin-bottom:8px">
             <span class="badge badge-level">⚡ 5 秒微反應模式</span>
-            <span class="badge badge-keigo">單字 × 文法 × 敬語是非交錯</span>
+            <span class="badge badge-keigo">單字 × 文法 × 敬語 × 歷年筆記</span>
           </div>
           <h2 style="margin:0 0 6px;font-size:19px">等紅燈 5 秒就能練 1 題</h2>
           <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">
-            混合「語境單字秒選」、「易混淆文法辨析」與「敬語接續是非秒判」。隨時做完 1 題就能收工，進度即刻寫入 FSRS。
+            混合「語境單字秒選」、「易混淆文法辨析」、「敬語接續是非秒判」與你的 <strong>2021–2026 歷年課堂筆記（${noteCount} 筆核心去重詞卡＋錯題修復）</strong>。隨時做完 1 題就能收工，進度即刻寫入 FSRS。
             ${state.importedStats.total > 0 ? `<br><strong style="color:var(--ok)">✓ 已載入您匯入的 ${state.importedStats.total} 筆萬詞 CSV，將自動穿插出題！</strong>` : ''}
           </p>
 
@@ -767,7 +839,7 @@
     if (q.type === 'tf') {
       bodyHtml = `
         <div class="ep-badges" style="margin-bottom:10px">
-          <span class="badge badge-keigo">${q.item.isKeigo ? '🙇 敬語排雷' : '⚠️ 接續是非快判'}</span>
+          <span class="badge badge-keigo">${q.item.isPersonalNote ? '📓 筆記錯題排雷' : (q.item.isKeigo ? '🙇 敬語排雷' : '⚠️ 接續是非快判')}</span>
           <span class="badge badge-level">${q.item.level}</span>
         </div>
         <div class="dialogue-box">
@@ -781,6 +853,38 @@
           <div class="breakdown-card">
             <div>${escapeHtml(q.item.correction)}</div>
             <button class="primary-btn" id="btn-blitz-next" style="margin-top:10px">下一題（Enter）→</button>
+          </div>
+        ` : ''}
+      `;
+    } else if (q.type === 'note') {
+      const showRead = state.showFurigana || blitzRun.answered;
+      bodyHtml = `
+        <div class="ep-badges" style="margin-bottom:10px">
+          <span class="badge badge-keigo">📓 歷年筆記 · ${escapeHtml(q.target.category)}</span>
+          <span class="badge badge-level">${q.target.level} · 記過 ${q.target.freq} 次（${escapeHtml(q.target.years)}）</span>
+        </div>
+        <div class="dialogue-box">
+          <div class="jp-line">${escapeHtml(q.target.word)} ${showRead ? `<span style="font-size:15px;color:var(--muted)">（${escapeHtml(q.target.reading)}）</span>` : `<span style="font-size:12px;color:var(--muted)">（假名已隱藏：憑漢字提取讀音）</span>`}</div>
+          <div class="zh-sub">請選出最精準的中文釋義或核心對照：</div>
+        </div>
+        <div class="choices-grid">
+          ${q.options.map((opt, idx) => {
+            let cls = '';
+            if (blitzRun.answered) {
+              if (opt === q.target.meaning) cls = 'correct';
+              else if (opt === blitzRun.selected) cls = 'wrong';
+            }
+            return `<button class="choice-btn ${cls}" data-bopt="${escapeHtml(opt)}" ${blitzRun.answered ? 'disabled' : ''}><span class="choice-key">${idx + 1}</span><span>${escapeHtml(opt)}</span></button>`;
+          }).join('')}
+        </div>
+        ${blitzRun.answered ? `
+          <div class="breakdown-card">
+            <strong>${escapeHtml(q.target.word)}（${escapeHtml(q.target.reading)}）＝ ${escapeHtml(q.target.meaning)}</strong>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px">${escapeHtml(q.target.tip)}</div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="secondary-btn" id="btn-blitz-speak">🔊 朗讀</button>
+              <button class="primary-btn" id="btn-blitz-next">下一題（Enter）→</button>
+            </div>
           </div>
         ` : ''}
       `;
@@ -883,7 +987,10 @@
       btn.onclick = () => submitBlitzAnswer(btn.dataset.bopt, container);
     });
     const speakBtn = $('#btn-blitz-speak');
-    if (speakBtn && q.scene) speakBtn.onclick = () => Speech.speak(q.scene.fullPlain, state.speechRate);
+    if (speakBtn) {
+      if (q.scene) speakBtn.onclick = () => Speech.speak(q.scene.fullPlain, state.speechRate);
+      else if (q.type === 'note') speakBtn.onclick = () => Speech.speak(q.target.word.replace(/\s*vs\s*/g, '、'), state.speechRate);
+    }
     const nextBtn = $('#btn-blitz-next');
     if (nextBtn) nextBtn.onclick = () => nextBlitzQuestion(container);
   }
@@ -928,7 +1035,7 @@
 
     let isCorrect = false;
     if (q.type === 'tf') isCorrect = (val === q.item.isValid);
-    else if (q.type === 'csv') isCorrect = (val === q.target.meaning);
+    else if (q.type === 'csv' || q.type === 'note') isCorrect = (val === q.target.meaning);
     else isCorrect = (val === q.target.answer);
 
     if (isCorrect) {
@@ -945,6 +1052,16 @@
     if (q.type === 'grammar' || q.type === 'vocab') {
       recordFSRS(q.type, q.target, rating);
       if (state.autoSpeak && q.scene) Speech.speak(q.scene.fullPlain, state.speechRate);
+    } else if (q.type === 'note') {
+      recordFSRS('vocab', {
+        id: q.target.id,
+        word: q.target.word,
+        reading: q.target.reading,
+        level: q.target.level,
+        meaning: q.target.meaning,
+        isKeigo: q.target.category === '自他動詞・敬語修正'
+      }, rating);
+      if (state.autoSpeak) Speech.speak(q.target.word.replace(/\s*vs\s*/g, '、'), state.speechRate);
     } else if (q.type === 'csv') {
       recordFSRS('vocab', { id: q.target.id, word: q.target.word, reading: q.target.reading, level: q.target.level, meaning: q.target.meaning, isKeigo: false }, rating);
       if (state.autoSpeak) Speech.speak(q.target.example || q.target.word, state.speechRate);
@@ -1186,6 +1303,7 @@
     const vPct = stats.vTotal ? Math.round((stats.vLearned / stats.vTotal) * 100) : 0;
     const gPct = stats.gTotal ? Math.round((stats.gLearned / stats.gTotal) * 100) : 0;
     const kPct = stats.kTotal ? Math.round((stats.kLearned / stats.kTotal) * 100) : 0;
+    const pnPct = stats.pnTotal ? Math.round((stats.pnLearned / stats.pnTotal) * 100) : 0;
 
     // 大終點進度計算（自動累計本 App 練習時間 + 手動記錄的日常聽說讀寫分鐘）
     const goal = state.goal || { baselineHours: 1050, targetHours: 2200, dailyMin: 60, extraMinutes: 0 };
@@ -1236,6 +1354,10 @@
           <div class="bar-row">
             <div class="bar-head"><span>🙇 敬語專精軌道</span><strong>${stats.kLearned} / ${stats.kTotal}</strong></div>
             <div class="progress-track"><div class="progress-fill" style="width:${kPct}%;background:var(--keigo)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>📓 歷年筆記補充軌道（2021–2026）</span><strong>${stats.pnLearned} / ${stats.pnTotal}（精熟 ${stats.pnMastered}）</strong></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pnPct}%;background:var(--gold)"></div></div>
           </div>
 
           <h3 style="margin-top:16px">🩹 最易遺忘清單（FSRS 難度排序）</h3>
@@ -1506,6 +1628,15 @@
           jp: q.item.prompt.replace(/\n/g, ' '),
           zh: q.item.correction,
           detail: q.item.correction
+        };
+      }
+      if (q.type === 'note') {
+        return {
+          source: `5 秒閃擊・📓 歷年筆記（${q.target.category}）`,
+          title: `${q.target.word}（${q.target.reading}）`,
+          jp: `${q.target.word}（${q.target.reading}）`,
+          zh: q.target.meaning,
+          detail: `${q.target.tip}（原筆記出現 ${q.target.freq} 次 · ${q.target.years}）`
         };
       }
       if (q.type === 'csv') {

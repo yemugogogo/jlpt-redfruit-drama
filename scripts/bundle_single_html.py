@@ -10,6 +10,7 @@ css = (ROOT / "css/style.css").read_text(encoding="utf-8")
 js_files = [
     "data/episodes.js",
     "data/bank.js",
+    "data/personal_notes.js",
     "js/fsrs.js",
     "js/storage.js",
     "js/speech.js",

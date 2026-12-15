@@ -179,5 +179,72 @@ window.AKAMI_TF_BANK = [
     correction: '❌ 助詞與授受動詞打架了！「先生に」要配「いただいた」；若用「くださった」主詞必須是「先生が」！',
     vocabId: 'v_n3_ayamari',
     grammarId: 'g_n3_teitadaku'
+  },
+  {
+    id: 'tf_note_01',
+    level: 'N3',
+    isKeigo: true,
+    isPersonalNote: true,
+    prompt: '📓【基礎練習錯題修復】問部長「您聽過這件事嗎？」：\n「部長、この件についてお聞きにしましたか。」',
+    isValid: false,
+    correction: '❌ 錯！沒有「お聞きにする」！尊敬語（問對方聽過沒）是「お聞きになりましたか」；「お聞きする」則是謙讓語（自己請教）。',
+    vocabId: 'pn_113',
+    grammarId: 'g_n3_okikininaru'
+  },
+  {
+    id: 'tf_note_02',
+    level: 'N3',
+    isKeigo: true,
+    isPersonalNote: true,
+    prompt: '📓【基礎練習錯題修復】想請客戶「能否請您說明一下？」：\n「こちらの件、説明させてください。」',
+    isValid: false,
+    correction: '❌ 主詞完全反了！「説明させてください」是「請讓我來說明」（自己做）；請對方說明要用「説明してくださいませんか／ご説明いただけますか」！',
+    vocabId: 'pn_115',
+    grammarId: 'g_n3_sasetekudasai'
+  },
+  {
+    id: 'tf_note_03',
+    level: 'N4',
+    isKeigo: false,
+    isPersonalNote: true,
+    prompt: '📓【歷年自他動詞筆記】描述狀態「這間房間鎖著門」：\n「この部屋は鍵がかかっている。」',
+    isValid: true,
+    correction: '✅ 正確！「鍵がかかる」是自動詞，搭配「ている」表鎖著的狀態；出門動作才用他動詞「鍵をかける」。',
+    vocabId: 'pn_105',
+    grammarId: 'g_n4_kagikakaru'
+  },
+  {
+    id: 'tf_note_04',
+    level: 'N2',
+    isKeigo: false,
+    isPersonalNote: true,
+    prompt: '📓【2024.08 老師紅字訂正】表達「隨著心跳加速而胃痛起來」：\n「心拍数を上げるにつれて、胃痛になった。」',
+    isValid: false,
+    correction: '❌ 自他動詞用錯！緊張時心跳是自己飆高的，必須用自動詞「心拍数が上がるにつれて」（不能寫他動詞「を上げる」）。',
+    vocabId: 'pn_112',
+    grammarId: 'g_n2_nitsurete'
+  },
+  {
+    id: 'tf_note_05',
+    level: 'N2',
+    isKeigo: false,
+    isPersonalNote: true,
+    prompt: '📓【2026 資安課筆記】表達「與其隱匿資安漏洞，不如立刻坦白還比較好」：\n「脆弱性を隠蔽するくらいなら、今すぐ公表したほうがましだ。」',
+    isValid: true,
+    correction: '✅ 正確！「AくらいならBのほうがましだ」表「與其做糟糕的 A，不如選 B 還好得多」，語氣強烈又道地！',
+    vocabId: 'pn_057',
+    grammarId: 'g_n2_kurainara'
+  },
+  {
+    id: 'tf_note_06',
+    level: 'N1',
+    isKeigo: false,
+    isPersonalNote: true,
+    prompt: '📓【2023.10 筆記要點】表達「一進房間，門就自動鎖上了」：\n「部屋に入るが早いか、鍵がかかった。」',
+    isValid: true,
+    correction: '✅ 正確！就像你筆記裡寫的：「〜が早いか」後句常接無個人意志的自動詞或瞬間發生的突發狀況！',
+    vocabId: 'pn_105',
+    grammarId: 'g_n1_gahayaika'
   }
 ];
+

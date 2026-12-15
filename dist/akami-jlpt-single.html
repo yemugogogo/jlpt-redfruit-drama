@@ -2676,8 +2676,498 @@ window.AKAMI_EPISODES = [
       { q: '看到助詞「社長が資料を直して＿＿」，受惠者是「我」，應該填？', answer: 'くださった（尊敬語）', options: ['くださった（尊敬語）', 'いただいた（謙讓語）', 'あげた', 'もらった'], explain: '主詞是「社長が」且恩惠流向「我」，必用てくれる的尊敬語「てくださった」。' },
       { q: '對上司想表達「這件事我來幫您辦」，哪句最得體不踩雷？', answer: '私がいたします（不用てあげます）', options: ['私がいたします（不用てあげます）', '私がやってあげます', '私がしてあげますよ', '私がしてくださいます'], explain: '對上司用「てあげます」帶有施捨語氣，實戰改用謙讓語「いたします／させていただきます」！' }
     ]
+  },
+
+  /* ===================== EP.8 歷年筆記量身改編（N2 資安職場反殺爽劇） ===================== */
+  {
+    id: 'ep-n2-note-cyber',
+    number: 'EP.08',
+    level: 'N2',
+    hasKeigo: true,
+    isPersonalNote: true,
+    genre: 'revenge',
+    genreLabel: '📓 筆記改編・資安反殺',
+    duration: '4 分鐘',
+    title: '試用期菜鳥揭發「資安隱蔽」？黑心部長想甩鍋，卻被我亮出 2 段階認證鐵證反殺！',
+    hook: '100% 由你 2021–2026 課堂筆記高頻詞打造！把 サイバー攻撃、隠蔽、脆弱性、振替出勤、有給休暇 與 くらいなら／かねない 一次演活！',
+    cliffhanger: '剛把黑心部長送進法務部，社長卻拿出一封匿名信：「其實上個月的密碼使い回し，洩密源頭另有其人……」',
+    scenes: [
+      {
+        speaker: '佐藤 遙',
+        role: '試用期資安工程師',
+        avatar: '🛡️',
+        stage: '【深夜伺服器室】剛進公司還在試用期的遙，檢查系統時赫然發現致命漏洞！她衝進部長室警告，再不修補後果不堪設想。',
+        before: 'このまま',
+        mid: 'を放置すれば、大規模なサイバー攻撃を招き',
+        after: '。',
+        fullRuby: 'このまま<ruby>脆弱性<rt>ぜいじゃくせい</rt></ruby>を<ruby>放置<rt>ほうち</rt></ruby>すれば、<ruby>大規模<rt>だいきぼ</rt></ruby>なサイバー<ruby>攻撃<rt>こうげき</rt></ruby>を<ruby>招<rt>まね</rt></ruby>きかねない。',
+        fullPlain: 'このまま脆弱性を放置すれば、大規模なサイバー攻撃を招きかねない。',
+        zh: '如果就這樣放任資安漏洞不管，恐怕會招致大規模的網路攻擊。',
+        ng: '你的 2026 資安筆記＋6 次重複高頻文法！「恐怕會導致壞結果」選哪個？',
+        vocab: {
+          id: 'v_note_zeijakusei',
+          word: '脆弱性',
+          reading: 'ぜいじゃくせい',
+          pos: '名詞（歷年筆記）',
+          level: 'N1',
+          isKeigo: false,
+          meaning: '資安漏洞、脆弱性',
+          conjHint: '讀作 ぜいじゃくせい（IT／資安新聞必備）',
+          answer: '脆弱性',
+          distractors: ['重要性', '確実性', '危険性']
+        },
+        grammar: {
+          id: 'g_note_kanenai',
+          pattern: '〜かねない',
+          level: 'N2',
+          isKeigo: false,
+          family: '負面推測（筆記 6 次）',
+          meaning: '恐怕會～、有可能導致（不好的結果）',
+          connection: '動詞ます幹＋かねない',
+          answer: 'かねない',
+          distractors: ['かねる', 'きれない', 'ざるを得ない'],
+          nuance: '你筆記裡跨年記了 6 次！かねない＝恐致壞結果；かねる＝難以做到（委婉拒絕）。'
+        }
+      },
+      {
+        speaker: '佐藤 遙',
+        role: '試用期資安工程師',
+        avatar: '🔥',
+        stage: '【正面硬剛】黑心部長怕影響自己ノルマ達成與分紅，竟威脅遙把事壓下來！遙冷笑：與其同流合污，不如被開除！',
+        before: '黒田部長は',
+        mid: 'を命じたが、私が試用期間をクビになる',
+        after: '、今すぐ公表したほうがましだ！',
+        fullRuby: '<ruby>黒田部長<rt>くろだぶちょう</rt></ruby>は<ruby>隠蔽<rt>いんぺい</rt></ruby>を<ruby>命<rt>めい</rt></ruby>じたが、<ruby>私<rt>わたし</rt></ruby>が<ruby>試用期間<rt>しようきかん</rt></ruby>をクビになるくらいなら、<ruby>今<rt>いま</rt></ruby>すぐ<ruby>公表<rt>こうひょう</rt></ruby>したほうがましだ！',
+        fullPlain: '黒田部長は隠蔽を命じたが、私が試用期間をクビになるくらいなら、今すぐ公表したほうがましだ！',
+        zh: '黑田部長下令隱匿不報，但與其讓我試用期被炒魷魚（也要幫他背鍋），不如現在就公開還比較好！',
+        ng: '你的筆記高頻詞「隠蔽（4次）」＋「AくらいならBのほうがましだ」！',
+        vocab: {
+          id: 'v_note_inpei',
+          word: '隠蔽',
+          reading: 'いんぺい',
+          pos: '名詞・する動詞（歷年筆記）',
+          level: 'N1',
+          isKeigo: false,
+          meaning: '隱匿、掩蓋真相',
+          conjHint: '讀作 いんぺい（企業「隠蔽体質」＝愛掩蓋問題的文化）',
+          answer: '隠蔽',
+          distractors: ['秘密', '避難', '遮断']
+        },
+        grammar: {
+          id: 'g_n2_kurainara',
+          pattern: 'AくらいならBのほうがましだ',
+          level: 'N2',
+          isKeigo: false,
+          family: '強烈比較取捨（2026 筆記）',
+          meaning: '與其 A（極度不願接受），不如 B 還比較好',
+          connection: '動詞辞書形＋くらいなら、〜ほうがましだ',
+          answer: 'くらいなら',
+          distractors: ['どころか', 'ばかりに', 'ものの'],
+          nuance: 'A 與 B 通常都不是完美選項，但比起最糟的 A，寧願選 B！超適合反殺台詞！'
+        }
+      },
+      {
+        speaker: '佐藤 遙',
+        role: '試用期資安工程師',
+        avatar: '💻',
+        stage: '【鐵證曝光】部長竟反咬一口說資料是被遙賣出去的！遙不慌不忙把投影機切到 2 段階認証登入紀錄——IP 根本是部長自己的端末！',
+        before: '2段階認証のログを見れば、誰がアカウントを',
+        mid: 'か一目瞭然だ。部長も事実を認め',
+        after: '。',
+        fullRuby: '2<ruby>段階認証<rt>だんかいにんしょう</rt></ruby>のログを<ruby>見<rt>み</rt></ruby>れば、<ruby>誰<rt>だれ</rt></ruby>がアカウントを<ruby>乗<rt>の</rt></ruby>っ<ruby>取<rt>と</rt></ruby>ったか<ruby>一目瞭然<rt>いちもくりょうぜん</rt></ruby>だ。<ruby>部長<rt>ぶちょう</rt></ruby>も<ruby>事実<rt>じじつ</rt></ruby>を<ruby>認<rt>みと</rt></ruby>めざるを<ruby>得<rt>え</rt></ruby>ない。',
+        fullPlain: '2段階認証のログを見れば、誰がアカウントを乗っ取ったか一目瞭然だ。部長も事実を認めざるを得ない。',
+        zh: '只要看兩步驟驗證的紀錄，是誰盜用帳號一目了然。部長也不得不承認事實了。',
+        ng: '資安筆記原詞「アカウントを乗っ取る」＋「不得不承認」！',
+        vocab: {
+          id: 'v_note_nottoru',
+          word: '乗っ取る',
+          reading: 'のっとる',
+          pos: '五段動詞（た形・歷年筆記）',
+          level: 'N1',
+          isKeigo: false,
+          meaning: '盜用、劫持、奪取控制權',
+          conjHint: 'る結尾五段促音便：乗っ取る → 乗っ取った',
+          answer: '乗っ取った',
+          distractors: ['乗っ取りた', '乗っ取いた', '乗っ取んだ']
+        },
+        grammar: {
+          id: 'g_note_zaruwoenai',
+          pattern: '〜ざるを得ない',
+          level: 'N2',
+          isKeigo: false,
+          family: '無奈必須（2024.08 筆記）',
+          meaning: '不得不～、迫於無奈只好～',
+          connection: '動詞ない幹＋ざるを得ない（特例：する→せざるを得ない）',
+          answer: 'ざるを得ない',
+          distractors: ['わけにはいかない', 'かねない', 'べくもない'],
+          nuance: '「認める（一段）」去る接「ざるを得ない」→ 認めざるを得ない！'
+        }
+      },
+      {
+        speaker: '佐藤 遙',
+        role: '試用期資安工程師',
+        avatar: '📊',
+        stage: '【緊急董事會】社長立刻召開緊急高層會議，遙在會議正式開始前，先用無懈可擊的商務敬語報告外洩路徑！',
+        swapOrder: true,
+        before: '緊急会議',
+        mid: '、社外への',
+        after: '経路を私からご報告させていただきます。',
+        fullRuby: '<ruby>緊急会議<rt>きんきゅうかいぎ</rt></ruby>に<ruby>先立<rt>さきだ</rt></ruby>ち、<ruby>社外<rt>しゃがい</rt></ruby>への<ruby>流出<rt>りゅうしゅつ</rt></ruby><ruby>経路<rt>けいろ</rt></ruby>を<ruby>私<rt>わたし</rt></ruby>からご<ruby>報告<rt>ほうこく</rt></ruby>させていただきます。',
+        fullPlain: '緊急会議に先立ち、社外への流出経路を私からご報告させていただきます。',
+        zh: '在緊急會議開始之前，容我先向各位報告資料外洩至社外的路徑。',
+        ng: '來自你 2021.08.15 筆記的高階書面文法「在～之前」＋ 資安詞「流出」！',
+        vocab: {
+          id: 'v_note_ryuushutsu',
+          word: '流出',
+          reading: 'りゅうしゅつ',
+          pos: '名詞・する動詞（歷年筆記）',
+          level: 'N2',
+          isKeigo: false,
+          meaning: '外洩、外流（個人情報流出）',
+          conjHint: '讀作 りゅうしゅつ（別跟「流行」搞混！）',
+          answer: '流出',
+          distractors: ['流行', '流通', '流水']
+        },
+        grammar: {
+          id: 'g_note_nisakidachi',
+          pattern: '〜に先立ち（にさきだち）',
+          level: 'N1',
+          isKeigo: true,
+          family: '正式場合時間（2021 筆記）',
+          meaning: '在（重要活動／會議）之前先行～',
+          connection: '名詞／動詞辞書形＋に先立ち（／に先立って）',
+          answer: 'に先立ち',
+          distractors: ['に反して', 'に伴って', 'に応じて'],
+          nuance: '非常正式的商務開場白句型，配「ご報告させていただきます」直接拉滿職場專業度！'
+        }
+      },
+      {
+        speaker: '佐藤 遙',
+        role: '資安部新任課長',
+        avatar: '🙇‍♀️',
+        stage: '【完美逆轉】社長當場眉頭一皺、識破部長多年來的假帳與隱匿，立刻開除部長並提拔遙！遙深深鞠躬致謝。',
+        before: '社長が黒田部長の嘘を',
+        mid: '',
+        after: 'おかげで、会社の信用が守られました。',
+        fullRuby: '<ruby>社長<rt>しゃちょう</rt></ruby>が<ruby>黒田部長<rt>くろだぶちょう</rt></ruby>の<ruby>嘘<rt>うそ</rt></ruby>を<ruby>見抜<rt>みぬ</rt></ruby>いてくださったおかげで、<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>信用<rt>しんよう</rt></ruby>が<ruby>守<rt>まも</rt></ruby>られました。',
+        fullPlain: '社長が黒田部長の嘘を見抜いてくださったおかげで、会社の信用が守られました。',
+        zh: '多虧社長識破了黑田部長的謊言，公司的信譽才得以守住。',
+        ng: '筆記出現 3 次的「見抜く（識破）」＋主詞是「社長が」，授受敬語選哪個？',
+        vocab: {
+          id: 'v_note_minuku',
+          word: '見抜く',
+          reading: 'みぬく',
+          pos: '五段動詞（て形・歷年筆記）',
+          level: 'N1',
+          isKeigo: false,
+          meaning: '看穿、識破',
+          conjHint: 'く結尾五段い音便：見抜く → 見抜いて',
+          answer: '見抜いて',
+          distractors: ['見抜って', '見抜んで', '見抜きて']
+        },
+        grammar: {
+          id: 'g_note_tekudasatta',
+          pattern: '〜てくださった（てくれる敬語）',
+          level: 'N3',
+          isKeigo: true,
+          family: '授受敬語實戰',
+          meaning: '承蒙（尊長主動）為我們做～',
+          connection: '尊長が＋動詞て形＋くださる',
+          answer: 'くださった',
+          distractors: ['いただいた', 'あげた', 'さしあげた'],
+          nuance: '看助詞秒判：「社長が（主詞）」配「くださった」；若說「社長に」才配「いただいた」！'
+        }
+      },
+      {
+        speaker: '佐藤 遙',
+        role: '資安部新任課長',
+        avatar: '✨',
+        stage: '【爽劇收尾】新制度上線！不但取消無意義的補班，還大幅升級員工福利——遙終於迎來夢寐以求的合理職場！',
+        before: '振替出勤や福利厚生まで改善され、',
+        mid: 'が取りやすい職場になる',
+        after: '！',
+        fullRuby: '<ruby>振替出勤<rt>ふりかえしゅっきん</rt></ruby>や<ruby>福利厚生<rt>ふくりこうせい</rt></ruby>まで<ruby>改善<rt>かいぜん</rt></ruby>され、<ruby>有給休暇<rt>ゆうきゅうきゅうか</rt></ruby>が<ruby>取<rt>と</rt></ruby>りやすい<ruby>職場<rt>しょくば</rt></ruby>になるに<ruby>越<rt>こ</rt></ruby>したことはない！',
+        fullPlain: '振替出勤や福利厚生まで改善され、有給休暇が取りやすい職場になるに越したことはない！',
+        zh: '連補班跟員工福利都獲得改善，能成為好請特休假的職場真是再好不過了！',
+        ng: '你跨 4 年記了 9 次的「特休假」＋ 2021 筆記文法「再好不過」！',
+        vocab: {
+          id: 'v_note_yuukyuu',
+          word: '有給休暇',
+          reading: 'ゆうきゅうきゅうか',
+          pos: '名詞（歷年筆記 9 次！）',
+          level: 'N2',
+          isKeigo: false,
+          meaning: '特休假、帶薪休假',
+          conjHint: '筆記跨 4 年重複 9 次！口語常講「有給を取る」。',
+          answer: '有給休暇',
+          distractors: ['休日出勤', '定年退職', '試用期間']
+        },
+        grammar: {
+          id: 'g_note_nikoshitakoto',
+          pattern: '〜に越したことはない（にこしたことはない）',
+          level: 'N2',
+          isKeigo: false,
+          family: '最佳建議（2021.10 筆記）',
+          meaning: '～是再好不過的、最好能～',
+          connection: '動詞辞書形／形容詞／名詞＋に越したことはない',
+          answer: 'に越したことはない',
+          distractors: ['どころではない', 'に違いない', 'わけがない'],
+          nuance: '「ないほうが良いに越したことはない」「早いに越したことはない」都是超常用母語句！'
+        }
+      }
+    ],
+    recap: [
+      { q: '「AくらいならBのほうがましだ」最精準的語氣是？', answer: '與其勉強接受糟糕的 A，不如選 B 還比較好', options: ['與其勉強接受糟糕的 A，不如選 B 還比較好', '因為 A 的關係，B 變得更好了', '不論 A 還是 B 都一樣棒', 'A 剛做完就立刻發生 B'], explain: '表示兩害相權取其輕，常用於下定決心或強烈拒絕 A 時！' },
+      { q: '你筆記重複出現 6 次的「〜かねない」與「〜かねる」差別是？', answer: 'かねない＝恐怕會導致壞結果；かねる＝難以做到（委婉拒絕）', options: ['かねない＝恐怕會導致壞結果；かねる＝難以做到（委婉拒絕）', '兩者意思完全相同', 'かねない＝不可能；かねる＝必定會', 'かねない是敬語；かねる是常體'], explain: '招きかねない（恐招致攻擊）vs 決めかねる（難以決定，見你 2021.07 筆記）！' },
+      { q: '以下哪個詞代表「特休假」、在你的歷年筆記中出現了高達 9 次？', answer: '有給休暇（ゆうきゅうきゅうか）', options: ['有給休暇（ゆうきゅうきゅうか）', '振替出勤（ふりかえしゅっきん）', '福利厚生（ふくりこうせい）', '試用期間（しようきかん）'], explain: '這四個全是你職場筆記的高頻明星，這次一次全部記牢！' }
+    ]
+  },
+
+  /* ===================== EP.9 歷年筆記量身改編（N1 凶宅都市傳說怪談＋自他動詞／敬語修正） ===================== */
+  {
+    id: 'ep-n1-note-horror',
+    number: 'EP.09',
+    level: 'N1',
+    hasKeigo: true,
+    isPersonalNote: true,
+    genre: 'horror',
+    genreLabel: '📓 筆記改編・凶宅怪談',
+    duration: '4 分鐘',
+    title: '築20年「事故物件」半夜漏水？門竟然自己鎖上——這就是都市傳說的真相！',
+    hook: '把你筆記裡最愛的怪談詞（事故物件／都市伝説／霊感が強い／水漏れ／除湿機）＋自他動詞與《基礎練習》敬語錯題一次修復！',
+    cliffhanger: '大家這才鬆了一口氣——但轉頭看向陽台（ベランダ）時，剛才明明空無一物的地上，竟多了一盤熱騰騰的お供え物……',
+    scenes: [
+      {
+        speaker: '高橋 凜',
+        role: '剛搬進便宜套房的上班族',
+        avatar: '🏚️',
+        stage: '【凶宅簽約】距離最近車站只要 1 分鐘、房租卻便宜一半！凜開開心心簽了約，搬進來第一晚才發現事有蹊蹺。',
+        before: '最寄駅から徒歩1分の',
+        mid: 'だと知らずに契約した',
+        after: '、初日から背筋が凍った。',
+        fullRuby: '<ruby>最寄駅<rt>もよりえき</rt></ruby>から<ruby>徒歩<rt>とほ</rt></ruby>1<ruby>分<rt>ふん</rt></ruby>の<ruby>事故物件<rt>じこぶっけん</rt></ruby>だと<ruby>知<rt>し</rt></ruby>らずに<ruby>契約<rt>けいやく</rt></ruby>したものだから、<ruby>初日<rt>しょにち</rt></ruby>から<ruby>背筋<rt>せすじ</rt></ruby>が<ruby>凍<rt>こお</rt></ruby>った。',
+        fullPlain: '最寄駅から徒歩1分の事故物件だと知らずに契約したものだから、初日から背筋が凍った。',
+        zh: '因為不知道那是離最近車站只要 1 分鐘的凶宅就簽了約，第一天就嚇得背脊發涼。',
+        ng: '筆記出現 4 次的「凶宅」＋ 2021.10 筆記文法「因為（帶著無奈／辯解語氣）」！',
+        vocab: {
+          id: 'v_note_jikobukken',
+          word: '事故物件',
+          reading: 'じこぶっけん',
+          pos: '名詞（歷年筆記 4 次）',
+          level: 'N2',
+          isKeigo: false,
+          meaning: '凶宅、曾發生事故的房屋',
+          conjHint: '讀作 じこぶっけん（租屋怪談必備！）',
+          answer: '事故物件',
+          distractors: ['共有部分', '消耗品', '証券会社']
+        },
+        grammar: {
+          id: 'g_note_monodakara',
+          pattern: '〜ものだから',
+          level: 'N2',
+          isKeigo: false,
+          family: '委婉因果辯解（2021 筆記）',
+          meaning: '因為～（帶有無奈、非刻意造成的辯解感）',
+          connection: '普通形（な形／名詞＋な）＋ものだから',
+          answer: 'ものだから',
+          distractors: ['ものの', 'ものなら', 'ものだ'],
+          nuance: '2021.10.17 筆記重點：口語常縮略成「もんだから」，專門用來解釋「不是我故意的」！'
+        }
+      },
+      {
+        speaker: '高橋 凜',
+        role: '剛搬進便宜套房的上班族',
+        avatar: '🔒',
+        stage: '【自動鎖門異象】房內潮濕得異常，凜剛把除濕機按下開關，背後玄關的門鎖竟然「咔嚓」一聲自己鎖上了（鍵がかかった）！',
+        before: '部屋に入って',
+        mid: 'をつける',
+        after: '、玄関の鍵が勝手にガチャンとかかった！',
+        fullRuby: '<ruby>部屋<rt>へや</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って<ruby>除湿機<rt>じょしつき</rt></ruby>をつけるが<ruby>早<rt>はや</rt></ruby>いか、<ruby>玄関<rt>げんかん</rt></ruby>の<ruby>鍵<rt>かぎ</rt></ruby>が<ruby>勝手<rt>かって</rt></ruby>にガチャンとかかった！',
+        fullPlain: '部屋に入って除湿機をつけるが早いか、玄関の鍵が勝手にガチャンとかかった！',
+        zh: '我一進房間剛把除濕機打開，玄關的門鎖竟然自己「咔嚓」一聲鎖上了！',
+        ng: '筆記重複 9 次的「除湿機」＋ 2023.10.01 筆記「剛一～就（接自動詞／非意志事件）」！',
+        vocab: {
+          id: 'v_note_joshitsuki',
+          word: '除湿機',
+          reading: 'じょしつき',
+          pos: '名詞（歷年筆記 9 次！）',
+          level: 'N2',
+          isKeigo: false,
+          meaning: '除濕機',
+          conjHint: '讀作 じょしつき（不是 じょしつ「き」以外的亂讀！）；注意本句後面的「鍵がかかった（自動詞）」！',
+          answer: '除湿機',
+          distractors: ['冷蔵庫', '洗濯機', '掃除機']
+        },
+        grammar: {
+          id: 'g_note_gahayaika',
+          pattern: '〜が早いか',
+          level: 'N1',
+          isKeigo: false,
+          family: '瞬間連動（2023.10 筆記）',
+          meaning: '剛一～、下一瞬間立刻～',
+          connection: '動詞辞書形＋が早いか（後項多為突發事件或自動詞）',
+          answer: 'が早いか',
+          distractors: ['ばかりに', 'くせして', 'ものの'],
+          nuance: '呼應你 2023.10.01 筆記：「が早いか＝か〜ないかのうちに → 無個人意志、常接自動詞」！'
+        }
+      },
+      {
+        speaker: '高橋 凜',
+        role: '靈感體質房客',
+        avatar: '😱',
+        stage: '【心跳飆高】走廊突然傳來濕答答的腳步聲！天生八字輕（霊感が強い）的凜心跳飆升（心拍数が上がる），嚇得全身發抖！',
+        before: '霊感が強い私は、暗闇の足音に',
+        mid: '',
+        after: '。',
+        fullRuby: '<ruby>霊感<rt>れいかん</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>い<ruby>私<rt>わたし</rt></ruby>は、<ruby>暗闇<rt>くらやみ</rt></ruby>の<ruby>足音<rt>あしおと</rt></ruby>に<ruby>怯<rt>おび</rt></ruby>えないではいられなかった。',
+        fullPlain: '霊感が強い私は、暗闇の足音に怯えないではいられなかった。',
+        zh: '靈感體質的我，聽到黑暗中的腳步聲忍不住害怕得發抖。',
+        ng: '筆記出現 3 次的「怯える（害怕發抖）」＋ 2021.08.08 筆記「忍不住～」！',
+        vocab: {
+          id: 'v_note_obieru',
+          word: '怯える',
+          reading: 'おびえる',
+          pos: '一段動詞（ない幹・歷年筆記）',
+          level: 'N1',
+          isKeigo: false,
+          meaning: '害怕發抖、膽怯',
+          conjHint: '一段動詞去る接ない：怯える → 怯え（ない）',
+          answer: '怯え',
+          distractors: ['怯わ', '怯ら', '怯い']
+        },
+        grammar: {
+          id: 'g_note_naidewairarenai',
+          pattern: '〜ないではいられない（＝〜ずにはいられない）',
+          level: 'N2',
+          isKeigo: false,
+          family: '無法自抑（2021.08 筆記）',
+          meaning: '忍不住～、情不自禁地～',
+          connection: '動詞ない幹＋ないではいられない／ずにはいられない',
+          answer: 'ないではいられなかった',
+          distractors: ['わけにはいかなかった', 'ざるを得なかった', 'べくもなかった'],
+          nuance: '來自你 2021.08.08 筆記！表示發自生理或情感的「克制不住」；注意「する」接ずにはいられない時要變「せずにはいられない」。'
+        }
+      },
+      {
+        speaker: '高橋 凜',
+        role: '靈感體質房客',
+        avatar: '🔦',
+        stage: '【鼓起勇氣追查】凜抓起手電筒往共用走廊深處走去——一走到那扇積滿灰塵（埃が被った）的門前，她就要揭開都市傳說的真相！',
+        before: '廊下の埃が被った扉の向こうに',
+        mid: '',
+        after: '、都市伝説の真相を確かめるつもりだった。',
+        fullRuby: '<ruby>廊下<rt>ろうか</rt></ruby>の<ruby>埃<rt>ほこり</rt></ruby>が<ruby>被<rt>かぶ</rt></ruby>った<ruby>扉<rt>とびら</rt></ruby>の<ruby>向<rt>む</rt></ruby>こうに<ruby>辿<rt>たど</rt></ruby>り<ruby>着<rt>つ</rt></ruby>き<ruby>次第<rt>しだい</rt></ruby>、<ruby>都市伝説<rt>としでんせつ</rt></ruby>の<ruby>真相<rt>しんそう</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめるつもりだった。',
+        fullPlain: '廊下の埃が被った扉の向こうに辿り着き次第、都市伝説の真相を確かめるつもりだった。',
+        zh: '我原本打算一抵達走廊積滿灰塵的門後面，就立刻查明都市傳說的真相。',
+        ng: '筆記出現 3 次的「辿り着く（好不容易抵達）」＋ 2021.08.29 筆記「一～就立刻～」！',
+        vocab: {
+          id: 'v_note_tadoritsuku',
+          word: '辿り着く',
+          reading: 'たどりつく',
+          pos: '五段動詞（ます幹・歷年筆記）',
+          level: 'N1',
+          isKeigo: false,
+          meaning: '好不容易抵達、追尋到',
+          conjHint: '接「次第」用ます幹：辿り着く → 辿り着き',
+          answer: '辿り着き',
+          distractors: ['辿り着く', '辿り着いて', '辿り着いた']
+        },
+        grammar: {
+          id: 'g_note_shidai',
+          pattern: '〜次第（しだい）',
+          level: 'N2',
+          isKeigo: false,
+          family: '即時行動（2021.08 筆記）',
+          meaning: '一～就立刻～（後句表說話人意志／計畫）',
+          connection: '動詞ます幹＋次第',
+          answer: '次第',
+          distractors: ['が早いか', 'つつ', 'なりに'],
+          nuance: '與第 2 幕「が早いか」絕妙對比！次第＝一完成就按計畫去做（有意志）；が早いか＝瞬間突發（無意志）！'
+        }
+      },
+      {
+        speaker: '高橋 凜',
+        role: '真相揭曉哭笑不得',
+        avatar: '💧',
+        stage: '【爆笑小反轉】推開門一看——根本沒有幽靈，只是屋齡 20 年的老舊水管嚴重漏水，滴水聲迴盪得像腳步聲，連隔壁鄰居都嚇跑了！',
+        before: '老朽化した',
+        mid: '配管のせいで、隣の住人',
+        after: '怖がって引っ越しただけだったのか！',
+        fullRuby: '<ruby>老朽化<rt>ろうきゅうか</rt></ruby>した<ruby>水漏<rt>みずも</rt></ruby>れ<ruby>配管<rt>はいかん</rt></ruby>のせいで、<ruby>隣<rt>となり</rt></ruby>の<ruby>住人<rt>じゅうにん</rt></ruby>すら<ruby>怖<rt>こわ</rt></ruby>がって<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>しただけだったのか！',
+        fullPlain: '老朽化した水漏れ配管のせいで、隣の住人すら怖がって引っ越しただけだったのか！',
+        zh: '原來只是因為老舊漏水的水管，連隔壁房客都嚇得搬走了而已嗎！',
+        ng: '你跨 5 年記了 8 次的「水漏れ」＋ 2021.06 筆記「甚至連～都（＝さえ）」！',
+        vocab: {
+          id: 'v_note_mizumore',
+          word: '水漏れ',
+          reading: 'みずもれ',
+          pos: '名詞（歷年筆記 8 次！）',
+          level: 'N2',
+          isKeigo: false,
+          meaning: '漏水',
+          conjHint: '讀作 みずもれ（漏れる名詞化）',
+          answer: '水漏れ',
+          distractors: ['水不足', '水浴び', '水着']
+        },
+        grammar: {
+          id: 'g_note_sura',
+          pattern: '〜すら（＝〜さえ）',
+          level: 'N1',
+          isKeigo: false,
+          family: '舉極端例（2021.06 筆記）',
+          meaning: '甚至連～都',
+          connection: '名詞（＋助詞）＋すら',
+          answer: 'すら',
+          distractors: ['のみ', 'ばかり', 'ほど'],
+          nuance: '你 2021 筆記連續記了三次「名詞＋すら＝名詞＋さえ（even〜）」，比さえ更偏書面與戲劇感！'
+        }
+      },
+      {
+        speaker: '高橋 凜',
+        role: '向房東確認真相',
+        avatar: '🙇‍♀️',
+        stage: '【敬語終極校正・懸念斷章】凜禮貌詢問房東是否早已聽過關於前房客的傳言——等等，千萬別再說錯成「お聞きにする」！',
+        before: '大家さんは前住人の',
+        mid: 'に関わる噂を、すでにご自身で',
+        after: 'か？',
+        fullRuby: '<ruby>大家<rt>おおや</rt></ruby>さんは<ruby>前住人<rt>ぜんじゅうにん</rt></ruby>の<ruby>尊厳<rt>そんげん</rt></ruby>に<ruby>関<rt>かか</rt></ruby>わる<ruby>噂<rt>うわさ</rt></ruby>を、すでにご<ruby>自身<rt>じしん</rt></ruby>でお<ruby>聞<rt>き</rt></ruby>きになりましたか？',
+        fullPlain: '大家さんは前住人の尊厳に関わる噂を、すでにご自身でお聞きになりましたか？',
+        zh: '房東先生，您本人已經聽過關於前房客尊嚴的那些傳言了嗎？',
+        ng: '🩺 修正《基礎練習 2024.08.15》錯題！問對方聽了沒是「お聞きになる」還是「お聞きにする」？',
+        vocab: {
+          id: 'v_note_songen',
+          word: '尊厳',
+          reading: 'そんげん',
+          pos: '名詞（歷年筆記 8 次！）',
+          level: 'N1',
+          isKeigo: false,
+          meaning: '尊嚴',
+          conjHint: '跨 5 年記了 8 次的 N1 核心詞：そんげん！',
+          answer: '尊厳',
+          distractors: ['尊敬', '厳格', '存在']
+        },
+        grammar: {
+          id: 'g_n3_okikininaru',
+          pattern: 'お聞きになる（尊敬語）vs お聞きする（謙讓語）',
+          level: 'N3',
+          isKeigo: true,
+          family: '基礎練習錯題修復',
+          meaning: '（尊長）聽／聽說（聞く之尊敬語）',
+          connection: 'お＋動詞ます幹＋になる（切勿誤寫成「お聞きにする」！）',
+          answer: 'お聞きになりました',
+          distractors: ['お聞きにしました', 'お聞きしました', 'お聞きいたしました'],
+          nuance: '🩺 幫你把《基礎練習 2024.08.15》徹底修好：對方聽＝お聞きになる；自己問＝お聞きする，不存在「お聞きにする」！'
+        }
+      }
+    ],
+    recap: [
+      { q: '《基礎練習 2024.08.15》錯題修復：問客戶「您聽過這件事嗎？」哪個才正確？', answer: 'お聞きになりましたか（尊敬語）', options: ['お聞きになりましたか（尊敬語）', 'お聞きにしましたか', 'お聞きしましたか', 'お聞きいたしましたか'], explain: '絕對沒有「お聞きにする」！對方動作＝お〜になる；自己動作＝お〜する！' },
+      { q: '同集對比：「〜が早いか」與「〜次第」核心差別是？', answer: 'が早いか＝瞬間突發（無意志、常接自動詞）；次第＝一完成就按計畫做（有意志）', options: ['が早いか＝瞬間突發（無意志、常接自動詞）；次第＝一完成就按計畫做（有意志）', '兩者完全可以隨意互換', '次第只能用於過去式；が早いか只能用於未來式', 'が早いか是敬語；次第是口語'], explain: '呼應你 2023.10.01 與 2021.08.29 兩篇筆記的完美對照！' },
+      { q: '描述「門自己鎖著」要用哪個動詞與助詞？', answer: '鍵がかかっている（自動詞）', options: ['鍵がかかっている（自動詞）', '鍵をかけている（他動詞）', '鍵をかかる', '鍵がかける'], explain: '自動詞「鍵がかかる」配助詞「が」表鎖著狀態；人去鎖門才用他動詞「鍵をかける」！' }
+    ]
   }
 ];
+
 
 
 /* === data/bank.js === */
@@ -2862,7 +3352,211 @@ window.AKAMI_TF_BANK = [
     correction: '❌ 助詞與授受動詞打架了！「先生に」要配「いただいた」；若用「くださった」主詞必須是「先生が」！',
     vocabId: 'v_n3_ayamari',
     grammarId: 'g_n3_teitadaku'
+  },
+  {
+    id: 'tf_note_01',
+    level: 'N3',
+    isKeigo: true,
+    isPersonalNote: true,
+    prompt: '📓【基礎練習錯題修復】問部長「您聽過這件事嗎？」：\n「部長、この件についてお聞きにしましたか。」',
+    isValid: false,
+    correction: '❌ 錯！沒有「お聞きにする」！尊敬語（問對方聽過沒）是「お聞きになりましたか」；「お聞きする」則是謙讓語（自己請教）。',
+    vocabId: 'pn_113',
+    grammarId: 'g_n3_okikininaru'
+  },
+  {
+    id: 'tf_note_02',
+    level: 'N3',
+    isKeigo: true,
+    isPersonalNote: true,
+    prompt: '📓【基礎練習錯題修復】想請客戶「能否請您說明一下？」：\n「こちらの件、説明させてください。」',
+    isValid: false,
+    correction: '❌ 主詞完全反了！「説明させてください」是「請讓我來說明」（自己做）；請對方說明要用「説明してくださいませんか／ご説明いただけますか」！',
+    vocabId: 'pn_115',
+    grammarId: 'g_n3_sasetekudasai'
+  },
+  {
+    id: 'tf_note_03',
+    level: 'N4',
+    isKeigo: false,
+    isPersonalNote: true,
+    prompt: '📓【歷年自他動詞筆記】描述狀態「這間房間鎖著門」：\n「この部屋は鍵がかかっている。」',
+    isValid: true,
+    correction: '✅ 正確！「鍵がかかる」是自動詞，搭配「ている」表鎖著的狀態；出門動作才用他動詞「鍵をかける」。',
+    vocabId: 'pn_105',
+    grammarId: 'g_n4_kagikakaru'
+  },
+  {
+    id: 'tf_note_04',
+    level: 'N2',
+    isKeigo: false,
+    isPersonalNote: true,
+    prompt: '📓【2024.08 老師紅字訂正】表達「隨著心跳加速而胃痛起來」：\n「心拍数を上げるにつれて、胃痛になった。」',
+    isValid: false,
+    correction: '❌ 自他動詞用錯！緊張時心跳是自己飆高的，必須用自動詞「心拍数が上がるにつれて」（不能寫他動詞「を上げる」）。',
+    vocabId: 'pn_112',
+    grammarId: 'g_n2_nitsurete'
+  },
+  {
+    id: 'tf_note_05',
+    level: 'N2',
+    isKeigo: false,
+    isPersonalNote: true,
+    prompt: '📓【2026 資安課筆記】表達「與其隱匿資安漏洞，不如立刻坦白還比較好」：\n「脆弱性を隠蔽するくらいなら、今すぐ公表したほうがましだ。」',
+    isValid: true,
+    correction: '✅ 正確！「AくらいならBのほうがましだ」表「與其做糟糕的 A，不如選 B 還好得多」，語氣強烈又道地！',
+    vocabId: 'pn_057',
+    grammarId: 'g_n2_kurainara'
+  },
+  {
+    id: 'tf_note_06',
+    level: 'N1',
+    isKeigo: false,
+    isPersonalNote: true,
+    prompt: '📓【2023.10 筆記要點】表達「一進房間，門就自動鎖上了」：\n「部屋に入るが早いか、鍵がかかった。」',
+    isValid: true,
+    correction: '✅ 正確！就像你筆記裡寫的：「〜が早いか」後句常接無個人意志的自動詞或瞬間發生的突發狀況！',
+    vocabId: 'pn_105',
+    grammarId: 'g_n1_gahayaika'
   }
+];
+
+
+
+/* === data/personal_notes.js === */
+/* 歷年 Google Drive 課堂筆記（2021–2026，共 232 份檔案）精選去重 120 筆核心補充詞卡 */
+window.AKAMI_PERSONAL_NOTES = [
+  /* ===== 1. 高頻遺忘必殺（跨年份重複查 5–12 次） ===== */
+  { id: 'pn_001', word: '刑務所', reading: 'けいむしょ', meaning: '監獄', category: '高頻遺忘必殺', level: 'N2', freq: 12, years: '2021–2025', tip: '筆記跨 4 年出現 12 次！刑務所（けいむしょ）＝監獄。' },
+  { id: 'pn_002', word: '麻薬', reading: 'まやく', meaning: '毒品', category: '高頻遺忘必殺', level: 'N1', freq: 9, years: '2021–2026', tip: '跨 5 年出現 9 次，注意讀音 まやく。' },
+  { id: 'pn_003', word: '有給休暇', reading: 'ゆうきゅうきゅうか', meaning: '特休假、帶薪休假', category: '高頻遺忘必殺', level: 'N2', freq: 9, years: '2022–2025', tip: '職場口語常簡稱「有給（ゆうきゅう）」，搭配「有給を取る」。' },
+  { id: 'pn_004', word: '除湿機', reading: 'じょしつき', meaning: '除濕機', category: '高頻遺忘必殺', level: 'N2', freq: 9, years: '2022–2026', tip: '跨 4 年出現 9 次！注意「湿」讀作 しつ → じょしつき。' },
+  { id: 'pn_005', word: 'ベランダ', reading: 'べらんだ', meaning: '陽台', category: '高頻遺忘必殺', level: 'N3', freq: 8, years: '2021–2026', tip: '外來語 veranda，6 年內出現 8 次的居家必考詞。' },
+  { id: 'pn_006', word: '受け入れる', reading: 'うけいれる', meaning: '接受、接納', category: '高頻遺忘必殺', level: 'N2', freq: 8, years: '2021–2025', tip: '一段複合動詞：現実を受け入れる（接受現實）。' },
+  { id: 'pn_007', word: '尊厳', reading: 'そんげん', meaning: '尊嚴', category: '高頻遺忘必殺', level: 'N1', freq: 8, years: '2022–2026', tip: '跨 5 年出現 8 次！常用於「人間の尊厳」「尊厳を守る」。' },
+  { id: 'pn_008', word: '水漏れ', reading: 'みずもれ', meaning: '漏水', category: '高頻遺忘必殺', level: 'N2', freq: 8, years: '2022–2025', tip: '漏れる（もれる）名詞化 → 水漏れ（みずもれ），跨 5 年 8 次！' },
+  { id: 'pn_009', word: '人手不足', reading: 'ひとでぶそく', meaning: '人手不足、缺工', category: '高頻遺忘必殺', level: 'N2', freq: 8, years: '2022–2026', tip: '注意「人手」是訓讀 ひとで，不是 じんしゅ！' },
+  { id: 'pn_010', word: '手数料', reading: 'てすうりょう', meaning: '手續費', category: '高頻遺忘必殺', level: 'N2', freq: 8, years: '2022–2025', tip: '銀行轉帳／證券交易必備：振込手数料（ふりこみてすうりょう）。' },
+  { id: 'pn_011', word: '気候変動', reading: 'きこうへんどう', meaning: '氣候變遷', category: '高頻遺忘必殺', level: 'N2', freq: 8, years: '2022–2025', tip: '跨 4 年 8 次的高頻時事新聞詞。' },
+  { id: 'pn_012', word: '給食', reading: 'きゅうしょく', meaning: '營養午餐（學校供餐）', category: '高頻遺忘必殺', level: 'N2', freq: 8, years: '2021–2025', tip: '日本中小學的「学校給食」。' },
+  { id: 'pn_013', word: '祝日', reading: 'しゅくじつ', meaning: '國定假日', category: '高頻遺忘必殺', level: 'N3', freq: 8, years: '2022–2025', tip: '讀音 しゅくじつ，別和「休日（きゅうじつ）」混讀。' },
+  { id: 'pn_014', word: '倉庫', reading: 'そうこ', meaning: '倉庫', category: '高頻遺忘必殺', level: 'N2', freq: 8, years: '2022–2024', tip: '音讀 そうこ，跨多月反覆出現 8 次。' },
+  { id: 'pn_015', word: '便座', reading: 'べんざ', meaning: '馬桶坐墊', category: '高頻遺忘必殺', level: 'N2', freq: 8, years: '2025–2026', tip: '溫水免治馬桶坐墊：温水洗浄便座。' },
+  { id: 'pn_016', word: '接待', reading: 'せったい', meaning: '應酬、招待客戶', category: '高頻遺忘必殺', level: 'N1', freq: 7, years: '2021–2025', tip: '跨 5 年 7 次，日本商務文化常見詞（接待費）。' },
+  { id: 'pn_017', word: '客引き', reading: 'きゃくひき', meaning: '街頭拉客', category: '高頻遺忘必殺', level: 'N1', freq: 7, years: '2021–2026', tip: '新宿歌舞伎町等鬧區常見警告標語「客引きに注意」。' },
+  { id: 'pn_018', word: '駐在員', reading: 'ちゅうざいいん', meaning: '外派人員', category: '高頻遺忘必殺', level: 'N1', freq: 7, years: '2022–2025', tip: '海外駐在員＝被總公司派駐海外的分公司員工。' },
+  { id: 'pn_019', word: '振替出勤', reading: 'ふりかえしゅっきん', meaning: '補班、調班出勤', category: '高頻遺忘必殺', level: 'N2', freq: 7, years: '2021–2024', tip: '台灣人跟日本老師聊連假最常想講的詞！對應「振替休日（補假）」。' },
+  { id: 'pn_020', word: '永住権', reading: 'えいじゅうけん', meaning: '永久居留權', category: '高頻遺忘必殺', level: 'N1', freq: 6, years: '2022–2025', tip: '搭配動詞「永住権を取得する（取得永住權）」。' },
+  { id: 'pn_021', word: '財閥', reading: 'ざいばつ', meaning: '財閥、大型企業集團', category: '高頻遺忘必殺', level: 'N1', freq: 6, years: '2021–2025', tip: '讀作 ざいばつ，紅果霸總劇必備詞！' },
+  { id: 'pn_022', word: '人身売買', reading: 'じんしんばいばい', meaning: '人口販運', category: '高頻遺忘必殺', level: 'N1', freq: 6, years: '2023–2026', tip: '注意「身」讀 しん，「買」有濁音 ばいばい。' },
+  { id: 'pn_023', word: '拷問', reading: 'ごうもん', meaning: '拷問、嚴刑逼供', category: '高頻遺忘必殺', level: 'N1', freq: 6, years: '2023–2025', tip: '注意「拷」讀濁音 ごうもん。' },
+  { id: 'pn_024', word: '日焼け止めを塗る', reading: 'ひやけどめをぬる', meaning: '擦防曬乳', category: '高頻遺忘必殺', level: 'N2', freq: 6, years: '2022–2025', tip: '跨 4 年出現 6 次的實用搭配！動詞用「塗る（ぬる）」。' },
+  { id: 'pn_025', word: '消耗品', reading: 'しょうもうひん', meaning: '消耗品', category: '高頻遺忘必殺', level: 'N2', freq: 6, years: '2024–2026', tip: '「耗」習慣讀作 もう（しょうもうひん）。' },
+  { id: 'pn_026', word: '孤独死', reading: 'こどくし', meaning: '孤獨死', category: '高頻遺忘必殺', level: 'N1', freq: 5, years: '2021–2026', tip: '跨 5 年 5 次，日本高齡社會報導超高頻詞。' },
+  { id: 'pn_027', word: '不倫', reading: 'ふりん', meaning: '外遇、婚外情', category: '高頻遺忘必殺', level: 'N2', freq: 6, years: '2021–2024', tip: '紅果狗血劇與日本八卦新聞必備詞彙。' },
+  { id: 'pn_028', word: '兵役', reading: 'へいえき', meaning: '兵役', category: '高頻遺忘必殺', level: 'N1', freq: 6, years: '2021–2024', tip: '聊台韓兵役制度必用：兵役義務（へいえきぎむ）。' },
+  { id: 'pn_029', word: '根拠', reading: 'こんきょ', meaning: '根據、論據', category: '高頻遺忘必殺', level: 'N1', freq: 6, years: '2022–2025', tip: '常用搭配「根拠がない（毫無根據）」「根拠を示す」。' },
+  { id: 'pn_030', word: '倒産', reading: 'とうさん', meaning: '倒閉、破產', category: '高頻遺忘必殺', level: 'N2', freq: 5, years: '2022–2025', tip: '公司倒閉用「倒産する」，個人破產用「自己破産」。' },
+
+  /* ===== 2. 職場・商務・金融 ===== */
+  { id: 'pn_031', word: '試用期間', reading: 'しようきかん', meaning: '試用期', category: '職場・商務・金融', level: 'N2', freq: 6, years: '2022–2025', tip: '入職合約常見：試用期間は3か月です。' },
+  { id: 'pn_032', word: '福利厚生', reading: 'ふくりこうせい', meaning: '員工福利制度', category: '職場・商務・金融', level: 'N1', freq: 5, years: '2022–2025', tip: '求職面試必問詞：福利厚生が充実している。' },
+  { id: 'pn_033', word: '休日出勤', reading: 'きゅうじつしゅっきん', meaning: '假日加班出勤', category: '職場・商務・金融', level: 'N2', freq: 5, years: '2022–2025', tip: '與「振替出勤」成對記，口語常略稱「休出」。' },
+  { id: 'pn_034', word: '厚生年金', reading: 'こうせいねんきん', meaning: '上班族退休年金（勞保年金）', category: '職場・商務・金融', level: 'N1', freq: 5, years: '2022–2025', tip: '筆記重點：会社員向け；自由業則保「国民年金」。' },
+  { id: 'pn_035', word: '国民年金', reading: 'こくみんねんきん', meaning: '國民年金（自營／自由業）', category: '職場・商務・金融', level: 'N1', freq: 5, years: '2022–2025', tip: '筆記註解：会社員じゃない人、自営業、フリーランス向け。' },
+  { id: 'pn_036', word: '定年退職', reading: 'ていねんたいしょく', meaning: '屆齡退休', category: '職場・商務・金融', level: 'N2', freq: 5, years: '2022–2025', tip: '到了規定年齡（通常 60–65 歲）退休。' },
+  { id: 'pn_037', word: '証券会社', reading: 'しょうけんがいしゃ', meaning: '證券公司', category: '職場・商務・金融', level: 'N2', freq: 6, years: '2022–2025', tip: '注意連濁：しょうけん「がい」しゃ。' },
+  { id: 'pn_038', word: '肩書き', reading: 'かたがき', meaning: '頭銜、職稱', category: '職場・商務・金融', level: 'N1', freq: 3, years: '2022–2024', tip: '筆記對照：肩書き（かたがき）→ 職位（しょくい）。' },
+  { id: 'pn_039', word: 'ノルマ達成', reading: 'のるまたっせい', meaning: '達成業績配額', category: '職場・商務・金融', level: 'N2', freq: 2, years: '2025–2026', tip: 'ノルマ（俄語 norma）＝規定的業務目標／業績額度。' },
+  { id: 'pn_040', word: '投資信託', reading: 'とうししんたく', meaning: '共同基金', category: '職場・商務・金融', level: 'N1', freq: 2, years: '2025–2026', tip: '日本 NISA 理財報導最常出現的金融詞。' },
+  { id: 'pn_041', word: '金利', reading: 'きんり', meaning: '利率', category: '職場・商務・金融', level: 'N2', freq: 3, years: '2024–2026', tip: '房貸利率＝住宅ローン金利；升息＝金利が上がる。' },
+  { id: 'pn_042', word: '労働基準法', reading: 'ろうどうきじゅんほう', meaning: '勞動基準法（勞基法）', category: '職場・商務・金融', level: 'N1', freq: 3, years: '2023–2026', tip: '簡稱「労基法（ろうきほう）」，職場維權必備。' },
+  { id: 'pn_043', word: '最低賃金', reading: 'さいていちんぎん', meaning: '最低工資、基本工資', category: '職場・商務・金融', level: 'N2', freq: 3, years: '2023–2026', tip: '每年十月日本新聞必報的「最低賃金の引き上げ」。' },
+  { id: 'pn_044', word: '相場', reading: 'そうば', meaning: '行情價、市場一般價格', category: '職場・商務・金融', level: 'N1', freq: 3, years: '2024–2026', tip: '例：ご祝儀の相場は3万円（紅包行情是三萬日圓）。' },
+  { id: 'pn_045', word: '査定', reading: 'さてい', meaning: '估價、鑑定、績效考核', category: '職場・商務・金融', level: 'N1', freq: 2, years: '2025–2026', tip: '二手店估價（買取査定）或公司考績評估都用它！' },
+  { id: 'pn_046', word: '買取', reading: 'かいとり', meaning: '收購（二手回收）', category: '職場・商務・金融', level: 'N2', freq: 2, years: '2025–2026', tip: '日本古著店、BOOKOFF 招牌上天天看到的「高価買取」。' },
+  { id: 'pn_047', word: '出品', reading: 'しゅっぴん', meaning: '上架販售（拍賣／網拍）', category: '職場・商務・金融', level: 'N2', freq: 2, years: '2025–2026', tip: 'メルカリに出品する（在 Mercari 上架賣二手物）。' },
+  { id: 'pn_048', word: 'ご祝儀', reading: 'ごしゅうぎ', meaning: '婚禮紅包、祝賀禮金', category: '職場・商務・金融', level: 'N1', freq: 2, years: '2025–2026', tip: '注意讀音 ご「しゅう」ぎ（不是 しゅくぎ！）。' },
+  { id: 'pn_049', word: '引出物', reading: 'ひきでもの', meaning: '婚禮回禮／伴手禮', category: '職場・商務・金融', level: 'N1', freq: 2, years: '2025–2026', tip: '參加日本婚禮時新人送給賓客的回禮。' },
+  { id: 'pn_050', word: 'お中元・お歳暮', reading: 'おちゅうげん・おせいぼ', meaning: '夏季中元贈禮・年終歲末贈禮', category: '職場・商務・金融', level: 'N1', freq: 2, years: '2024–2026', tip: '日本商務與人情兩大送禮季：7 月お中元、12 月お歳暮。' },
+  { id: 'pn_051', word: '就活', reading: 'しゅうかつ', meaning: '求職活動', category: '職場・商務・金融', level: 'N2', freq: 5, years: '2021–2025', tip: '就職活動（しゅうしょくかつどう）的簡稱，跨 5 年 5 次。' },
+  { id: 'pn_052', word: '新卒', reading: 'しんそつ', meaning: '應屆畢業生', category: '職場・商務・金融', level: 'N2', freq: 7, years: '2022–2025', tip: '對應「中途採用（ちゅうとさいよう＝轉職招募）」。' },
+  { id: 'pn_053', word: '転職', reading: 'てんしょく', meaning: '轉職、跳槽', category: '職場・商務・金融', level: 'N2', freq: 7, years: '2022–2025', tip: '跨 7 堂課出現的高頻職場動詞（転職する）。' },
+  { id: 'pn_054', word: '研修', reading: 'けんしゅう', meaning: '教育訓練、培訓', category: '職場・商務・金融', level: 'N2', freq: 7, years: '2022–2025', tip: '新人研修＝新進員工訓練。' },
+
+  /* ===== 3. 科技・資安・現代趨勢 ===== */
+  { id: 'pn_055', word: 'サイバー攻撃', reading: 'さいばーこうげき', meaning: '網路攻擊、資安攻擊', category: '科技・資安・現代', level: 'N2', freq: 6, years: '2022–2026', tip: '筆記跨年出現 6 次！搭配「サイバー攻撃を受ける」。' },
+  { id: 'pn_056', word: '隠蔽体質', reading: 'いんぺいたいしつ', meaning: '愛隱匿問題的組織文化／體質', category: '科技・資安・現代', level: 'N1', freq: 4, years: '2024–2026', tip: '「隠蔽（いんぺい）」單獨就出現 4 次，新聞批判企業醜聞最常用！' },
+  { id: 'pn_057', word: '脆弱性', reading: 'ぜいじゃくせい', meaning: '資安漏洞、脆弱性', category: '科技・資安・現代', level: 'N1', freq: 2, years: '2025–2026', tip: '注意讀音 ぜいじゃくせい，IT 報導「システムの脆弱性を突く」。' },
+  { id: 'pn_058', word: 'アカウントが乗っ取られる', reading: 'あかうんとがのっとられる', meaning: '帳號被盜用、被劫持', category: '科技・資安・現代', level: 'N1', freq: 3, years: '2025–2026', tip: '乗っ取る（のっとる）＝強行奪取控制權（劫機、盜帳號都用它）。' },
+  { id: 'pn_059', word: '2段階認証', reading: 'にだんかいにんしょう', meaning: '兩步驟驗證（2FA）', category: '科技・資安・現代', level: 'N2', freq: 3, years: '2024–2026', tip: '防盜帳號必備：2段階認証を設定する。' },
+  { id: 'pn_060', word: 'パスワードの使い回し', reading: 'ぱすわーどのつかいまわし', meaning: '密碼重複使用（多站共用同一組）', category: '科技・資安・現代', level: 'N1', freq: 2, years: '2026', tip: '使い回し（つかいまわし）＝重複拿去別處用，資安大忌！' },
+  { id: 'pn_061', word: 'フィッシング詐欺', reading: 'ふぃっしんぐさぎ', meaning: '網路釣魚詐騙', category: '科技・資安・現代', level: 'N2', freq: 4, years: '2023–2026', tip: '出現 4 次！注意「詐欺」讀作 さぎ。' },
+  { id: 'pn_062', word: '個人情報流出', reading: 'こじんじょうほうりゅうしゅつ', meaning: '個人資料外洩', category: '科技・資安・現代', level: 'N2', freq: 2, years: '2024–2026', tip: '「流出（りゅうしゅつ）」＝外流、外洩。' },
+  { id: 'pn_063', word: '端末', reading: 'たんまつ', meaning: '終端裝置、手機／平板設備', category: '科技・資安・現代', level: 'N1', freq: 3, years: '2023–2026', tip: '筆記對照：端末（たんまつ）＝デバイス（device）。' },
+  { id: 'pn_064', word: '指紋認証・顔認証', reading: 'しもんにんしょう・かおにんしょう', meaning: '指紋辨識・臉部辨識', category: '科技・資安・現代', level: 'N2', freq: 2, years: '2024–2026', tip: '「認証（にんしょう）」單獨出現 3 次。' },
+  { id: 'pn_065', word: '配車アプリ', reading: 'はいしゃあぷり', meaning: '叫車 App（Uber / GO 等）', category: '科技・資安・現代', level: 'N2', freq: 3, years: '2025–2026', tip: '筆記實例：GOタクシー、Uber、Bolt 等皆稱配車アプリ。' },
+  { id: 'pn_066', word: '介護ロボット', reading: 'かいごろぼっと', meaning: '長照機器人', category: '科技・資安・現代', level: 'N2', freq: 2, years: '2025–2026', tip: '「介護（かいご）」＝長期照護，日本缺工解方熱門話題。' },
+  { id: 'pn_067', word: '待ち受け画面', reading: 'まちうけがめん', meaning: '手機待機畫面／桌布', category: '科技・資安・現代', level: 'N2', freq: 2, years: '2024–2025', tip: '常簡稱「待ち受け（まちうけ）」。' },
+  { id: 'pn_068', word: 'SNSでバズる', reading: 'えすえぬえすでばずる', meaning: '在社群媒體爆紅', category: '科技・資安・現代', level: 'N2', freq: 2, years: '2024–2026', tip: '筆記註解：バズる（buzz）→ 話題になる。' },
+  { id: 'pn_069', word: '取って代わる', reading: 'とってかわる', meaning: '取代、取而代之', category: '科技・資安・現代', level: 'N1', freq: 2, years: '2025–2026', tip: '筆記原句：AIが人に取って代わる（AI 取代人類）。' },
+  { id: 'pn_070', word: '自動運転', reading: 'じどううんてん', meaning: '自動駕駛', category: '科技・資安・現代', level: 'N2', freq: 2, years: '2024–2026', tip: '自動運転車＝自駕車。' },
+
+  /* ===== 4. 怪談・文化・慣用句 ===== */
+  { id: 'pn_071', word: '事故物件', reading: 'じこぶっけん', meaning: '凶宅、出過事故的房屋', category: '怪談・文化・慣用句', level: 'N2', freq: 4, years: '2023–2026', tip: '筆記出現 4 次！租屋怪談必考核心詞。' },
+  { id: 'pn_072', word: '都市伝説', reading: 'としでんせつ', meaning: '都市傳說', category: '怪談・文化・慣用句', level: 'N2', freq: 3, years: '2023–2026', tip: '如月車站（きさらぎ駅）等日本怪談經典分類。' },
+  { id: 'pn_073', word: '霊感が強い', reading: 'れいかんがつよい', meaning: '靈感體質、容易感應靈體', category: '怪談・文化・慣用句', level: 'N2', freq: 3, years: '2023–2025', tip: '筆記出現 3 次！中文說「八字輕／看得到」在日文就說霊感が強い。' },
+  { id: 'pn_074', word: '怯える', reading: 'おびえる', meaning: '害怕發抖、膽怯', category: '怪談・文化・慣用句', level: 'N1', freq: 3, years: '2022–2025', tip: '筆記註解：怯える（おびえる）→ 怖がる、怖いと思う。' },
+  { id: 'pn_075', word: 'お供え物', reading: 'おそなえもの', meaning: '供品（祭拜用）', category: '怪談・文化・慣用句', level: 'N2', freq: 4, years: '2022–2026', tip: '動詞是「供える（そなえる）」；掃墓是「お墓参り（おはかまいり）」。' },
+  { id: 'pn_076', word: '見抜く', reading: 'みぬく', meaning: '看穿、識破', category: '怪談・文化・慣用句', level: 'N1', freq: 3, years: '2022–2025', tip: '複合動詞「〜抜く」表徹底到底：嘘を見抜く（識破謊言）。' },
+  { id: 'pn_077', word: '辿り着く', reading: 'たどりつく', meaning: '好不容易抵達、追查到', category: '怪談・文化・慣用句', level: 'N1', freq: 3, years: '2023–2025', tip: '筆記註解：辿り着く＝やっと到着する（例：真実に辿り着く）。' },
+  { id: 'pn_078', word: '先見の明がある', reading: 'せんけんのめいがある', meaning: '有先見之明', category: '怪談・文化・慣用句', level: 'N1', freq: 2, years: '2025–2026', tip: '注意「明」讀作 めい，稱讚眼光精準的高級成語！' },
+  { id: 'pn_079', word: '眉間に皺を寄せる', reading: 'みけんにしわをよせる', meaning: '緊皺眉頭', category: '怪談・文化・慣用句', level: 'N1', freq: 2, years: '2025–2026', tip: '小說描寫神情超常用：眉間（みけん）＋皺（しわ）を寄せる。' },
+  { id: 'pn_080', word: '根負けする', reading: 'こんまけする', meaning: '敵不過對方堅持而妥協', category: '怪談・文化・慣用句', level: 'N1', freq: 2, years: '2021–2024', tip: '來自你 2021 紫羅蘭筆記！讀作 こんまけ。' },
+  { id: 'pn_081', word: '赤の他人', reading: 'あかのたにん', meaning: '素昧平生的陌生人', category: '怪談・文化・慣用句', level: 'N1', freq: 2, years: '2021–2024', tip: '「赤」在此強調「完全、徹底」，意即毫無關係的外人。' },
+  { id: 'pn_082', word: '寝食を削る', reading: 'しんしょくをけずる', meaning: '廢寢忘食（壓縮睡眠吃飯時間）', category: '怪談・文化・慣用句', level: 'N1', freq: 2, years: '2021', tip: '2021 紫羅蘭筆記亮點句：寝食を削り時間を確保する。' },
+  { id: 'pn_083', word: '唯一無二', reading: 'ゆいいつむに', meaning: '獨一無二', category: '怪談・文化・慣用句', level: 'N1', freq: 2, years: '2025–2026', tip: '注意「唯」讀 ゆい，「無」讀 む（ゆいいつむに）。' },
+  { id: 'pn_084', word: 'ムラがある', reading: 'むらがある', meaning: '品質／表現不穩定、參差不齊', category: '怪談・文化・慣用句', level: 'N1', freq: 2, years: '2026', tip: '筆記註解：ムラがある → 安定しない（例：店によって味にムラがある）。' },
+  { id: 'pn_085', word: '当たり外れがある', reading: 'あたりはずれがある', meaning: '好壞參半、有踩雷風險', category: '怪談・文化・慣用句', level: 'N2', freq: 2, years: '2025–2026', tip: '聊餐廳、租屋、盲盒時超道地的母語表達！' },
+  { id: 'pn_086', word: '洗濯日和', reading: 'せんたくびより', meaning: '最適合洗衣服的好天氣', category: '怪談・文化・慣用句', level: 'N1', freq: 3, years: '2024–2026', tip: '名詞＋日和（びより）＝適合做某事的好日子（お出かけ日和／遠足日和）。' },
+  { id: 'pn_087', word: 'ぼったくりバー', reading: 'ぼったくりばー', meaning: '敲竹槓黑店酒吧', category: '怪談・文化・慣用句', level: 'N2', freq: 2, years: '2025–2026', tip: '日本旅遊防詐必懂詞，常與「客引き」成對出現。' },
+  { id: 'pn_088', word: '長引く', reading: 'ながびく', meaning: '拖長、久拖不決', category: '怪談・文化・慣用句', level: 'N1', freq: 2, years: '2025–2026', tip: '風邪が長引く（感冒拖很久）、会議が長引く（會議拖太長）。' },
+  { id: 'pn_089', word: '細やかな', reading: 'こまやかな', meaning: '細膩體貼的（性格、服務應對）', category: '怪談・文化・慣用句', level: 'N1', freq: 2, years: '2026', tip: '筆記對照：細かい（細小／計較）vs 細やかな（細心體貼的對應）。' },
+  { id: 'pn_090', word: 'うざったい', reading: 'うざったい', meaning: '煩死人、礙眼（口語＝ウザい）', category: '怪談・文化・慣用句', level: 'N2', freq: 2, years: '2025–2026', tip: '母語口語常用：前髪がうざったい（瀏海好礙眼）。' },
+
+  /* ===== 5. 居家・生活・醫療 ===== */
+  { id: 'pn_091', word: '最寄駅', reading: 'もよりえき', meaning: '最近的車站', category: '居家・生活・醫療', level: 'N2', freq: 3, years: '2023–2026', tip: '租屋或填履歷必寫！注意讀作 もよりえき。' },
+  { id: 'pn_092', word: '駅直結', reading: 'えきちょっけつ', meaning: '與車站共構直通', category: '居家・生活・醫療', level: 'N2', freq: 2, years: '2026', tip: '下雨天不用撐傘就能進站的高級物件條件。' },
+  { id: 'pn_093', word: '築20年', reading: 'ちくにじゅうねん', meaning: '屋齡 20 年', category: '居家・生活・醫療', level: 'N2', freq: 2, years: '2026', tip: '租屋網必看標示：築浅（ちくあさ＝屋齡新）vs 築古。' },
+  { id: 'pn_094', word: '共有部分', reading: 'きょうゆうぶぶん', meaning: '公共區域（大樓走廊、玄關等）', category: '居家・生活・醫療', level: 'N2', freq: 2, years: '2026', tip: '消防法規定共有部分不可堆放「私物（しぶつ）」。' },
+  { id: 'pn_095', word: '埃が被る', reading: 'ほこりがかぶる', meaning: '積灰塵', category: '居家・生活・醫療', level: 'N1', freq: 2, years: '2026', tip: '注意「埃」讀作 ほこり（跟「誇り」同音異字！）。' },
+  { id: 'pn_096', word: '不織布', reading: 'ふしょくふ', meaning: '不織布（口罩、收納袋材質）', category: '居家・生活・醫療', level: 'N1', freq: 2, years: '2024–2026', tip: '不織布マスク＝醫用不織布口罩。' },
+  { id: 'pn_097', word: '寝具', reading: 'しんぐ', meaning: '寢具（床單、被套、枕頭套）', category: '居家・生活・醫療', level: 'N2', freq: 2, years: '2026', tip: '筆記註解：シーツ、布団カバー、枕カバー統稱寝具。' },
+  { id: 'pn_098', word: '涼感グッズ', reading: 'りょうかんぐっず', meaning: '涼感小物', category: '居家・生活・醫療', level: 'N2', freq: 2, years: '2026', tip: '日本夏天藥妝店與 NITORI 必逛關鍵字。' },
+  { id: 'pn_099', word: '湿疹', reading: 'しっしん', meaning: '濕疹', category: '居家・生活・醫療', level: 'N1', freq: 2, years: '2025–2026', tip: '看皮膚科必備詞，常伴隨「痒い（かゆい＝癢）」。' },
+  { id: 'pn_100', word: '刺激が強い', reading: 'しげきがつよい', meaning: '刺激性強（食物、保養品等）', category: '居家・生活・醫療', level: 'N2', freq: 5, years: '2022–2026', tip: '跨 4 年 5 次！形容辛辣食物或太刺激的化妝品。' },
+  { id: 'pn_101', word: '奥二重', reading: 'おくぶたえ', meaning: '內雙（眼皮）', category: '居家・生活・醫療', level: 'N2', freq: 2, years: '2026', tip: '單眼皮＝一重（ひとえ）、雙眼皮＝二重（ふたえ）、內雙＝奥二重。' },
+  { id: 'pn_102', word: 'シミ・そばかす', reading: 'しみ・そばかす', meaning: '黑斑・雀斑', category: '居家・生活・醫療', level: 'N2', freq: 4, years: '2024–2026', tip: '日本藥妝店美白保養品包裝最高頻字眼！' },
+  { id: 'pn_103', word: 'すっぴん', reading: 'すっぴん', meaning: '素顏', category: '居家・生活・醫療', level: 'N2', freq: 2, years: '2025–2026', tip: '口語常用：すっぴんでコンビニに行く。' },
+  { id: 'pn_104', word: '日課', reading: 'にっか', meaning: '每日例行功課、日常習慣', category: '居家・生活・醫療', level: 'N1', freq: 2, years: '2025–2026', tip: '例：寝る前に5分紅果日劇を遊ぶのが日課だ！' },
+
+  /* ===== 6. 自他動詞・敬語錯題修正（專治 基礎練習2024.08.15 與課堂錯題） ===== */
+  { id: 'pn_105', word: '鍵がかかる vs 鍵をかける', reading: 'かぎがかかる／かける', meaning: '門鎖上了（自） vs 把門鎖上（他）', category: '自他動詞・敬語修正', level: 'N4', freq: 4, years: '2023–2024', tip: '2024.03.01 筆記：部屋は鍵がかかっている（自）vs 外出時、鍵をかける（他）。' },
+  { id: 'pn_106', word: '冷える vs 冷やす', reading: 'ひえる／ひやす', meaning: '變冷・發涼（自） vs 冰鎮・弄涼（他）', category: '自他動詞・敬語修正', level: 'N3', freq: 3, years: '2023–2024', tip: '2023.12.24 筆記公式：冷える＝冷たくなる｜冷やす＝冷たくする。' },
+  { id: 'pn_107', word: '消える vs 消す', reading: 'きえる／けす', meaning: '熄滅・消失（自） vs 關掉・消除（他）', category: '自他動詞・敬語修正', level: 'N4', freq: 4, years: '2022–2026', tip: '電気が消えた（燈自己熄了）vs 電気を消した（人去關燈）。' },
+  { id: 'pn_108', word: '止まる vs 止める', reading: 'とまる／とめる', meaning: '停下來（自） vs 讓它停下（他）', category: '自他動詞・敬語修正', level: 'N4', freq: 3, years: '2024', tip: 'エレベーターが止まった（電梯停了）vs 車を止める（停車）。' },
+  { id: 'pn_109', word: '続く vs 続ける', reading: 'つづく／つづける', meaning: '持續（自） vs 繼續做（他）', category: '自他動詞・敬語修正', level: 'N4', freq: 3, years: '2024', tip: '2024.08.17 筆記：雨が続く（自）vs 勉強を続ける（他）。' },
+  { id: 'pn_110', word: 'が開く vs を開く', reading: 'あく／ひらく', meaning: '門開了（自・あく） vs 打開・舉辦（他・ひらく）', category: '自他動詞・敬語修正', level: 'N3', freq: 3, years: '2024', tip: '2024.08.11 筆記重點：同漢字「開く」，自動詞讀 あく、他動詞讀 ひらく！' },
+  { id: 'pn_111', word: '寝る vs 寝かす', reading: 'ねる／ねかす', meaning: '自己睡（自） vs 哄睡・讓某人睡（他）', category: '自他動詞・敬語修正', level: 'N3', freq: 2, years: '2023', tip: '2023.07.23 筆記：赤ちゃんを寝かす（哄寶寶睡覺）。' },
+  { id: 'pn_112', word: '心拍数が上がる', reading: 'しんぱくすうがあがる', meaning: '心跳數上升（自動詞用「が」）', category: '自他動詞・敬語修正', level: 'N2', freq: 2, years: '2024', tip: '2024.08.04 老師紅字訂正：不能寫「を上げる」，心跳自己飆高必須用「が上がる」！' },
+  { id: 'pn_113', word: 'お聞きになる vs お聞きする', reading: 'おききになる／おききする', meaning: '您聽（尊敬） vs 我請教（謙讓）', category: '自他動詞・敬語修正', level: 'N3', freq: 4, years: '2024', tip: '🩺 修正基礎練習 2024.08.15 誤寫：沒有「お聞きにする」！對方＝になる、自己＝する。' },
+  { id: 'pn_114', word: 'お召しになる', reading: 'おめしになる', meaning: '（尊長）穿著（着る之尊敬語）', category: '自他動詞・敬語修正', level: 'N2', freq: 2, years: '2024', tip: '🩺 修正基礎練習 2024.08.15：別漏掉送假名「し」→ お召しになる。' },
+  { id: 'pn_115', word: 'させてください vs てくださいませんか', reading: 'させてください／てくださいませんか', meaning: '請讓我做（我做） vs 能否請您做（您做）', category: '自他動詞・敬語修正', level: 'N3', freq: 3, years: '2024', tip: '🩺 修正基礎練習 2024.08.15：動作主體完全相反，絕不能互換！' },
+  { id: 'pn_116', word: 'ご存知ですか vs 存じ上げる', reading: 'ごぞんじですか／ぞんじあげる', meaning: '您知道嗎（尊敬） vs 我認識／知曉（謙讓）', category: '自他動詞・敬語修正', level: 'N2', freq: 4, years: '2022–2024', tip: '問對方知道與否用「ご存知ですか」，自己認識某位尊長用「存じ上げています」。' },
+  { id: 'pn_117', word: '承る', reading: 'うけたまわる', meaning: '謹遵指示、受理（聞く／受ける之謙讓）', category: '自他動詞・敬語修正', level: 'N2', freq: 3, years: '2021–2024', tip: '2021 筆記：ご要望があれば承ります（若有需求敬請吩咐）。' },
+  { id: 'pn_118', word: 'お伺いする', reading: 'おうかがいする', meaning: '向您請教／前往拜訪（聞く・行く之謙讓）', category: '自他動詞・敬語修正', level: 'N3', freq: 4, years: '2021–2024', tip: '商務超萬用謙讓語：明日お伺いします／一点お伺いしてもよろしいですか。' },
+  { id: 'pn_119', word: '仰る', reading: 'おっしゃる', meaning: '（尊長）說（言う之尊敬語）', category: '自他動詞・敬語修正', level: 'N3', freq: 5, years: '2021–2024', tip: '漢字「仰る」常考讀音！丁寧形：おっしゃいます（注意不是おっしゃります）。' },
+  { id: 'pn_120', word: '十日以内（とおかいない）', reading: 'とおかいない', meaning: '十天以內', category: '自他動詞・敬語修正', level: 'N4', freq: 2, years: '2024', tip: '🩺 修正基礎練習 shadowing 誤字：別被輸入法換成「都会（とかい）以内」囉！' }
 ];
 
 
@@ -3582,6 +4276,17 @@ window.AkamiCSV = (() => {
       }
     });
 
+    const pnBank = window.AKAMI_PERSONAL_NOTES || [];
+    let pnLearned = 0, pnMastered = 0;
+    pnBank.forEach((p) => {
+      const c = state.cards[`v:${p.id}`];
+      if (c && c.reps > 0) {
+        pnLearned++;
+        if (FSRS.stageOf(c) === 'mastered') pnMastered++;
+        if (c.due <= now) dueCount++;
+      }
+    });
+
     const today = state.daily[Store.todayStr()] || { reviews: 0, seconds: 0, dramas: 0 };
     return {
       vTotal: vocabMap.size,
@@ -3592,6 +4297,9 @@ window.AkamiCSV = (() => {
       gMastered,
       kTotal,
       kLearned,
+      pnTotal: pnBank.length,
+      pnLearned,
+      pnMastered,
       dueCount,
       todayReviews: today.reviews,
       todayMins: Math.max(0, Math.round(today.seconds / 60)),
@@ -3704,6 +4412,7 @@ window.AkamiCSV = (() => {
 
     const filters = [
       { id: 'N1-N3', label: '🔥 N1–N3 主力' },
+      { id: 'NOTES', label: '📓 歷年筆記', keigo: true },
       { id: 'ALL', label: '全部 N1–N5' },
       { id: 'KEIGO', label: '🙇 敬語專區', keigo: true },
       { id: 'N1', label: 'N1' },
@@ -3715,6 +4424,7 @@ window.AkamiCSV = (() => {
 
     const eps = getAllEpisodes().filter((ep) => {
       if (dramaFilter === 'ALL') return true;
+      if (dramaFilter === 'NOTES') return Boolean(ep.isPersonalNote);
       if (dramaFilter === 'N1-N3') return ['N1', 'N2', 'N3'].includes(ep.level);
       if (dramaFilter === 'KEIGO') return ep.hasKeigo;
       return ep.level === dramaFilter;
@@ -3735,6 +4445,7 @@ window.AkamiCSV = (() => {
             <article class="ep-card" data-genre="${ep.genre}" data-ep="${ep.id}">
               <div class="ep-badges">
                 <span class="badge badge-level">${ep.number} · ${ep.level}</span>
+                ${ep.isPersonalNote ? '<span class="badge badge-keigo">📓 歷年筆記</span>' : ''}
                 ${ep.hasKeigo ? '<span class="badge badge-keigo">🙇 含敬語</span>' : ''}
                 <span class="badge badge-genre">${ep.genreLabel}</span>
                 ${prog.completed ? '<span class="badge badge-done">✓ 已追完</span>' : ''}
@@ -4102,39 +4813,92 @@ window.AkamiCSV = (() => {
   }
 
   /* ===================== TAB 2: 5 秒閃擊 ===================== */
+  function pickPersonalNoteQuestion(pool) {
+    const now = Date.now();
+    const scored = pool.map((p) => {
+      const c = state.cards[`v:${p.id}`];
+      const dueBoost = (c && c.due <= now) ? 60 : (!c ? 20 : 0);
+      const freqBoost = Math.min(24, (p.freq || 1) * 2.5);
+      const diffBoost = (c?.difficulty || 5) * 2;
+      return { p, score: dueBoost + freqBoost + diffBoost + Math.random() * 35 };
+    }).sort((a, b) => b.score - a.score);
+    const target = scored[0].p;
+    const allNotes = window.AKAMI_PERSONAL_NOTES || pool;
+    const sameCat = allNotes.filter((x) => x.id !== target.id && x.category === target.category);
+    const otherCat = allNotes.filter((x) => x.id !== target.id && x.category !== target.category);
+    const distractors = [
+      ...shuffle(sameCat).slice(0, 2),
+      ...shuffle(otherCat)
+    ].filter((x) => x.meaning !== target.meaning).slice(0, 3).map((x) => x.meaning);
+    return {
+      type: 'note',
+      target,
+      options: shuffle([target.meaning, ...distractors])
+    };
+  }
+
   function buildBlitzQuestion(filter) {
     const allEps = getAllEpisodes();
     const scenes = [];
     allEps.forEach((ep) => {
       ep.scenes.forEach((s) => scenes.push({ ep, s }));
     });
+    const noteBank = window.AKAMI_PERSONAL_NOTES || [];
 
     const matchLevel = (lv, isKeigo) => {
-      if (filter === 'ALL' || filter === 'DUE') return true;
+      if (filter === 'ALL' || filter === 'DUE' || filter === 'NOTES') return true;
       if (filter === 'N1-N3') return ['N1', 'N2', 'N3'].includes(lv);
       if (filter === 'KEIGO') return Boolean(isKeigo);
       return lv === filter;
     };
 
-    const tfPool = (window.AKAMI_TF_BANK || []).filter((t) => matchLevel(t.level, t.isKeigo));
-    const scenePool = scenes.filter(({ ep, s }) => matchLevel(s.grammar.level, s.grammar.isKeigo || s.vocab.isKeigo) || matchLevel(ep.level, ep.hasKeigo));
+    const tfPool = (window.AKAMI_TF_BANK || []).filter((t) =>
+      filter === 'NOTES' ? Boolean(t.isPersonalNote) : matchLevel(t.level, t.isKeigo)
+    );
+    const scenePool = scenes.filter(({ ep, s }) =>
+      filter === 'NOTES'
+        ? Boolean(ep.isPersonalNote)
+        : (matchLevel(s.grammar.level, s.grammar.isKeigo || s.vocab.isKeigo) || matchLevel(ep.level, ep.hasKeigo))
+    );
+    const notePool = noteBank.filter((p) => {
+      if (filter === 'NOTES' || filter === 'ALL' || filter === 'DUE') return true;
+      if (filter === 'KEIGO') return p.category === '自他動詞・敬語修正';
+      if (filter === 'N1-N3') return ['N1', 'N2', 'N3'].includes(p.level);
+      return p.level === filter;
+    });
     const csvPool = importedCache.filter((w) => matchLevel(w.level, false));
 
     const roll = Math.random();
-    // 32% 是非快判（含敬語地雷）
-    if (tfPool.length && roll < 0.34) {
-      const item = tfPool[Math.floor(Math.random() * tfPool.length)];
-      return { type: 'tf', item };
-    }
-    // 若使用者匯入了 wynick27 萬詞 CSV，25% 機率穿插匯入詞彙題！
-    if (csvPool.length >= 4 && roll > 0.72) {
-      const target = csvPool[Math.floor(Math.random() * csvPool.length)];
-      const others = shuffle(csvPool.filter((x) => x.id !== target.id)).slice(0, 3).map((x) => x.meaning);
-      return {
-        type: 'csv',
-        target,
-        options: shuffle([target.meaning, ...others])
-      };
+
+    // 專屬「📓 歷年筆記」模式：55% 個人筆記閃卡 + 20% 筆記錯題是非排雷 + 25% EP.08/EP.09 劇集抽題
+    if (filter === 'NOTES') {
+      if (notePool.length >= 4 && roll < 0.55) {
+        return pickPersonalNoteQuestion(notePool);
+      }
+      if (tfPool.length && roll < 0.75) {
+        const item = tfPool[Math.floor(Math.random() * tfPool.length)];
+        return { type: 'tf', item };
+      }
+    } else {
+      // 30% 是非快判（含敬語地雷與筆記錯題）
+      if (tfPool.length && roll < 0.30) {
+        const item = tfPool[Math.floor(Math.random() * tfPool.length)];
+        return { type: 'tf', item };
+      }
+      // 18% 穿插使用者歷年課堂筆記閃卡
+      if (notePool.length >= 4 && roll >= 0.30 && roll < 0.48) {
+        return pickPersonalNoteQuestion(notePool);
+      }
+      // 若使用者匯入了 wynick27 萬詞 CSV，22% 機率穿插匯入詞彙題！
+      if (csvPool.length >= 4 && roll > 0.76) {
+        const target = csvPool[Math.floor(Math.random() * csvPool.length)];
+        const others = shuffle(csvPool.filter((x) => x.id !== target.id)).slice(0, 3).map((x) => x.meaning);
+        return {
+          type: 'csv',
+          target,
+          options: shuffle([target.meaning, ...others])
+        };
+      }
     }
 
     const pool = scenePool.length ? scenePool : scenes;
@@ -4162,8 +4926,10 @@ window.AkamiCSV = (() => {
 
   function renderBlitzTab(container) {
     if (!blitzRun) {
+      const noteCount = (window.AKAMI_PERSONAL_NOTES || []).length;
       const filters = [
         { id: 'N1-N3', label: '🔥 N1–N3 衝刺' },
+        { id: 'NOTES', label: `📓 歷年筆記 (${noteCount})`, keigo: true },
         { id: 'KEIGO', label: '🙇 敬語排雷', keigo: true },
         { id: 'ALL', label: '全部 N1–N5' },
         { id: 'DUE', label: '⏰ 到期複習優先' },
@@ -4177,11 +4943,11 @@ window.AkamiCSV = (() => {
         <div class="mode-card">
           <div class="ep-badges" style="margin-bottom:8px">
             <span class="badge badge-level">⚡ 5 秒微反應模式</span>
-            <span class="badge badge-keigo">單字 × 文法 × 敬語是非交錯</span>
+            <span class="badge badge-keigo">單字 × 文法 × 敬語 × 歷年筆記</span>
           </div>
           <h2 style="margin:0 0 6px;font-size:19px">等紅燈 5 秒就能練 1 題</h2>
           <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">
-            混合「語境單字秒選」、「易混淆文法辨析」與「敬語接續是非秒判」。隨時做完 1 題就能收工，進度即刻寫入 FSRS。
+            混合「語境單字秒選」、「易混淆文法辨析」、「敬語接續是非秒判」與你的 <strong>2021–2026 歷年課堂筆記（${noteCount} 筆核心去重詞卡＋錯題修復）</strong>。隨時做完 1 題就能收工，進度即刻寫入 FSRS。
             ${state.importedStats.total > 0 ? `<br><strong style="color:var(--ok)">✓ 已載入您匯入的 ${state.importedStats.total} 筆萬詞 CSV，將自動穿插出題！</strong>` : ''}
           </p>
 
@@ -4240,7 +5006,7 @@ window.AkamiCSV = (() => {
     if (q.type === 'tf') {
       bodyHtml = `
         <div class="ep-badges" style="margin-bottom:10px">
-          <span class="badge badge-keigo">${q.item.isKeigo ? '🙇 敬語排雷' : '⚠️ 接續是非快判'}</span>
+          <span class="badge badge-keigo">${q.item.isPersonalNote ? '📓 筆記錯題排雷' : (q.item.isKeigo ? '🙇 敬語排雷' : '⚠️ 接續是非快判')}</span>
           <span class="badge badge-level">${q.item.level}</span>
         </div>
         <div class="dialogue-box">
@@ -4254,6 +5020,38 @@ window.AkamiCSV = (() => {
           <div class="breakdown-card">
             <div>${escapeHtml(q.item.correction)}</div>
             <button class="primary-btn" id="btn-blitz-next" style="margin-top:10px">下一題（Enter）→</button>
+          </div>
+        ` : ''}
+      `;
+    } else if (q.type === 'note') {
+      const showRead = state.showFurigana || blitzRun.answered;
+      bodyHtml = `
+        <div class="ep-badges" style="margin-bottom:10px">
+          <span class="badge badge-keigo">📓 歷年筆記 · ${escapeHtml(q.target.category)}</span>
+          <span class="badge badge-level">${q.target.level} · 記過 ${q.target.freq} 次（${escapeHtml(q.target.years)}）</span>
+        </div>
+        <div class="dialogue-box">
+          <div class="jp-line">${escapeHtml(q.target.word)} ${showRead ? `<span style="font-size:15px;color:var(--muted)">（${escapeHtml(q.target.reading)}）</span>` : `<span style="font-size:12px;color:var(--muted)">（假名已隱藏：憑漢字提取讀音）</span>`}</div>
+          <div class="zh-sub">請選出最精準的中文釋義或核心對照：</div>
+        </div>
+        <div class="choices-grid">
+          ${q.options.map((opt, idx) => {
+            let cls = '';
+            if (blitzRun.answered) {
+              if (opt === q.target.meaning) cls = 'correct';
+              else if (opt === blitzRun.selected) cls = 'wrong';
+            }
+            return `<button class="choice-btn ${cls}" data-bopt="${escapeHtml(opt)}" ${blitzRun.answered ? 'disabled' : ''}><span class="choice-key">${idx + 1}</span><span>${escapeHtml(opt)}</span></button>`;
+          }).join('')}
+        </div>
+        ${blitzRun.answered ? `
+          <div class="breakdown-card">
+            <strong>${escapeHtml(q.target.word)}（${escapeHtml(q.target.reading)}）＝ ${escapeHtml(q.target.meaning)}</strong>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px">${escapeHtml(q.target.tip)}</div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="secondary-btn" id="btn-blitz-speak">🔊 朗讀</button>
+              <button class="primary-btn" id="btn-blitz-next">下一題（Enter）→</button>
+            </div>
           </div>
         ` : ''}
       `;
@@ -4356,7 +5154,10 @@ window.AkamiCSV = (() => {
       btn.onclick = () => submitBlitzAnswer(btn.dataset.bopt, container);
     });
     const speakBtn = $('#btn-blitz-speak');
-    if (speakBtn && q.scene) speakBtn.onclick = () => Speech.speak(q.scene.fullPlain, state.speechRate);
+    if (speakBtn) {
+      if (q.scene) speakBtn.onclick = () => Speech.speak(q.scene.fullPlain, state.speechRate);
+      else if (q.type === 'note') speakBtn.onclick = () => Speech.speak(q.target.word.replace(/\s*vs\s*/g, '、'), state.speechRate);
+    }
     const nextBtn = $('#btn-blitz-next');
     if (nextBtn) nextBtn.onclick = () => nextBlitzQuestion(container);
   }
@@ -4401,7 +5202,7 @@ window.AkamiCSV = (() => {
 
     let isCorrect = false;
     if (q.type === 'tf') isCorrect = (val === q.item.isValid);
-    else if (q.type === 'csv') isCorrect = (val === q.target.meaning);
+    else if (q.type === 'csv' || q.type === 'note') isCorrect = (val === q.target.meaning);
     else isCorrect = (val === q.target.answer);
 
     if (isCorrect) {
@@ -4418,6 +5219,16 @@ window.AkamiCSV = (() => {
     if (q.type === 'grammar' || q.type === 'vocab') {
       recordFSRS(q.type, q.target, rating);
       if (state.autoSpeak && q.scene) Speech.speak(q.scene.fullPlain, state.speechRate);
+    } else if (q.type === 'note') {
+      recordFSRS('vocab', {
+        id: q.target.id,
+        word: q.target.word,
+        reading: q.target.reading,
+        level: q.target.level,
+        meaning: q.target.meaning,
+        isKeigo: q.target.category === '自他動詞・敬語修正'
+      }, rating);
+      if (state.autoSpeak) Speech.speak(q.target.word.replace(/\s*vs\s*/g, '、'), state.speechRate);
     } else if (q.type === 'csv') {
       recordFSRS('vocab', { id: q.target.id, word: q.target.word, reading: q.target.reading, level: q.target.level, meaning: q.target.meaning, isKeigo: false }, rating);
       if (state.autoSpeak) Speech.speak(q.target.example || q.target.word, state.speechRate);
@@ -4659,6 +5470,7 @@ window.AkamiCSV = (() => {
     const vPct = stats.vTotal ? Math.round((stats.vLearned / stats.vTotal) * 100) : 0;
     const gPct = stats.gTotal ? Math.round((stats.gLearned / stats.gTotal) * 100) : 0;
     const kPct = stats.kTotal ? Math.round((stats.kLearned / stats.kTotal) * 100) : 0;
+    const pnPct = stats.pnTotal ? Math.round((stats.pnLearned / stats.pnTotal) * 100) : 0;
 
     // 大終點進度計算（自動累計本 App 練習時間 + 手動記錄的日常聽說讀寫分鐘）
     const goal = state.goal || { baselineHours: 1050, targetHours: 2200, dailyMin: 60, extraMinutes: 0 };
@@ -4709,6 +5521,10 @@ window.AkamiCSV = (() => {
           <div class="bar-row">
             <div class="bar-head"><span>🙇 敬語專精軌道</span><strong>${stats.kLearned} / ${stats.kTotal}</strong></div>
             <div class="progress-track"><div class="progress-fill" style="width:${kPct}%;background:var(--keigo)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>📓 歷年筆記補充軌道（2021–2026）</span><strong>${stats.pnLearned} / ${stats.pnTotal}（精熟 ${stats.pnMastered}）</strong></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pnPct}%;background:var(--gold)"></div></div>
           </div>
 
           <h3 style="margin-top:16px">🩹 最易遺忘清單（FSRS 難度排序）</h3>
@@ -4979,6 +5795,15 @@ window.AkamiCSV = (() => {
           jp: q.item.prompt.replace(/\n/g, ' '),
           zh: q.item.correction,
           detail: q.item.correction
+        };
+      }
+      if (q.type === 'note') {
+        return {
+          source: `5 秒閃擊・📓 歷年筆記（${q.target.category}）`,
+          title: `${q.target.word}（${q.target.reading}）`,
+          jp: `${q.target.word}（${q.target.reading}）`,
+          zh: q.target.meaning,
+          detail: `${q.target.tip}（原筆記出現 ${q.target.freq} 次 · ${q.target.years}）`
         };
       }
       if (q.type === 'csv') {

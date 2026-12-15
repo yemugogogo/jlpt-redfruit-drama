@@ -1,4 +1,4 @@
-const CACHE_NAME = 'akami-jlpt-v1.2.0';
+const CACHE_NAME = 'akami-jlpt-v1.3.0';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './css/style.css',
   './data/episodes.js',
   './data/bank.js',
+  './data/personal_notes.js',
   './js/fsrs.js',
   './js/storage.js',
   './js/speech.js',
