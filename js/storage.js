@@ -25,6 +25,7 @@ window.AkamiStorage = (() => {
       extraMinutes: 0      // 手動記錄的日常閱讀／聽力／說寫分鐘
     },
     notes: [],             // 隨手記筆記（同步至本機、同步碼與 GitHub Gist 雲端）
+    aiEpisodeCache: {},    // AI 導演重寫的專屬萬詞連貫劇本快取（epId -> episode）
     updatedAt: 0
   };
 
@@ -221,28 +222,38 @@ window.AkamiStorage = (() => {
     });
   }
 
-  async function getImportedVocab(level = 'ALL', limit = 300) {
+  const GEMINI_KEY = 'akami_jlpt_gemini_key_v1';
+
+  function loadGeminiKey() {
+    try { return localStorage.getItem(GEMINI_KEY) || ''; } catch { return ''; }
+  }
+
+  function saveGeminiKey(key) {
+    try { localStorage.setItem(GEMINI_KEY, String(key || '').trim()); } catch {}
+  }
+
+  async function getImportedVocab(level = 'ALL', limit = 0) {
     const db = await openDB();
+    const filterAndSort = (rows) => {
+      let out = rows;
+      if (level === 'N1-N3') out = out.filter((r) => ['N1', 'N2', 'N3'].includes(r.level));
+      else if (level && level !== 'ALL' && level !== 'KEIGO' && level !== 'NOTES') out = out.filter((r) => r.level === level);
+      out.sort((a, b) => (a.orderIdx || 0) - (b.orderIdx || 0));
+      if (limit && limit > 0 && out.length > limit) {
+        return out.slice().sort(() => Math.random() - 0.5).slice(0, limit);
+      }
+      return out;
+    };
     if (!db) {
-      let rows = [...memImported];
-      if (level === 'N1-N3') rows = rows.filter((r) => ['N1', 'N2', 'N3'].includes(r.level));
-      else if (level && level !== 'ALL' && level !== 'KEIGO') rows = rows.filter((r) => r.level === level);
-      return rows.length > limit ? rows.sort(() => Math.random() - 0.5).slice(0, limit) : rows;
+      return filterAndSort([...memImported]);
     }
     return new Promise((resolve) => {
       const tx = db.transaction(VOCAB_STORE, 'readonly');
       const store = tx.objectStore(VOCAB_STORE);
-      const req = (level && level !== 'ALL' && level !== 'N1-N3' && level !== 'KEIGO')
+      const req = (level && level !== 'ALL' && level !== 'N1-N3' && level !== 'KEIGO' && level !== 'NOTES')
         ? store.index('level').getAll(level)
         : store.getAll();
-      req.onsuccess = () => {
-        let rows = req.result || [];
-        if (level === 'N1-N3') rows = rows.filter((r) => ['N1', 'N2', 'N3'].includes(r.level));
-        if (rows.length > limit) {
-          rows = rows.sort(() => Math.random() - 0.5).slice(0, limit);
-        }
-        resolve(rows);
-      };
+      req.onsuccess = () => resolve(filterAndSort(req.result || []));
       req.onerror = () => resolve([]);
     });
   }
@@ -272,8 +283,11 @@ window.AkamiStorage = (() => {
     saveCloudConfig,
     pushToGist,
     pullFromGist,
+    loadGeminiKey,
+    saveGeminiKey,
     saveImportedVocab,
     getImportedVocab,
     clearImportedVocab
   };
 })();
+

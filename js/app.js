@@ -4,10 +4,18 @@
   const Store = window.AkamiStorage;
   const Speech = window.AkamiSpeech;
   const CSV = window.AkamiCSV;
+  const DramaEngine = window.AkamiDramaEngine;
 
   let state = Store.loadState();
   let activeTab = 'drama'; // 'drama' | 'blitz' | 'forge' | 'studio'
   let dramaFilter = state.levelFilter || 'N1-N3';
+  let dramaMode = 'flagship'; // 'flagship' | 'season'
+  let seasonLevel = 'N2';
+  let seasonChapterIdx = 0;
+  let seasonCatalog = null;
+  let oneClickLoading = null; // null | { step, total, status }
+  let grammarSearch = '';
+  let grammarLevelFilter = 'N1-N3';
 
   // 進行中的劇場狀態
   let dramaRun = null; // { ep, sceneIdx, step: 0|1|2, hintLevel: 0..3, mistakes: 0, slotOrder: ['vocab','grammar'], filled: {}, recapMode: false, recapIdx: 0, recapScore: 0, sceneStart: ts }
@@ -23,6 +31,49 @@
   let memoTag = '待查疑問';
 
   const $ = (sel, root = document) => root.querySelector(sel);
+
+  function getGrammarBank() {
+    return window.AKAMI_GRAMMAR_BANK || [];
+  }
+
+  function rebuildSeasonCatalog() {
+    if (DramaEngine && importedCache.length > 0) {
+      seasonCatalog = DramaEngine.buildSeasonCatalog(importedCache);
+    } else {
+      seasonCatalog = null;
+    }
+  }
+
+  async function runOneClickFullLoad() {
+    if (oneClickLoading) return;
+    oneClickLoading = { step: 0, total: 5, status: '正在連線抓取 N1–N5 完整 6,731 單字庫...' };
+    render();
+    try {
+      const result = await CSV.fetchAllWynickCSVs((prog) => {
+        oneClickLoading = prog;
+        const msgEl = $('#oneclick-status-msg');
+        if (msgEl) msgEl.textContent = `(${prog.step}/${prog.total}) ${prog.status}`;
+      });
+      await Store.saveImportedVocab(result.items);
+      importedCache = result.items;
+      state.importedStats = { total: result.total, byLevel: result.byLevel };
+      Store.saveState(state);
+      rebuildSeasonCatalog();
+      oneClickLoading = null;
+      dramaMode = 'season';
+      seasonLevel = 'N2';
+      seasonChapterIdx = 0;
+      const totalEps = seasonCatalog
+        ? Object.values(seasonCatalog).reduce((a, b) => a + b.totalEpisodes, 0)
+        : 0;
+      showToast(`🎉 一鍵載入完成！共 ${result.total} 單字 ＋ ${getGrammarBank().length} 文法，已編成 ${totalEps} 集紅果連貫短劇！`);
+      render();
+    } catch (err) {
+      oneClickLoading = null;
+      showToast(`載入失敗（可改於擴充頁手動匯入 CSV）：${err.message}`);
+      render();
+    }
+  }
 
   function getAllEpisodes() {
     return [...(window.AKAMI_EPISODES || []), ...(state.customEpisodes || [])];
@@ -51,7 +102,7 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
   }
 
   function ensureCard(track, item) {
@@ -83,6 +134,14 @@
         vocabMap.set(s.vocab.id, s.vocab);
         grammarMap.set(s.grammar.id, s.grammar);
       });
+    });
+    // 納入完整 523 個 JLPT N1–N5 文法庫
+    getGrammarBank().forEach((g) => {
+      if (!grammarMap.has(g.id)) grammarMap.set(g.id, g);
+    });
+    // 納入已載入的 6,731 萬詞庫
+    importedCache.forEach((w) => {
+      if (!vocabMap.has(w.id)) vocabMap.set(w.id, w);
     });
 
     const now = Date.now();
@@ -243,6 +302,147 @@
       return;
     }
 
+    const gTotal = getGrammarBank().length;
+    const loadedVocab = importedCache.length;
+    const totalSeasonEps = seasonCatalog
+      ? Object.values(seasonCatalog).reduce((a, b) => a + b.totalEpisodes, 0)
+      : 0;
+
+    // 頂部「一鍵載入完整 6,731 單字 ＋ 523 文法庫」英雄橫幅
+    const heroBanner = loadedVocab < 100
+      ? `
+        <section class="panel" style="margin-bottom:14px;border-color:rgba(217,56,41,0.45);background:linear-gradient(135deg,rgba(217,56,41,0.12),rgba(234,179,8,0.08))">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div style="flex:1;min-width:240px">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+                <span class="badge badge-done">✓ 已內建 ${gTotal} 個 N1–N5 完整文法</span>
+                <span class="badge badge-keigo">🌐 支援一鍵載入 6,731 單字</span>
+              </div>
+              <strong style="font-size:15px;display:block;margin-bottom:4px">一鍵解鎖「6,731 單字 × ${gTotal} 文法」原創連貫紅果劇院（1,120+ 集）！</strong>
+              <div style="font-size:12.5px;color:var(--muted)" id="oneclick-status-msg">
+                ${oneClickLoading
+                  ? `(${oneClickLoading.step}/${oneClickLoading.total}) ${escapeHtml(oneClickLoading.status)}`
+                  : '點一下自動抓取 N1–N5 五冊單字並存於本機，完全捨棄枯燥課本例句，自動編排成 6 大原創連貫紅果宇宙劇集！'}
+              </div>
+            </div>
+            <button class="primary-btn" id="btn-oneclick-load" style="width:auto;padding:11px 16px;white-space:nowrap" ${oneClickLoading ? 'disabled' : ''}>
+              ${oneClickLoading ? '⏳ 正在載入詞庫...' : '🌐 一鍵載入 6,731 單字＋全量劇院'}
+            </button>
+          </div>
+        </section>
+      `
+      : `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding:8px 12px;border-radius:12px;background:rgba(16,185,129,0.09);border:1px solid rgba(16,185,129,0.3);font-size:12.5px">
+          <span>✅ <strong>全量資料庫已就緒</strong>：<strong>${loadedVocab.toLocaleString()} 單字</strong> × <strong>${gTotal} 文法</strong>（已編成 <strong>${totalSeasonEps} 集</strong> 原創連貫紅果連續劇！）</span>
+          <button class="icon-btn" id="btn-jump-season" style="font-size:12px">${dramaMode === 'season' ? '切換看旗艦手寫劇' : '📺 立刻進入全量連續劇 →'}</button>
+        </div>
+      `;
+
+    // 模式切換列：旗艦手寫精品劇 vs 全量萬詞連貫劇院
+    const modeSwitcher = `
+      <div class="filter-row" style="margin-bottom:10px">
+        <button class="chip ${dramaMode === 'flagship' ? 'active' : ''}" data-dmode="flagship">🌟 旗艦手寫精品劇（${getAllEpisodes().length} 部）</button>
+        <button class="chip keigo-chip ${dramaMode === 'season' ? 'active' : ''}" data-dmode="season">📺 全量萬詞連貫劇院（${totalSeasonEps > 0 ? `${totalSeasonEps} 集` : '點上方一鍵解鎖'}）</button>
+      </div>
+    `;
+
+    if (dramaMode === 'season') {
+      if (!seasonCatalog || totalSeasonEps === 0) {
+        container.innerHTML = `
+          ${heroBanner}
+          ${modeSwitcher}
+          <div class="mode-card" style="text-align:center">
+            <div style="font-size:34px;margin-bottom:8px">📺</div>
+            <h2 style="margin:0 0 8px">尚未載入 N1–N5 萬詞庫</h2>
+            <p style="color:var(--muted);font-size:13.5px;margin:0 0 14px">
+              點擊下方按鈕即可自動從線上抓取全套 5 冊（6,731 主詞），並與內建的 <strong>${gTotal} 個 N1–N5 文法</strong>融合編劇，立即開追 1,120+ 集原創連貫紅果短劇！
+            </p>
+            <button class="primary-btn" id="btn-oneclick-load-2" ${oneClickLoading ? 'disabled' : ''}>
+              ${oneClickLoading ? '⏳ 正在載入中...' : '🌐 立即一鍵載入 6,731 單字 × 523 文法劇院'}
+            </button>
+          </div>
+        `;
+        bindDramaModeCommon(container);
+        const b2 = $('#btn-oneclick-load-2');
+        if (b2) b2.onclick = runOneClickFullLoad;
+        return;
+      }
+
+      const lvData = seasonCatalog[seasonLevel] || seasonCatalog.N2 || Object.values(seasonCatalog)[0];
+      const chapters = lvData.chapters || [];
+      if (seasonChapterIdx >= chapters.length) seasonChapterIdx = 0;
+      const curCh = chapters[seasonChapterIdx] || { title: '全部章節', episodes: [] };
+      const aiCache = state.aiEpisodeCache || {};
+
+      container.innerHTML = `
+        ${heroBanner}
+        ${modeSwitcher}
+        <div class="filter-row" style="margin-bottom:8px">
+          ${['N1', 'N2', 'N3', 'N4', 'N5'].map((lv) => {
+            const info = seasonCatalog[lv];
+            return `<button class="chip ${seasonLevel === lv ? 'active' : ''}" data-slv="${lv}">${lv}（${info ? info.totalWords : 0}詞 / ${info ? info.totalEpisodes : 0}集）</button>`;
+          }).join('')}
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+          <label style="font-size:12.5px;font-weight:700;color:var(--muted)">選擇章節劇季：</label>
+          <select id="season-chapter-sel" class="secondary-btn" style="flex:1;min-width:200px;text-align:left">
+            ${chapters.map((ch, idx) => {
+              const doneCnt = ch.episodes.filter((e) => state.episodeProgress[e.epId]?.completed).length;
+              return `<option value="${idx}" ${idx === seasonChapterIdx ? 'selected' : ''}>${escapeHtml(ch.title)}（${ch.wordCount} 詞 · ${doneCnt}/${ch.episodes.length} 集完食）</option>`;
+            }).join('')}
+          </select>
+        </div>
+
+        <div class="episode-grid">
+          ${curCh.episodes.map((epMeta) => {
+            const prog = state.episodeProgress[epMeta.epId] || { sceneIndex: 0, completed: false };
+            const pct = prog.completed ? 100 : Math.round((prog.sceneIndex / epMeta.words.length) * 100);
+            const isAi = Boolean(aiCache[epMeta.epId]);
+            const wordsStr = epMeta.words.map((w) => `${w.word}`).join(' · ');
+            return `
+              <article class="ep-card" data-genre="${epMeta.universe.genre}" data-sep="${epMeta.epId}">
+                <div class="ep-badges">
+                  <span class="badge badge-level">${epMeta.epNumber}</span>
+                  <span class="badge badge-genre">${epMeta.universe.label}</span>
+                  ${isAi ? '<span class="badge badge-keigo">✨ AI 導演升級</span>' : ''}
+                  ${prog.completed ? '<span class="badge badge-done">✓ 已追完</span>' : ''}
+                </div>
+                <h2 class="ep-title">${escapeHtml(isAi ? aiCache[epMeta.epId].title : `《${epMeta.universe.seriesTitle}》${epMeta.section}`)}</h2>
+                <p class="ep-hook" style="font-size:12.5px">本集收錄：<strong>${escapeHtml(wordsStr)}</strong>（搭配 6 個 ${epMeta.level} 核心文法）</p>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                <div class="ep-meta">
+                  <span>⏱ 3–4 分鐘（${epMeta.words.length} 幕原創劇）</span>
+                  <strong style="color:var(--scarlet)">${prog.completed ? '重溫本話 →' : prog.sceneIndex > 0 ? `續追第 ${prog.sceneIndex + 1} 幕 →` : '開演本話 →'}</strong>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      bindDramaModeCommon(container);
+      container.querySelectorAll('[data-slv]').forEach((btn) => {
+        btn.onclick = () => {
+          seasonLevel = btn.dataset.slv;
+          seasonChapterIdx = 0;
+          renderDramaTab(container);
+        };
+      });
+      const chSel = $('#season-chapter-sel');
+      if (chSel) {
+        chSel.onchange = (e) => {
+          seasonChapterIdx = Number(e.target.value) || 0;
+          renderDramaTab(container);
+        };
+      }
+      container.querySelectorAll('[data-sep]').forEach((card) => {
+        card.onclick = () => startSeasonEpisode(card.dataset.sep);
+      });
+      return;
+    }
+
+    // 旗艦手寫精品劇列表
     const filters = [
       { id: 'N1-N3', label: '🔥 N1–N3 主力' },
       { id: 'NOTES', label: '📓 歷年筆記', keigo: true },
@@ -264,6 +464,8 @@
     });
 
     container.innerHTML = `
+      ${heroBanner}
+      ${modeSwitcher}
       <div class="filter-row">
         ${filters.map((f) => `
           <button class="chip ${f.keigo ? 'keigo-chip' : ''} ${dramaFilter === f.id ? 'active' : ''}" data-filter="${f.id}">${f.label}</button>
@@ -296,7 +498,8 @@
       </div>
     `;
 
-    container.querySelectorAll('.chip').forEach((btn) => {
+    bindDramaModeCommon(container);
+    container.querySelectorAll('[data-filter]').forEach((btn) => {
       btn.onclick = () => {
         dramaFilter = btn.dataset.filter;
         state.levelFilter = dramaFilter;
@@ -305,12 +508,56 @@
       };
     });
 
-    container.querySelectorAll('.ep-card').forEach((card) => {
+    container.querySelectorAll('.ep-card[data-ep]').forEach((card) => {
       card.onclick = () => startEpisode(card.dataset.ep);
     });
   }
 
+  function bindDramaModeCommon(container) {
+    const loadBtn = $('#btn-oneclick-load');
+    if (loadBtn) loadBtn.onclick = runOneClickFullLoad;
+    const jumpBtn = $('#btn-jump-season');
+    if (jumpBtn) {
+      jumpBtn.onclick = () => {
+        dramaMode = dramaMode === 'season' ? 'flagship' : 'season';
+        renderDramaTab(container);
+      };
+    }
+    container.querySelectorAll('[data-dmode]').forEach((btn) => {
+      btn.onclick = () => {
+        dramaMode = btn.dataset.dmode;
+        renderDramaTab(container);
+      };
+    });
+  }
+
+  function findSeasonEpMeta(epId) {
+    if (!seasonCatalog) return null;
+    for (const lv of Object.keys(seasonCatalog)) {
+      for (const ch of seasonCatalog[lv].chapters) {
+        const idx = ch.episodes.findIndex((e) => e.epId === epId);
+        if (idx >= 0) return { epMeta: ch.episodes[idx], nextMeta: ch.episodes[idx + 1] || null, lv };
+      }
+    }
+    return null;
+  }
+
+  function startSeasonEpisode(epId, restart = false) {
+    const found = findSeasonEpMeta(epId);
+    if (!found || !DramaEngine) return;
+    const levelWords = importedCache.filter((w) => w.level === found.lv);
+    const ep = DramaEngine.synthesizeEpisode(found.epMeta, levelWords, getGrammarBank(), state.cards, state.aiEpisodeCache || {});
+    const saved = state.episodeProgress[epId];
+    const startIdx = (!restart && saved && !saved.completed && saved.sceneIndex < ep.scenes.length) ? saved.sceneIndex : 0;
+    dramaRun = createSceneState(ep, startIdx);
+    render();
+  }
+
   function startEpisode(epId, restart = false) {
+    if (String(epId || '').startsWith('season_')) {
+      startSeasonEpisode(epId, restart);
+      return;
+    }
     const ep = getAllEpisodes().find((e) => e.id === epId);
     if (!ep) return;
     const saved = state.episodeProgress[epId];
@@ -351,7 +598,14 @@
 
     // 結算＋懸念斷章畫面
     if (run.finished) {
-      const nextEp = getAllEpisodes().find((e) => e.id !== ep.id && !(state.episodeProgress[e.id]?.completed));
+      const seasonLookup = ep.isSeasonEp ? findSeasonEpMeta(ep.id) : null;
+      const nextSeasonMeta = seasonLookup ? seasonLookup.nextMeta : null;
+      const nextFlagship = !ep.isSeasonEp ? getAllEpisodes().find((e) => e.id !== ep.id && !(state.episodeProgress[e.id]?.completed)) : null;
+      const nextId = nextSeasonMeta ? nextSeasonMeta.epId : (nextFlagship ? nextFlagship.id : null);
+      const nextLabel = nextSeasonMeta
+        ? `${nextSeasonMeta.epNumber}（${nextSeasonMeta.section}）`
+        : (nextFlagship ? `${nextFlagship.number}（${nextFlagship.level} ${nextFlagship.genreLabel}）` : '');
+
       container.innerHTML = `
         <div class="theater-wrap">
           <div class="stage-card genre-${ep.genre}">
@@ -369,14 +623,14 @@
               <div style="font-size:15px;font-weight:700;line-height:1.6">${escapeHtml(ep.cliffhanger)}</div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
-              ${nextEp ? `<button class="primary-btn" id="btn-next-ep">▶ 續追下一部：${escapeHtml(nextEp.number)}（${nextEp.level} ${nextEp.genreLabel}）</button>` : ''}
+              ${nextId ? `<button class="primary-btn" id="btn-next-ep">▶ 續追下一話：${escapeHtml(nextLabel)}</button>` : ''}
               <button class="secondary-btn" id="btn-replay-ep" style="flex:1">↺ 再刷一次本集</button>
               <button class="secondary-btn" id="btn-back-list" style="flex:1">← 返回片單</button>
             </div>
           </div>
         </div>
       `;
-      if (nextEp) $('#btn-next-ep').onclick = () => startEpisode(nextEp.id, true);
+      if (nextId) $('#btn-next-ep').onclick = () => startEpisode(nextId, true);
       $('#btn-replay-ep').onclick = () => startEpisode(ep.id, true);
       $('#btn-back-list').onclick = () => { dramaRun = null; render(); };
       return;
@@ -491,11 +745,21 @@
       <div class="theater-wrap">
         <div class="theater-header">
           <button class="secondary-btn" id="btn-exit-drama">← 片單（已自動存檔）</button>
-          <div style="display:flex;gap:6px;align-items:center">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
             <span class="badge badge-level">${ep.number} · ${ep.level}</span>
             <span class="badge badge-genre">第 ${run.sceneIdx + 1}/${ep.scenes.length} 幕</span>
+            ${ep.isAiUpgraded ? '<span class="badge badge-keigo">✨ AI 導演版</span>' : ''}
           </div>
         </div>
+        ${ep.isSeasonEp ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:7px 10px;border-radius:10px;background:var(--card);border:1px solid var(--border);font-size:12px">
+            <span style="color:var(--muted)">🎬 ${ep.isAiUpgraded ? '已由 AI 導演重寫為專屬連貫劇本！' : '目前為離線原創連貫劇本（零 API 費用）'}</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="icon-btn" id="btn-ai-rewrite" style="font-size:11.5px">✨ AI 導演重寫本集</button>
+              <button class="icon-btn" id="btn-copy-dir-prompt" style="font-size:11.5px">📋 複製編劇 Prompt</button>
+            </div>
+          </div>
+        ` : ''}
 
         <div class="stage-card genre-${ep.genre}">
           <div class="scene-dots">
@@ -576,6 +840,47 @@
     `;
 
     $('#btn-exit-drama').onclick = () => { Speech.stop(); dramaRun = null; render(); };
+
+    const aiBtn = $('#btn-ai-rewrite');
+    if (aiBtn && DramaEngine) {
+      aiBtn.onclick = async () => {
+        let key = Store.loadGeminiKey();
+        if (!key) {
+          const input = window.prompt('請輸入您的免費 Google AI Studio Gemini API Key（僅存於本機瀏覽器，不經第三方伺服器）：', '');
+          if (!input || !input.trim()) return;
+          key = input.trim();
+          Store.saveGeminiKey(key);
+        }
+        aiBtn.disabled = true;
+        aiBtn.textContent = '✨ AI 編劇執筆中...';
+        showToast('🤖 Gemini 導演正在為本集撰寫 100% 連貫紅果神劇...');
+        try {
+          const upgraded = await DramaEngine.rewriteEpisodeWithGemini(ep, key);
+          if (!state.aiEpisodeCache) state.aiEpisodeCache = {};
+          state.aiEpisodeCache[ep.id] = upgraded;
+          Store.saveState(state);
+          dramaRun = createSceneState(upgraded, 0);
+          showToast('🎬 AI 導演升級完成！全新原創連貫劇情已永久保存！');
+          renderDramaPlayer(container);
+        } catch (err) {
+          aiBtn.disabled = false;
+          aiBtn.textContent = '✨ AI 導演重寫本集';
+          showToast(`AI 重寫失敗：${err.message}`);
+        }
+      };
+    }
+
+    const copyDirBtn = $('#btn-copy-dir-prompt');
+    if (copyDirBtn && DramaEngine) {
+      copyDirBtn.onclick = () => {
+        const prompt = DramaEngine.buildDirectorPrompt(ep);
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(prompt).then(() => showToast('📋 已複製本集 6 詞×6 文法編劇 Prompt！'));
+        } else {
+          window.prompt('請複製以下編劇 Prompt：', prompt);
+        }
+      };
+    }
 
     const hintBtn = $('#btn-hint');
     if (hintBtn) {
@@ -670,6 +975,22 @@
     };
   }
 
+  function pickGrammarBankQuestion(pool) {
+    const now = Date.now();
+    const scored = pool.map((g) => {
+      const c = state.cards[`g:${g.id}`];
+      const dueBoost = (c && c.due <= now) ? 65 : (!c ? 25 : 0);
+      const diffBoost = (c?.difficulty || 5) * 2;
+      return { g, score: dueBoost + diffBoost + Math.random() * 40 };
+    }).sort((a, b) => b.score - a.score);
+    const target = scored[0].g;
+    return {
+      type: 'gbank',
+      target,
+      options: shuffle([target.answer, ...target.distractors])
+    };
+  }
+
   function buildBlitzQuestion(filter) {
     const allEps = getAllEpisodes();
     const scenes = [];
@@ -677,14 +998,16 @@
       ep.scenes.forEach((s) => scenes.push({ ep, s }));
     });
     const noteBank = window.AKAMI_PERSONAL_NOTES || [];
+    const gBank = getGrammarBank();
 
     const matchLevel = (lv, isKeigo) => {
-      if (filter === 'ALL' || filter === 'DUE' || filter === 'NOTES') return true;
+      if (filter === 'ALL' || filter === 'DUE' || filter === 'NOTES' || filter === 'GRAMMAR') return true;
       if (filter === 'N1-N3') return ['N1', 'N2', 'N3'].includes(lv);
       if (filter === 'KEIGO') return Boolean(isKeigo);
       return lv === filter;
     };
 
+    const gBankPool = gBank.filter((g) => matchLevel(g.level, g.isKeigo));
     const tfPool = (window.AKAMI_TF_BANK || []).filter((t) =>
       filter === 'NOTES' ? Boolean(t.isPersonalNote) : matchLevel(t.level, t.isKeigo)
     );
@@ -703,6 +1026,11 @@
 
     const roll = Math.random();
 
+    // 專屬「📖 全量文法 (523)」模式：100% 抽完整 523 N1–N5 文法紅果句型！
+    if (filter === 'GRAMMAR' && gBankPool.length > 0) {
+      return pickGrammarBankQuestion(gBankPool);
+    }
+
     // 專屬「📓 歷年筆記」模式：55% 個人筆記閃卡 + 20% 筆記錯題是非排雷 + 25% EP.08/EP.09 劇集抽題
     if (filter === 'NOTES') {
       if (notePool.length >= 4 && roll < 0.55) {
@@ -713,17 +1041,21 @@
         return { type: 'tf', item };
       }
     } else {
-      // 30% 是非快判（含敬語地雷與筆記錯題）
-      if (tfPool.length && roll < 0.30) {
+      // 38% 抽 523 全量文法庫紅果填空題！
+      if (gBankPool.length > 0 && roll < 0.38) {
+        return pickGrammarBankQuestion(gBankPool);
+      }
+      // 18% 是非快判（含敬語地雷與筆記錯題）
+      if (tfPool.length && roll < 0.56) {
         const item = tfPool[Math.floor(Math.random() * tfPool.length)];
         return { type: 'tf', item };
       }
-      // 18% 穿插使用者歷年課堂筆記閃卡
-      if (notePool.length >= 4 && roll >= 0.30 && roll < 0.48) {
+      // 16% 穿插使用者歷年課堂筆記閃卡
+      if (notePool.length >= 4 && roll < 0.72) {
         return pickPersonalNoteQuestion(notePool);
       }
-      // 若使用者匯入了 wynick27 萬詞 CSV，22% 機率穿插匯入詞彙題！
-      if (csvPool.length >= 4 && roll > 0.76) {
+      // 若使用者載入了 wynick27 6,731 萬詞庫，20% 機率穿插萬詞題！
+      if (csvPool.length >= 4 && roll > 0.80) {
         const target = csvPool[Math.floor(Math.random() * csvPool.length)];
         const others = shuffle(csvPool.filter((x) => x.id !== target.id)).slice(0, 3).map((x) => x.meaning);
         return {
@@ -760,8 +1092,10 @@
   function renderBlitzTab(container) {
     if (!blitzRun) {
       const noteCount = (window.AKAMI_PERSONAL_NOTES || []).length;
+      const gBankCount = getGrammarBank().length;
       const filters = [
         { id: 'N1-N3', label: '🔥 N1–N3 衝刺' },
+        { id: 'GRAMMAR', label: `📖 全量文法 (${gBankCount})` },
         { id: 'NOTES', label: `📓 歷年筆記 (${noteCount})`, keigo: true },
         { id: 'KEIGO', label: '🙇 敬語排雷', keigo: true },
         { id: 'ALL', label: '全部 N1–N5' },
@@ -776,12 +1110,12 @@
         <div class="mode-card">
           <div class="ep-badges" style="margin-bottom:8px">
             <span class="badge badge-level">⚡ 5 秒微反應模式</span>
-            <span class="badge badge-keigo">單字 × 文法 × 敬語 × 歷年筆記</span>
+            <span class="badge badge-keigo">${gBankCount} 文法 × 敬語 × 歷年筆記 × 萬詞庫</span>
           </div>
           <h2 style="margin:0 0 6px;font-size:19px">等紅燈 5 秒就能練 1 題</h2>
           <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">
-            混合「語境單字秒選」、「易混淆文法辨析」、「敬語接續是非秒判」與你的 <strong>2021–2026 歷年課堂筆記（${noteCount} 筆核心去重詞卡＋錯題修復）</strong>。隨時做完 1 題就能收工，進度即刻寫入 FSRS。
-            ${state.importedStats.total > 0 ? `<br><strong style="color:var(--ok)">✓ 已載入您匯入的 ${state.importedStats.total} 筆萬詞 CSV，將自動穿插出題！</strong>` : ''}
+            已全量整合 <strong>${gBankCount} 個 JLPT N1–N5 紅果劇風文法</strong>、敬語與錯題是非快判、以及你的 <strong>${noteCount} 筆歷年筆記核心詞</strong>。隨時做完 1 題就能收工，進度即刻寫入 FSRS。
+            ${importedCache.length > 0 ? `<br><strong style="color:var(--ok)">✓ 已載入 ${importedCache.length.toLocaleString()} 筆 N1–N5 萬詞庫，將同步穿插出題！</strong>` : ''}
           </p>
 
           <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">1. 挑選範圍</div>
@@ -836,7 +1170,44 @@
     const pct = blitzRun.modeSeconds > 0 ? Math.max(0, (blitzRun.timeLeft / blitzRun.modeSeconds) * 100) : 100;
 
     let bodyHtml = '';
-    if (q.type === 'tf') {
+    if (q.type === 'gbank') {
+      const g = q.target;
+      bodyHtml = `
+        <div class="ep-badges" style="margin-bottom:10px">
+          <span class="badge badge-level">📖 全量文法庫 · ${g.level}</span>
+          ${g.isKeigo ? '<span class="badge badge-keigo">🙇 敬語</span>' : ''}
+          <span class="badge badge-genre">${escapeHtml(g.family)}</span>
+        </div>
+        <div class="dialogue-box">
+          <div class="jp-line">
+            ${blitzRun.answered
+              ? `${escapeHtml(g.before)}<span class="slot-pill filled-grammar">${escapeHtml(g.answer)}</span>${escapeHtml(g.after)}`
+              : `${escapeHtml(g.before)}<span class="slot-pill slot-grammar active-slot">？文法</span>${escapeHtml(g.after)}`}
+          </div>
+          <div class="zh-sub">${escapeHtml(g.zh)}</div>
+        </div>
+        <div class="choices-grid">
+          ${q.options.map((opt, idx) => {
+            let cls = '';
+            if (blitzRun.answered) {
+              if (opt === g.answer) cls = 'correct';
+              else if (opt === blitzRun.selected) cls = 'wrong';
+            }
+            return `<button class="choice-btn ${cls}" data-bopt="${escapeHtml(opt)}" ${blitzRun.answered ? 'disabled' : ''}><span class="choice-key">${idx + 1}</span><span>${escapeHtml(opt)}</span></button>`;
+          }).join('')}
+        </div>
+        ${blitzRun.answered ? `
+          <div class="breakdown-card">
+            <strong>${escapeHtml(g.pattern)}｜${escapeHtml(g.meaning)}</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">接續：${escapeHtml(g.connection)} — ${escapeHtml(g.nuance)}</div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="secondary-btn" id="btn-blitz-speak">🔊 朗讀</button>
+              <button class="primary-btn" id="btn-blitz-next">下一題（Enter）→</button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    } else if (q.type === 'tf') {
       bodyHtml = `
         <div class="ep-badges" style="margin-bottom:10px">
           <span class="badge badge-keigo">${q.item.isPersonalNote ? '📓 筆記錯題排雷' : (q.item.isKeigo ? '🙇 敬語排雷' : '⚠️ 接續是非快判')}</span>
@@ -889,14 +1260,15 @@
         ` : ''}
       `;
     } else if (q.type === 'csv') {
+      const showRead = state.showFurigana || blitzRun.answered;
       bodyHtml = `
         <div class="ep-badges" style="margin-bottom:10px">
-          <span class="badge badge-level">📥 匯入萬詞庫 · ${q.target.level}</span>
+          <span class="badge badge-level">📚 萬詞庫 · ${q.target.level}</span>
           <span class="badge badge-genre">${escapeHtml(q.target.pos)}</span>
         </div>
         <div class="dialogue-box">
-          <div class="jp-line">${escapeHtml(q.target.word)} <span style="font-size:15px;color:var(--muted)">（${escapeHtml(q.target.reading)}）</span></div>
-          ${q.target.example ? `<div class="zh-sub">${escapeHtml(q.target.example)}</div>` : ''}
+          <div class="jp-line">${escapeHtml(q.target.word)} ${showRead ? `<span style="font-size:15px;color:var(--muted)">（${escapeHtml(q.target.reading)}）</span>` : ''}</div>
+          ${q.target.chapter ? `<div class="zh-sub">${escapeHtml(q.target.chapter)}</div>` : ''}
         </div>
         <div class="choices-grid">
           ${q.options.map((opt, idx) => {
@@ -911,7 +1283,7 @@
         ${blitzRun.answered ? `
           <div class="breakdown-card">
             <strong>${escapeHtml(q.target.word)}（${escapeHtml(q.target.reading)}）＝ ${escapeHtml(q.target.meaning)}</strong>
-            ${q.target.exampleZh ? `<div style="font-size:13px;color:var(--muted);margin-top:4px">${escapeHtml(q.target.exampleZh)}</div>` : ''}
+            ${q.target.example ? `<div style="font-size:12.5px;color:var(--muted);margin-top:4px">${escapeHtml(q.target.example)}${q.target.exampleZh ? '｜' + escapeHtml(q.target.exampleZh) : ''}</div>` : ''}
             <button class="primary-btn" id="btn-blitz-next" style="margin-top:10px">下一題（Enter）→</button>
           </div>
         ` : ''}
@@ -989,6 +1361,7 @@
     const speakBtn = $('#btn-blitz-speak');
     if (speakBtn) {
       if (q.scene) speakBtn.onclick = () => Speech.speak(q.scene.fullPlain, state.speechRate);
+      else if (q.type === 'gbank') speakBtn.onclick = () => Speech.speak(q.target.fullPlain, state.speechRate);
       else if (q.type === 'note') speakBtn.onclick = () => Speech.speak(q.target.word.replace(/\s*vs\s*/g, '、'), state.speechRate);
     }
     const nextBtn = $('#btn-blitz-next');
@@ -1052,6 +1425,9 @@
     if (q.type === 'grammar' || q.type === 'vocab') {
       recordFSRS(q.type, q.target, rating);
       if (state.autoSpeak && q.scene) Speech.speak(q.scene.fullPlain, state.speechRate);
+    } else if (q.type === 'gbank') {
+      recordFSRS('grammar', q.target, rating);
+      if (state.autoSpeak) Speech.speak(q.target.fullPlain, state.speechRate);
     } else if (q.type === 'note') {
       recordFSRS('vocab', {
         id: q.target.id,
@@ -1418,22 +1794,30 @@
 
       <div class="panel-grid" style="margin-top:14px">
         <section class="panel">
-          <h3>📥 匯入《新日檢完勝單語》全量 CSV（wynick27）</h3>
+          <h3>🌐 一鍵載入《新日檢完勝單語》6,731 詞（wynick27）</h3>
           <p style="font-size:12px;color:var(--muted);margin:0 0 10px">
-            支援一次多選 N1–N5 共 5 份 CSV（6,731 主詞），自動修正 <strong>N4 第 4–6 欄錯位</strong>、解析 <strong>N5 13 欄</strong>並轉繁中，存於瀏覽器 IndexedDB，立刻加入「5 秒閃擊」抽題！
+            點一下由瀏覽器直接抓取 N1–N5 五冊全量 6,731 主詞並存於本機 IndexedDB（不經第三方伺服器），自動修正 N4 錯位、解析 N5 13 欄並解鎖 <strong>1,120+ 集原創連貫紅果短劇</strong>！
           </p>
-          <input type="file" id="csv-input" accept=".csv,.txt" multiple style="width:100%;margin-bottom:10px;font-size:12px" />
+          <button class="primary-btn" id="btn-studio-oneclick" style="margin-bottom:10px" ${oneClickLoading ? 'disabled' : ''}>
+            ${oneClickLoading ? `⏳ (${oneClickLoading.step}/${oneClickLoading.total}) ${escapeHtml(oneClickLoading.status)}` : '🌐 一鍵線上抓取全部 6,731 單字'}
+          </button>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px">或手動選取本機下載的 CSV 檔案：</div>
+          <input type="file" id="csv-input" accept=".csv,.txt" multiple style="width:100%;margin-bottom:8px;font-size:12px" />
           <div style="font-size:12px;color:var(--ok)">
-            目前已匯入：<strong>${state.importedStats.total}</strong> 筆
+            目前已載入：<strong>${importedCache.length || state.importedStats.total}</strong> 筆
             ${Object.entries(state.importedStats.byLevel || {}).map(([k, v]) => `｜${k}: ${v}`).join('')}
           </div>
         </section>
 
         <section class="panel">
-          <h3>✨ 紅果短劇 AI 無限續集工坊</h3>
+          <h3>✨ AI 編劇導演設定與續集工坊</h3>
           <p style="font-size:12px;color:var(--muted);margin:0 0 8px">
-            一鍵把你目前最容易忘記的單字＋文法打包成劇本生成提示詞，貼給任何 AI 產出 JSON 後貼回下方，就能無限解鎖新劇集！
+            <strong>（選配）</strong>填入免費 Google AI Studio Gemini API Key（僅存於本機瀏覽器），即可在全量連續劇任意一集按「✨ AI 導演重寫本集」即時生成 100% 電影級客製狗血劇本！
           </p>
+          <div style="display:flex;gap:6px;margin-bottom:10px">
+            <input type="password" id="gemini-key-input" class="code-box" style="min-height:36px;height:36px;resize:none;flex:1" value="${escapeHtml(Store.loadGeminiKey())}" placeholder="選填：Gemini API Key (AIza...)" />
+            <button class="secondary-btn" id="btn-save-gemini" style="width:auto;padding:6px 12px">儲存</button>
+          </div>
           <div style="display:flex;gap:6px;margin-bottom:8px">
             <select id="prompt-genre" class="secondary-btn" style="flex:1">
               <option value="霸總打臉／真假千金">💘 霸總打臉</option>
@@ -1447,6 +1831,58 @@
           <button class="primary-btn" id="btn-import-ep" style="margin-top:8px">🎬 上架新劇到片單</button>
         </section>
       </div>
+
+      <section class="panel" style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <h3 style="margin:0">📖 JLPT N1–N5 全量文法圖鑑（共 ${getGrammarBank().length} 個紅果劇風句型）</h3>
+          <button class="secondary-btn" id="btn-drill-all-grammar" style="padding:6px 12px;font-size:12px">⚡ 立刻 5 秒閃擊全量文法</button>
+        </div>
+        <div class="filter-row" style="margin-bottom:8px">
+          ${[
+            { id: 'N1-N3', label: '🔥 N1–N3' },
+            { id: 'ALL', label: '全部' },
+            { id: 'KEIGO', label: '🙇 敬語' },
+            { id: 'N1', label: 'N1' },
+            { id: 'N2', label: 'N2' },
+            { id: 'N3', label: 'N3' },
+            { id: 'N4', label: 'N4' },
+            { id: 'N5', label: 'N5' }
+          ].map((f) => `<button class="chip ${grammarLevelFilter === f.id ? 'active' : ''}" data-glv="${f.id}">${f.label}</button>`).join('')}
+        </div>
+        <input type="text" id="grammar-search-in" class="code-box" style="min-height:36px;height:36px;resize:none;margin-bottom:10px" value="${escapeHtml(grammarSearch)}" placeholder="搜尋文法句型、中文意思、接續（例如：かねない、ざる、敬語、基礎練習...）" />
+        <div id="grammar-catalog-list" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:7px">
+          ${(() => {
+            const q = grammarSearch.trim().toLowerCase();
+            const list = getGrammarBank().filter((g) => {
+              if (grammarLevelFilter === 'N1-N3' && !['N1', 'N2', 'N3'].includes(g.level)) return false;
+              else if (grammarLevelFilter === 'KEIGO' && !g.isKeigo) return false;
+              else if (!['ALL', 'N1-N3', 'KEIGO'].includes(grammarLevelFilter) && g.level !== grammarLevelFilter) return false;
+              if (!q) return true;
+              return `${g.pattern} ${g.meaning} ${g.connection} ${g.family} ${g.nuance}`.toLowerCase().includes(q);
+            });
+            if (!list.length) return '<div style="font-size:13px;color:var(--muted)">找不到符合的文法句型</div>';
+            return `<div style="font-size:12px;color:var(--muted);margin-bottom:4px">符合條件：共 <strong>${list.length}</strong> 個句型（顯示前 ${Math.min(60, list.length)} 筆，輸入關鍵字可精準篩選）</div>` +
+              list.slice(0, 60).map((g) => {
+                const c = state.cards[`g:${g.id}`];
+                const badge = c && c.reps > 0 ? `<span class="badge badge-done">已練 ${c.reps} 次</span>` : `<span class="badge badge-genre">${escapeHtml(g.family)}</span>`;
+                return `
+                  <div class="weak-item" style="align-items:flex-start">
+                    <div style="flex:1">
+                      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:3px">
+                        <span class="badge badge-level">${g.level}</span>
+                        ${g.isKeigo ? '<span class="badge badge-keigo">🙇 敬語</span>' : ''}
+                        <strong>${escapeHtml(g.pattern)}</strong>
+                        ${badge}
+                      </div>
+                      <div style="font-size:12.5px">${escapeHtml(g.meaning)}</div>
+                      <div style="font-size:11.5px;color:var(--muted);margin-top:2px">接續：${escapeHtml(g.connection)}｜例：${escapeHtml(g.fullPlain)}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('');
+          })()}
+        </div>
+      </section>
     `;
 
     // 大終點進度條事件
@@ -1529,6 +1965,37 @@
       }
     };
 
+    $('#btn-studio-oneclick').onclick = runOneClickFullLoad;
+
+    $('#btn-save-gemini').onclick = () => {
+      Store.saveGeminiKey($('#gemini-key-input').value);
+      showToast('🤖 Gemini API Key 已安全保存於本機瀏覽器！');
+    };
+
+    $('#btn-drill-all-grammar').onclick = () => {
+      activeTab = 'blitz';
+      dramaFilter = 'GRAMMAR';
+      startBlitz(0, 'GRAMMAR');
+    };
+
+    container.querySelectorAll('[data-glv]').forEach((btn) => {
+      btn.onclick = () => {
+        grammarLevelFilter = btn.dataset.glv;
+        renderStudioTab(container);
+      };
+    });
+
+    const gSearchIn = $('#grammar-search-in');
+    if (gSearchIn) {
+      gSearchIn.oninput = (e) => {
+        grammarSearch = e.target.value;
+        const pos = gSearchIn.selectionStart;
+        renderStudioTab(container);
+        const nextIn = $('#grammar-search-in');
+        if (nextIn) { nextIn.focus(); nextIn.setSelectionRange(pos, pos); }
+      };
+    }
+
     $('#csv-input').onchange = async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
@@ -1546,8 +2013,9 @@
         byLevel
       };
       Store.saveState(state);
-      importedCache = await Store.getImportedVocab('ALL', 400);
-      showToast(`✅ 成功匯入 ${added} 筆萬詞 CSV！`);
+      importedCache = await Store.getImportedVocab('ALL', 0);
+      rebuildSeasonCatalog();
+      showToast(`✅ 成功匯入 ${added} 筆萬詞 CSV，全量連貫紅果劇院已解鎖！`);
       renderStudioTab(container);
     };
 
@@ -1578,6 +2046,7 @@
         Store.saveState(state);
         showToast(`🎬 成功上架 ${list.length} 部新短劇！`);
         activeTab = 'drama';
+        dramaMode = 'flagship';
         dramaFilter = 'ALL';
         render();
       } catch (err) {
@@ -1621,6 +2090,15 @@
     }
     if (activeTab === 'blitz' && blitzRun && !blitzRun.ended && blitzRun.current) {
       const q = blitzRun.current;
+      if (q.type === 'gbank') {
+        return {
+          source: `5 秒閃擊・📖 全量文法庫（${q.target.level}）`,
+          title: `${q.target.pattern}（${q.target.family}）`,
+          jp: q.target.fullPlain,
+          zh: q.target.zh,
+          detail: `意思：${q.target.meaning}｜接續：${q.target.connection}｜${q.target.nuance}`
+        };
+      }
       if (q.type === 'tf') {
         return {
           source: `5 秒閃擊・是非快判（${q.item.level}）`,
@@ -1918,11 +2396,13 @@
     renderMemoWidget();
     try {
       Promise.race([
-        Store.getImportedVocab('ALL', 400),
-        new Promise((r) => setTimeout(() => r([]), 1200))
+        Store.getImportedVocab('ALL', 0),
+        new Promise((r) => setTimeout(() => r([]), 2000))
       ]).then((rows) => {
         if (rows && rows.length) {
           importedCache = rows;
+          rebuildSeasonCatalog();
+          render();
         }
       }).catch(() => {});
     } catch {}

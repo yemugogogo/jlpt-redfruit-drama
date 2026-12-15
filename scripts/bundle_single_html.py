@@ -11,10 +11,12 @@ js_files = [
     "data/episodes.js",
     "data/bank.js",
     "data/personal_notes.js",
+    "data/grammar_bank.js",
     "js/fsrs.js",
     "js/storage.js",
     "js/speech.js",
     "js/csv_importer.js",
+    "js/drama_engine.js",
     "js/app.js",
 ]
 js_bundle = "\n\n".join(

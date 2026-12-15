@@ -125,29 +125,42 @@ window.AkamiCSV = (() => {
       let example = '';
       let exampleZh = '';
 
+      let chapter = '';
+      let section = '';
+
       if (cols.length <= 14 || level === 'N5') {
         // N5 (13欄): [4]英譯 [5]簡中 [6]img [7]例句 [8]例句中譯
         meaning = quickS2T(stripHtml(cols[5]) || stripHtml(cols[4]));
         example = stripHtml(cols[7] || '');
         exampleZh = quickS2T(stripHtml(cols[8] || ''));
+        const chNum = Math.floor(idx / 90) + 1;
+        chapter = `Ch.${String(chNum).padStart(2, '0')} 基礎生活篇`;
+        section = `Sec.${Math.floor((idx % 90) / 15) + 1}`;
       } else if (level === 'N4' || looksLikePOS(cols[4])) {
-        // N4 錯位自動校正: [4]詞性 [5]英譯 [6]簡中
+        // N4 錯位自動校正: [4]詞性 [5]英譯 [6]簡中 [13]章號 [15]章名 [16]節名
         pos = quickS2T(stripHtml(cols[4]));
         meaning = quickS2T(stripHtml(cols[6]) || stripHtml(cols[5]));
         example = stripHtml(cols[7] || '');
         exampleZh = quickS2T(stripHtml(cols[8] || ''));
+        chapter = quickS2T(stripHtml(cols[15] || '') || (cols[13] ? `Ch.${cols[13]}` : `Ch.${Math.floor(idx / 100) + 1}`));
+        section = quickS2T(stripHtml(cols[16] || cols[14] || ''));
       } else {
-        // N1-N3 標準 18 欄: [4]簡中 [5]英譯 [6]詞性
+        // N1-N3 標準 18 欄: [4]簡中 [5]英譯 [6]詞性 [13]章號 [15]章名 [16]節名
         meaning = quickS2T(stripHtml(cols[4]) || stripHtml(cols[5]));
         pos = quickS2T(stripHtml(cols[6]));
         example = stripHtml(cols[7] || '');
         exampleZh = quickS2T(stripHtml(cols[8] || ''));
+        chapter = quickS2T(stripHtml(cols[15] || '') || (cols[13] ? `Ch.${cols[13]}` : `Ch.${Math.floor(idx / 100) + 1}`));
+        section = quickS2T(stripHtml(cols[16] || cols[14] || ''));
       }
 
       if (!meaning) continue;
       items.push({
         id: `csv_${level}_${idx}_${word}`,
         level,
+        orderIdx: idx,
+        chapter: chapter || `${level} 核心章節`,
+        section: section || '',
         word,
         reading,
         pos: pos || '詞彙',
@@ -160,5 +173,78 @@ window.AkamiCSV = (() => {
     return { level, items };
   }
 
-  return { parseWynickCSV, quickS2T };
+  const WYNICK_SOURCES = [
+    {
+      level: 'N1',
+      filename: '万词对策N1 Anki.csv',
+      urls: [
+        'https://raw.githubusercontent.com/wynick27/japanese-learning-data/main/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96N1%20Anki.csv',
+        'https://cdn.jsdelivr.net/gh/wynick27/japanese-learning-data@main/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96N1%20Anki.csv'
+      ]
+    },
+    {
+      level: 'N2',
+      filename: '万词对策N2 Anki.csv',
+      urls: [
+        'https://raw.githubusercontent.com/wynick27/japanese-learning-data/main/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96N2%20Anki.csv',
+        'https://cdn.jsdelivr.net/gh/wynick27/japanese-learning-data@main/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96N2%20Anki.csv'
+      ]
+    },
+    {
+      level: 'N3',
+      filename: '万词对策N3 Anki.csv',
+      urls: [
+        'https://raw.githubusercontent.com/wynick27/japanese-learning-data/main/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96N3%20Anki.csv',
+        'https://cdn.jsdelivr.net/gh/wynick27/japanese-learning-data@main/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96N3%20Anki.csv'
+      ]
+    },
+    {
+      level: 'N4',
+      filename: '万词对策N4 Anki.csv',
+      urls: [
+        'https://raw.githubusercontent.com/wynick27/japanese-learning-data/main/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96N4%20Anki.csv',
+        'https://cdn.jsdelivr.net/gh/wynick27/japanese-learning-data@main/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96N4%20Anki.csv'
+      ]
+    },
+    {
+      level: 'N5',
+      filename: '万词对策N5 Anki.csv',
+      urls: [
+        'https://raw.githubusercontent.com/wynick27/japanese-learning-data/main/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96N5%20Anki.csv',
+        'https://cdn.jsdelivr.net/gh/wynick27/japanese-learning-data@main/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96/%E4%B8%87%E8%AF%8D%E5%AF%B9%E7%AD%96N5%20Anki.csv'
+      ]
+    }
+  ];
+
+  async function fetchWithFallback(urls) {
+    let lastErr = null;
+    for (const url of urls) {
+      try {
+        const res = await fetch(url, { mode: 'cors' });
+        if (res.ok) return await res.text();
+        lastErr = new Error(`HTTP ${res.status}`);
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    throw lastErr || new Error('無法連線下載 CSV');
+  }
+
+  async function fetchAllWynickCSVs(onProgress) {
+    const allItems = [];
+    const byLevel = {};
+    for (let i = 0; i < WYNICK_SOURCES.length; i++) {
+      const src = WYNICK_SOURCES[i];
+      if (onProgress) onProgress({ step: i + 1, total: WYNICK_SOURCES.length, level: src.level, status: `正在抓取 ${src.level} 詞庫...` });
+      const text = await fetchWithFallback(src.urls);
+      const parsed = parseWynickCSV(text, src.filename);
+      byLevel[parsed.level] = parsed.items.length;
+      allItems.push(...parsed.items);
+      if (onProgress) onProgress({ step: i + 1, total: WYNICK_SOURCES.length, level: src.level, status: `已解析 ${src.level}（${parsed.items.length} 詞）` });
+    }
+    return { items: allItems, byLevel, total: allItems.length };
+  }
+
+  return { parseWynickCSV, quickS2T, fetchAllWynickCSVs, WYNICK_SOURCES };
 })();
+

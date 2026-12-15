@@ -1,4 +1,4 @@
-const CACHE_NAME = 'akami-jlpt-v1.3.0';
+const CACHE_NAME = 'akami-jlpt-v2.0.0';
 const ASSETS = [
   './',
   './index.html',
@@ -8,10 +8,12 @@ const ASSETS = [
   './data/episodes.js',
   './data/bank.js',
   './data/personal_notes.js',
+  './data/grammar_bank.js',
   './js/fsrs.js',
   './js/storage.js',
   './js/speech.js',
   './js/csv_importer.js',
+  './js/drama_engine.js',
   './js/app.js'
 ];
 
@@ -31,6 +33,12 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  try {
+    const reqUrl = new URL(event.request.url);
+    if (reqUrl.origin !== self.location.origin) return;
+  } catch {
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
