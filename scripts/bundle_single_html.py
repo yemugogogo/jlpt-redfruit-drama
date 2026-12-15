@@ -34,6 +34,7 @@ html = f"""<!DOCTYPE html>
 </head>
 <body>
   <div class="app-shell" id="app"></div>
+  <div id="memo-root"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
 {js_bundle}

@@ -24,6 +24,7 @@ window.AkamiStorage = (() => {
       dailyMin: 60,        // 每日目標分鐘
       extraMinutes: 0      // 手動記錄的日常閱讀／聽力／說寫分鐘
     },
+    notes: [],             // 隨手記筆記（同步至本機、同步碼與 GitHub Gist 雲端）
     updatedAt: 0
   };
 

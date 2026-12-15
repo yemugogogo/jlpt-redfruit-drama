@@ -16,6 +16,11 @@
   // 進行中的構文鍊金台狀態
   let forgeRun = null; // { queue, retryQueue, idx, step, hintLevel, mistakes, totalOriginal, inRetry, done, score, currentStart }
   let importedCache = [];
+  // 懸浮隨手記抽屜狀態
+  let memoOpen = false;
+  let memoView = 'write'; // 'write' | 'list'
+  let memoFilter = 'pending'; // 'pending' | 'resolved' | 'all'
+  let memoTag = '待查疑問';
 
   const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -214,6 +219,7 @@
     else if (activeTab === 'blitz') renderBlitzTab(container);
     else if (activeTab === 'forge') renderForgeTab(container);
     else renderStudioTab(container);
+    if (!memoOpen) renderMemoWidget();
   }
 
   /* ===================== TAB 1: 紅果微劇場 ===================== */
@@ -901,7 +907,7 @@
     };
     if (seconds > 0) {
       blitzRun.timerId = setInterval(() => {
-        if (!blitzRun || blitzRun.ended) return;
+        if (!blitzRun || blitzRun.ended || memoOpen) return;
         blitzRun.timeLeft -= 1;
         if (blitzRun.timeLeft <= 0) {
           clearInterval(blitzRun.timerId);
@@ -1274,7 +1280,17 @@
             <button class="primary-btn" id="btn-cloud-push" style="flex:1">☁️ 上傳進度到雲端</button>
             <button class="secondary-btn" id="btn-cloud-pull" style="flex:1">⬇️ 從雲端拉回進度</button>
           </div>
-          <div style="font-size:11px;color:var(--muted);margin-bottom:14px">${cloudCfg.lastSync ? `上次雲端同步：${escapeHtml(cloudCfg.lastSync)}` : '尚未連結雲端 Gist'}</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px">${cloudCfg.lastSync ? `上次雲端同步：${escapeHtml(cloudCfg.lastSync)}` : '尚未連結雲端 Gist（進度與「隨手記」筆記會一併同步）'}</div>
+          <details class="gist-guide">
+            <summary>📖 1 分鐘設定教學：怎麼取得 GitHub Gist Token？</summary>
+            <ol>
+              <li>登入 GitHub → 右上角頭像 → <strong>Settings</strong> → 左側最下方 <strong>Developer settings</strong>。</li>
+              <li>點 <strong>Personal access tokens</strong> → <strong>Tokens (classic)</strong> → <strong>Generate new token (classic)</strong>。</li>
+              <li>Note 填 <code>jlpt-sync</code>，下方權限<strong>只勾選 <code>gist</code></strong>，按 Generate 並複製 <code>ghp_...</code> 貼到上方。</li>
+              <li>首次設定把 <strong>Gist ID 留空</strong>，直接按「☁️ 上傳進度到雲端」，系統會自動建立私密 Gist 並填好 ID。</li>
+              <li>在手機／另一台電腦貼上相同的 <strong>Token ＋ Gist ID</strong>，按「⬇️ 從雲端拉回進度」即完成雙向同步！</li>
+            </ol>
+          </details>
         </section>
       </div>
 
@@ -1459,8 +1475,292 @@
     };
   }
 
+  /* ===================== 懸浮隨手記（任何模式隨時展開、閃擊自動暫停、可慢慢複習） ===================== */
+  function captureCurrentContext() {
+    if (activeTab === 'drama' && dramaRun && !dramaRun.finished) {
+      if (dramaRun.recapMode) {
+        const rq = dramaRun.ep.recap[dramaRun.recapIdx];
+        return {
+          source: `${dramaRun.ep.number} 集末閃回`,
+          title: rq.q,
+          jp: rq.answer,
+          zh: rq.explain,
+          detail: `正確答案：${rq.answer}`
+        };
+      }
+      const s = dramaRun.ep.scenes[dramaRun.sceneIdx];
+      return {
+        source: `${dramaRun.ep.number} 第 ${dramaRun.sceneIdx + 1} 幕（${dramaRun.ep.level}）`,
+        title: `${s.vocab.word}（${s.vocab.reading}）× ${s.grammar.pattern}`,
+        jp: s.fullPlain,
+        zh: s.zh,
+        detail: `單字：${s.vocab.meaning}（${s.vocab.conjHint}）｜文法：${s.grammar.meaning}（接續：${s.grammar.connection}）`
+      };
+    }
+    if (activeTab === 'blitz' && blitzRun && !blitzRun.ended && blitzRun.current) {
+      const q = blitzRun.current;
+      if (q.type === 'tf') {
+        return {
+          source: `5 秒閃擊・是非快判（${q.item.level}）`,
+          title: q.item.isKeigo ? '敬語排雷題' : '接續是非題',
+          jp: q.item.prompt.replace(/\n/g, ' '),
+          zh: q.item.correction,
+          detail: q.item.correction
+        };
+      }
+      if (q.type === 'csv') {
+        return {
+          source: `5 秒閃擊・匯入萬詞（${q.target.level}）`,
+          title: `${q.target.word}（${q.target.reading}）`,
+          jp: q.target.example || q.target.word,
+          zh: `${q.target.meaning}${q.target.exampleZh ? '｜' + q.target.exampleZh : ''}`,
+          detail: `詞性：${q.target.pos || '詞彙'}`
+        };
+      }
+      const s = q.scene;
+      return {
+        source: `5 秒閃擊（${q.target.level}）`,
+        title: `${s.vocab.word}（${s.vocab.reading}）× ${s.grammar.pattern}`,
+        jp: s.fullPlain,
+        zh: s.zh,
+        detail: `單字：${s.vocab.meaning}｜文法：${s.grammar.meaning}（${s.grammar.connection}）`
+      };
+    }
+    if (activeTab === 'forge' && forgeRun && !forgeRun.done) {
+      const it = forgeRun.queue[forgeRun.idx];
+      if (it && it.scene) {
+        const s = it.scene;
+        return {
+          source: `構文鍊金台（${s.grammar.level}）`,
+          title: `${s.vocab.word}（${s.vocab.reading}）× ${s.grammar.pattern}`,
+          jp: s.fullPlain,
+          zh: s.zh,
+          detail: `單字：${s.vocab.meaning}（${s.vocab.conjHint}）｜文法：${s.grammar.connection} — ${s.grammar.nuance}`
+        };
+      }
+    }
+    return null;
+  }
+
+  function renderMemoWidget() {
+    let mount = $('#memo-root');
+    if (!mount) {
+      mount = document.createElement('div');
+      mount.id = 'memo-root';
+      document.body.appendChild(mount);
+    }
+    if (!Array.isArray(state.notes)) state.notes = [];
+    const pendingCount = state.notes.filter((n) => !n.resolved).length;
+    const ctx = memoOpen ? captureCurrentContext() : null;
+    const tags = ['待查疑問', '單字', '文法', '敬語', '金句'];
+
+    let drawerHtml = '';
+    if (memoOpen) {
+      const filteredNotes = state.notes.filter((n) => {
+        if (memoFilter === 'pending') return !n.resolved;
+        if (memoFilter === 'resolved') return Boolean(n.resolved);
+        return true;
+      });
+      const pausedHint = (activeTab === 'blitz' && blitzRun && !blitzRun.ended && blitzRun.modeSeconds > 0)
+        ? '<span class="badge badge-keigo">⏸ 閃擊計時已暫停</span>'
+        : '';
+
+      drawerHtml = `
+        <div class="memo-backdrop" id="memo-backdrop">
+          <aside class="memo-drawer" role="dialog" aria-label="隨手記與待確認清單">
+            <div class="memo-head">
+              <div>
+                <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px">📝 隨手記筆記本 ${pausedHint}</div>
+                <div style="font-size:11.5px;color:var(--muted)">遇到來不及細看的詞句先記下，之後慢慢確認（支援 Gist 同步）</div>
+              </div>
+              <button class="icon-btn" id="memo-close" title="關閉 (Esc)">✕</button>
+            </div>
+
+            <div style="display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border)">
+              <button class="tab-mini chip ${memoView === 'write' ? 'active' : ''}" id="memo-tab-write" style="flex:1">✏️ 隨手記一筆</button>
+              <button class="tab-mini chip ${memoView === 'list' ? 'active' : ''}" id="memo-tab-list" style="flex:1">📚 慢慢看清單（待查 ${pendingCount}）</button>
+            </div>
+
+            <div class="memo-body">
+              ${memoView === 'write' ? `
+                ${ctx ? `
+                  <div class="memo-context">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+                      <span class="badge badge-level">目前畫面：${escapeHtml(ctx.source)}</span>
+                    </div>
+                    <strong style="display:block;font-size:14px;margin-bottom:3px">${escapeHtml(ctx.title)}</strong>
+                    <div style="color:var(--text);margin-bottom:3px">${escapeHtml(ctx.jp)}</div>
+                    <div style="color:var(--muted);font-size:12px">${escapeHtml(ctx.zh)}</div>
+                    <button class="primary-btn" id="memo-quick-clip" style="margin-top:9px;padding:9px 12px;font-size:13px">
+                      📌 一鍵收錄目前這題（含完整解析，稍後慢慢看）
+                    </button>
+                  </div>
+                ` : ''}
+
+                <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">分類標籤</div>
+                <div class="filter-row" style="margin-bottom:10px">
+                  ${tags.map((t) => `<button class="chip ${memoTag === t ? 'active' : ''}" data-mtag="${t}">${t}</button>`).join('')}
+                </div>
+
+                <input type="text" id="memo-title-in" class="code-box" style="min-height:38px;height:38px;resize:none;margin-bottom:8px" placeholder="標題／關鍵詞（可留白，有開題目會自動帶入）" />
+                <textarea id="memo-text-in" class="code-box" style="min-height:110px" placeholder="寫下你的疑問、想查的近義詞、或剛閃過的記憶筆記…"></textarea>
+                <div style="display:flex;gap:8px;margin-top:10px">
+                  <button class="primary-btn" id="memo-save-btn">💾 存進隨手記</button>
+                </div>
+              ` : `
+                <div class="filter-row" style="margin-bottom:10px">
+                  <button class="chip ${memoFilter === 'pending' ? 'active' : ''}" data-mflt="pending">未確認 (${pendingCount})</button>
+                  <button class="chip ${memoFilter === 'resolved' ? 'active' : ''}" data-mflt="resolved">已消化 (${state.notes.length - pendingCount})</button>
+                  <button class="chip ${memoFilter === 'all' ? 'active' : ''}" data-mflt="all">全部 (${state.notes.length})</button>
+                </div>
+                ${filteredNotes.length ? filteredNotes.map((n) => `
+                  <article class="memo-card ${n.resolved ? 'resolved' : ''}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap">
+                      <div style="display:flex;gap:5px;align-items:center">
+                        <span class="badge badge-keigo">${escapeHtml(n.tag || '筆記')}</span>
+                        ${n.source ? `<span class="badge badge-genre">${escapeHtml(n.source)}</span>` : ''}
+                      </div>
+                      <span style="font-size:11px;color:var(--muted)">${escapeHtml(n.createdAt || '')}</span>
+                    </div>
+                    ${n.title ? `<strong style="display:block;font-size:14px;margin-bottom:4px">${escapeHtml(n.title)}</strong>` : ''}
+                    ${n.jp ? `<div style="background:var(--bg);padding:8px 10px;border-radius:8px;margin-bottom:6px;font-weight:700">${escapeHtml(n.jp)}</div>` : ''}
+                    ${n.zh ? `<div style="font-size:12px;color:var(--muted);margin-bottom:4px">${escapeHtml(n.zh)}</div>` : ''}
+                    ${n.detail ? `<div style="font-size:12px;color:var(--teal);margin-bottom:6px">${escapeHtml(n.detail)}</div>` : ''}
+                    ${n.memo ? `<div style="padding:7px 9px;border-radius:8px;background:var(--gold-soft);margin-bottom:8px;white-space:pre-wrap">📝 ${escapeHtml(n.memo)}</div>` : ''}
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      ${n.jp ? `<button class="icon-btn" data-mspeak="${escapeHtml(n.jp)}">🔊 朗讀</button>` : ''}
+                      <button class="icon-btn" data-mtoggle="${n.id}">${n.resolved ? '↩️ 改回未確認' : '✅ 標記已消化'}</button>
+                      <button class="icon-btn" data-medit="${n.id}">✏️ 補筆記</button>
+                      <button class="icon-btn" data-mdel="${n.id}" style="margin-left:auto;color:var(--bad)">🗑</button>
+                    </div>
+                  </article>
+                `).join('') : '<div style="font-size:13px;color:var(--muted);text-align:center;padding:28px 10px">目前沒有筆記。玩遊戲遇到來不及細看的詞句，點右下角「📝 隨手記」就能一鍵收進來慢慢看！</div>'}
+              `}
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    mount.innerHTML = `
+      <button class="memo-fab" id="memo-fab-btn" title="隨時展開隨手記（閃擊模式會自動暫停）">
+        📝 隨手記 ${pendingCount > 0 ? `<span class="memo-count">${pendingCount}</span>` : ''}
+      </button>
+      ${drawerHtml}
+    `;
+
+    $('#memo-fab-btn').onclick = () => {
+      memoOpen = !memoOpen;
+      renderMemoWidget();
+    };
+
+    if (!memoOpen) return;
+
+    $('#memo-close').onclick = () => { memoOpen = false; renderMemoWidget(); };
+    $('#memo-backdrop').onclick = (e) => { if (e.target.id === 'memo-backdrop') { memoOpen = false; renderMemoWidget(); } };
+    $('#memo-tab-write').onclick = () => { memoView = 'write'; renderMemoWidget(); };
+    $('#memo-tab-list').onclick = () => { memoView = 'list'; renderMemoWidget(); };
+
+    if (memoView === 'write') {
+      mount.querySelectorAll('[data-mtag]').forEach((b) => {
+        b.onclick = () => { memoTag = b.dataset.mtag; renderMemoWidget(); };
+      });
+      const clipBtn = $('#memo-quick-clip');
+      if (clipBtn && ctx) {
+        clipBtn.onclick = () => {
+          const userMemo = ($('#memo-text-in')?.value || '').trim();
+          state.notes.unshift({
+            id: `n_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            createdAt: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+            tag: memoTag,
+            source: ctx.source,
+            title: ctx.title,
+            jp: ctx.jp,
+            zh: ctx.zh,
+            detail: ctx.detail,
+            memo: userMemo,
+            resolved: false
+          });
+          Store.saveState(state);
+          memoOpen = false;
+          renderMemoWidget();
+          showToast('📌 已收錄這題到「隨手記」，稍後可慢慢細看！');
+        };
+      }
+      $('#memo-save-btn').onclick = () => {
+        const title = ($('#memo-title-in')?.value || '').trim();
+        const memo = ($('#memo-text-in')?.value || '').trim();
+        if (!title && !memo) {
+          showToast('請輸入標題或筆記內容（或點上方一鍵收錄目前這題）');
+          return;
+        }
+        state.notes.unshift({
+          id: `n_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          createdAt: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+          tag: memoTag,
+          source: ctx ? ctx.source : '自由筆記',
+          title: title || (ctx ? ctx.title : '隨手紀錄'),
+          jp: ctx ? ctx.jp : '',
+          zh: ctx ? ctx.zh : '',
+          detail: ctx ? ctx.detail : '',
+          memo,
+          resolved: false
+        });
+        Store.saveState(state);
+        memoView = 'list';
+        memoFilter = 'pending';
+        renderMemoWidget();
+        showToast('💾 已儲存至隨手記筆記本！');
+      };
+    } else {
+      mount.querySelectorAll('[data-mflt]').forEach((b) => {
+        b.onclick = () => { memoFilter = b.dataset.mflt; renderMemoWidget(); };
+      });
+      mount.querySelectorAll('[data-mspeak]').forEach((b) => {
+        b.onclick = () => Speech.speak(b.dataset.mspeak, state.speechRate);
+      });
+      mount.querySelectorAll('[data-mtoggle]').forEach((b) => {
+        b.onclick = () => {
+          const item = state.notes.find((x) => x.id === b.dataset.mtoggle);
+          if (item) {
+            item.resolved = !item.resolved;
+            Store.saveState(state);
+            renderMemoWidget();
+          }
+        };
+      });
+      mount.querySelectorAll('[data-medit]').forEach((b) => {
+        b.onclick = () => {
+          const item = state.notes.find((x) => x.id === b.dataset.medit);
+          if (!item) return;
+          const updated = window.prompt('編輯／補充這筆筆記心得：', item.memo || '');
+          if (updated !== null) {
+            item.memo = updated.trim();
+            Store.saveState(state);
+            renderMemoWidget();
+            showToast('✏️ 筆記已更新');
+          }
+        };
+      });
+      mount.querySelectorAll('[data-mdel]').forEach((b) => {
+        b.onclick = () => {
+          state.notes = state.notes.filter((x) => x.id !== b.dataset.mdel);
+          Store.saveState(state);
+          renderMemoWidget();
+          showToast('🗑 已移除筆記');
+        };
+      });
+    }
+  }
+
   /* ===================== 鍵盤快捷鍵 ===================== */
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && memoOpen) {
+      memoOpen = false;
+      renderMemoWidget();
+      return;
+    }
+    if (memoOpen) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
     if (['1', '2', '3', '4'].includes(e.key)) {
       const idx = Number(e.key) - 1;
@@ -1484,6 +1784,7 @@
   /* ===================== 啟動 ===================== */
   function init() {
     render();
+    renderMemoWidget();
     try {
       Promise.race([
         Store.getImportedVocab('ALL', 400),
