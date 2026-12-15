@@ -9,6 +9,7 @@ DIST.mkdir(exist_ok=True)
 css = (ROOT / "css/style.css").read_text(encoding="utf-8")
 js_files = [
     "data/episodes.js",
+    "data/episodes_viral.js",
     "data/bank.js",
     "data/personal_notes.js",
     "data/grammar_bank.js",
