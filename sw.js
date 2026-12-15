@@ -1,4 +1,4 @@
-const CACHE_NAME = 'akami-jlpt-v3.0.0';
+const CACHE_NAME = 'akami-jlpt-v4.0.0';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,8 @@ const ASSETS = [
   './css/style.css',
   './data/episodes.js',
   './data/episodes_viral.js',
+  './data/episodes_romance_long.js',
+  './data/episodes_folklore_long.js',
   './data/bank.js',
   './data/personal_notes.js',
   './data/grammar_bank.js',
@@ -32,6 +34,9 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/* Network-first for same-origin app assets so new deploys show on the FIRST reload,
+ * falling back seamlessly to offline cache when network is unavailable.
+ * Cross-origin requests (GitHub raw CSV, Gist API, Gemini API) bypass SW completely. */
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   try {
@@ -41,17 +46,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === 'basic') {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

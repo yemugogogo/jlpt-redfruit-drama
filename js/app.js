@@ -9,13 +9,18 @@
   let state = Store.loadState();
   let activeTab = 'drama'; // 'drama' | 'blitz' | 'forge' | 'studio'
   let dramaFilter = state.levelFilter || 'N1-N3';
+  let dramaSearch = '';
   let blitzFilter = 'N1-N3';
   let dramaMode = 'flagship'; // 'flagship' | 'director'
-  let directorBlueprintId = 'bp_hasshaku';
+  let directorCategory = 'dogblood'; // 'dogblood' | 'folklore' | 'custom'
+  let directorBlueprintId = 'bp_villainess';
   let directorCustomTitle = '';
   let directorCustomSynopsis = '';
-  let directorGenre = 'horror';
+  let directorGenre = 'romance';
   let directorLevel = 'N2';
+  let directorSceneCount = 10; // 6 | 10 | 12
+  let directorContinueEpId = '';
+  let directorPreferUncovered = true;
   let directorMatchedCache = null; // { key, vocab, grammar }
   let directorGenerating = false;
   let oneClickLoading = null; // null | { step, total, status }
@@ -289,11 +294,12 @@
   /* ===================== TAB 1: 紅果微劇場 ===================== */
   function getActiveDirectorSource() {
     const blueprints = (DramaEngine && DramaEngine.STORY_BLUEPRINTS) || [];
-    if (directorBlueprintId === 'custom') {
+    if (directorCategory === 'custom' || directorBlueprintId === 'custom') {
       return {
         id: 'custom',
-        title: directorCustomTitle.trim() || '自訂網路故事改編',
-        sourceTag: '✍️ 自訂真實故事大綱',
+        category: 'custom',
+        title: directorCustomTitle.trim() || '自訂長篇故事改編',
+        sourceTag: directorGenre === 'horror' ? '👻 自訂民俗恐怖長篇' : '💘 自訂狗血戀愛長篇',
         genre: directorGenre,
         levelHint: directorLevel,
         keywords: [],
@@ -302,18 +308,19 @@
     }
     return blueprints.find((b) => b.id === directorBlueprintId) || blueprints[0] || {
       id: 'custom',
+      category: 'custom',
       title: '自訂故事',
       sourceTag: '✍️ 自訂故事',
-      genre: 'revenge',
+      genre: 'romance',
       levelHint: 'N2',
       keywords: [],
       synopsis: ''
     };
   }
 
-  function getDirectorCandidates(src, forceRefresh = false) {
+  function getDirectorCandidates(src, coverage, forceRefresh = false) {
     if (!DramaEngine) return { vocab: [], grammar: [] };
-    const cacheKey = `${src.id}|${directorLevel}|${importedCache.length}|${(src.synopsis || '').slice(0, 60)}`;
+    const cacheKey = `${src.id}|${directorLevel}|${directorSceneCount}|${directorPreferUncovered}|${importedCache.length}|${coverage.vocabCovered}|${coverage.grammarCovered}|${(src.synopsis || '').slice(0, 50)}`;
     if (!forceRefresh && directorMatchedCache && directorMatchedCache.key === cacheKey) {
       return directorMatchedCache;
     }
@@ -323,7 +330,15 @@
       directorLevel,
       importedCache,
       getGrammarBank(),
-      state.cards
+      state.cards,
+      {
+        coveredWordSet: coverage.coveredWordSet,
+        coveredVocabIdSet: coverage.coveredVocabIdSet,
+        coveredGrammarIdSet: coverage.coveredGrammarIdSet,
+        coveredPatternSet: coverage.coveredPatternSet,
+        preferUncovered: directorPreferUncovered,
+        sceneCount: directorSceneCount
+      }
     );
     directorMatchedCache = { key: cacheKey, ...matched };
     return directorMatchedCache;
@@ -336,9 +351,15 @@
     }
 
     const allEps = getAllEpisodes();
+    const longCount = allEps.filter((e) => e.isLongForm).length;
+    const dogbloodCount = allEps.filter((e) => e.subGenre === 'dogblood' || e.genre === 'romance' || e.genre === 'revenge').length;
+    const folkloreCount = allEps.filter((e) => e.subGenre === 'folklore' || e.genre === 'horror').length;
     const viralCount = allEps.filter((e) => e.isViralAdapted).length;
     const gTotal = getGrammarBank().length;
     const loadedVocab = importedCache.length;
+    const coverage = DramaEngine
+      ? DramaEngine.getCoverageStats(allEps, importedCache, getGrammarBank())
+      : { vocabCovered: 0, vocabTotal: 6731, grammarCovered: 0, grammarTotal: gTotal, coveredWordSet: new Set(), coveredVocabIdSet: new Set(), coveredGrammarIdSet: new Set(), coveredPatternSet: new Set() };
 
     // 頂部「一鍵載入 6,731 單字全庫」橫幅
     const heroBanner = loadedVocab < 100
@@ -347,15 +368,15 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
             <div style="flex:1;min-width:240px">
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
-                <span class="badge badge-done">✓ 已內建 ${allEps.length} 部連貫手寫劇（含 ${viralCount} 部爆款改編）</span>
+                <span class="badge badge-done">✓ 已內建 ${allEps.length} 部連貫劇（含 ${longCount} 部 10 幕長篇連載！）</span>
                 <span class="badge badge-done">✓ ${gTotal} 個 N1–N5 完整文法</span>
                 <span class="badge badge-keigo">🌐 可一鍵載入 6,731 單字</span>
               </div>
-              <strong style="font-size:15px;display:block;margin-bottom:4px">一鍵載入 6,731 單字全庫：解鎖「📚 萬詞原句閃擊」＋「🎬 真實故事自動配詞入戲」！</strong>
+              <strong style="font-size:15px;display:block;margin-bottom:4px">一鍵載入 6,731 單字全庫：讓整套單字與 ${gTotal} 文法逐步入戲變成追不完的長篇故事！</strong>
               <div style="font-size:12.5px;color:var(--muted)" id="oneclick-status-msg">
                 ${oneClickLoading
                   ? `(${oneClickLoading.step}/${oneClickLoading.total}) ${escapeHtml(oneClickLoading.status)}`
-                  : '徹底廢除生硬拼貼句！一鍵抓取 N1–N5 五冊 6,731 單字：既可在 5 秒閃擊專刷原汁原味單字例句，也能在「故事優先編劇室」依真實故事情節自動語意挑詞入戲。'}
+                  : '載入後不僅可在 5 秒閃擊專刷原書例句，更可在「🎬 長篇連載導演室」開啟「零重複入戲」模式，把還沒學過的單字與文法自然寫進 10–12 幕狗血火葬場或日本民俗怪談！'}
               </div>
             </div>
             <button class="primary-btn" id="btn-oneclick-load" style="width:auto;padding:11px 16px;white-space:nowrap" ${oneClickLoading ? 'disabled' : ''}>
@@ -366,61 +387,74 @@
       `
       : `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding:8px 12px;border-radius:12px;background:rgba(16,185,129,0.09);border:1px solid rgba(16,185,129,0.3);font-size:12.5px">
-          <span>✅ <strong>全量資料庫已就緒</strong>：<strong>${loadedVocab.toLocaleString()} 單字</strong> × <strong>${gTotal} 文法</strong>（可專刷萬詞原句，或在編劇室依真實故事自動配詞！）</span>
+          <span>✅ <strong>全量資料庫已就緒</strong>：<strong>${loadedVocab.toLocaleString()} 單字</strong> × <strong>${gTotal} 文法</strong>（已入戲 <strong>${coverage.vocabCovered}</strong> 詞・<strong>${coverage.grammarCovered}</strong> 文法，可於長篇導演室持續推進！）</span>
           <button class="icon-btn" id="btn-jump-csv-blitz" style="font-size:12px">📚 去刷 6,731 萬詞原句 →</button>
         </div>
       `;
 
-    // 模式切換列：真實爆款＆精品劇院 vs 故事優先編劇室
+    // 模式切換列：長篇爆款＆精品劇院 vs 長篇連載導演室
     const modeSwitcher = `
       <div class="filter-row" style="margin-bottom:10px">
-        <button class="chip ${dramaMode === 'flagship' ? 'active' : ''}" data-dmode="flagship">🌟 真實爆款＆精品劇院（${allEps.length} 部連貫劇）</button>
-        <button class="chip keigo-chip ${dramaMode === 'director' ? 'active' : ''}" data-dmode="director">🎬 故事優先編劇室（真實故事 × 自動配詞）</button>
+        <button class="chip ${dramaMode === 'flagship' ? 'active' : ''}" data-dmode="flagship">🌟 長篇＆爆款劇院（${allEps.length} 部連貫劇）</button>
+        <button class="chip keigo-chip ${dramaMode === 'director' ? 'active' : ''}" data-dmode="director">🎬 長篇連載導演室（10–12幕 × 全庫入戲）</button>
       </div>
     `;
 
     if (dramaMode === 'director') {
       const blueprints = (DramaEngine && DramaEngine.STORY_BLUEPRINTS) || [];
+      const catBlueprints = blueprints.filter((b) => b.category === directorCategory);
       const src = getActiveDirectorSource();
-      const matched = getDirectorCandidates(src, false);
+      const matched = getDirectorCandidates(src, coverage, false);
+      const prevEp = directorContinueEpId ? allEps.find((e) => e.id === directorContinueEpId) : null;
+      const vCovPct = Math.min(100, Math.round((coverage.vocabCovered / Math.max(1, coverage.vocabTotal)) * 100));
+      const gCovPct = Math.min(100, Math.round((coverage.grammarCovered / Math.max(1, coverage.grammarTotal)) * 100));
 
       container.innerHTML = `
         ${heroBanner}
         ${modeSwitcher}
 
+        <section class="panel" style="margin-bottom:12px;border-color:rgba(234,179,8,0.35)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <strong style="font-size:14px">📊 全量資料庫「長篇故事化」入戲進度</strong>
+            <span class="badge badge-keigo">每話 10–12 幕零重複推進整套詞庫</span>
+          </div>
+          <div class="panel-grid">
+            <div>
+              <div class="bar-head" style="font-size:12px"><span>單字已入戲</span><strong>${coverage.vocabCovered.toLocaleString()} / ${coverage.vocabTotal.toLocaleString()}（剩 ${(coverage.vocabTotal - coverage.vocabCovered).toLocaleString()} 詞）</strong></div>
+              <div class="progress-track"><div class="progress-fill" style="width:${Math.max(2, vCovPct)}%;background:var(--scarlet)"></div></div>
+            </div>
+            <div>
+              <div class="bar-head" style="font-size:12px"><span>文法已入戲</span><strong>${coverage.grammarCovered} / ${coverage.grammarTotal}（剩 ${Math.max(0, coverage.grammarTotal - coverage.grammarCovered)} 個）</strong></div>
+              <div class="progress-track"><div class="progress-fill" style="width:${Math.max(2, gCovPct)}%;background:var(--teal)"></div></div>
+            </div>
+          </div>
+        </section>
+
         <section class="panel" style="margin-bottom:12px">
           <div class="ep-badges" style="margin-bottom:6px">
-            <span class="badge badge-keigo">🎬 Story-First 故事優先原則</span>
-            <span class="badge badge-level">絕不硬塞拼貼怪句</span>
+            <span class="badge badge-keigo">🎬 長篇連載・故事優先引擎 v4.0</span>
+            <span class="badge badge-level">支援 10–12 幕飽滿劇情 × 承接上集斷章</span>
           </div>
-          <h2 style="margin:0 0 6px;font-size:17px">先挑網路真實爆款故事，再自然套入契合的單字與文法！</h2>
+          <h2 style="margin:0 0 6px;font-size:17px">客製你的專屬長篇連載：狗血火葬場／惡役千金 × 日本民俗神話恐怖</h2>
           <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.6">
-            挑選下方 8 篇經典真實故事原型（或直接貼上你在網路上看到的任何小說／短劇／怪談簡介），系統會先從你載入的 <strong>${loadedVocab > 0 ? loadedVocab.toLocaleString() : '6,731'} 單字庫</strong>與 <strong>${gTotal} 文法庫</strong>語意配對「放進這篇故事最自然」的候選詞，再以劇情通順為第一優先生成 6 幕連貫可玩短劇並永久收藏到片單！
+            挑選你最愛的長篇題材（或貼上自訂網路大綱），系統會優先從你<strong>「還沒入戲過的全新單字與文法」</strong>裡語意挑出最契合這話劇情的候選池，一話一話串成追不完的長篇連載！
           </p>
 
-          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">1. 選擇真實故事原型（或自訂大綱）</div>
-          <div class="filter-row" style="margin-bottom:10px">
-            ${blueprints.map((bp) => `
-              <button class="chip ${directorBlueprintId === bp.id ? 'active' : ''}" data-bpid="${bp.id}">
-                ${escapeHtml(bp.sourceTag.split(' ')[0])} ${escapeHtml(bp.title.replace(/^[^《]+/, ''))}
-              </button>
-            `).join('')}
-            <button class="chip keigo-chip ${directorBlueprintId === 'custom' ? 'active' : ''}" data-bpid="custom">✍️ 貼上自訂網路故事大綱</button>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">1. 選擇主打題材專區</div>
+          <div class="filter-row" style="margin-bottom:8px">
+            <button class="chip ${directorCategory === 'dogblood' ? 'active' : ''}" data-dcat="dogblood">💘 狗血戀愛・惡役千金／火葬場 (${blueprints.filter((b) => b.category === 'dogblood').length})</button>
+            <button class="chip ${directorCategory === 'folklore' ? 'active' : ''}" data-dcat="folklore">👻 日本神話傳說・民俗恐怖 (${blueprints.filter((b) => b.category === 'folklore').length})</button>
+            <button class="chip keigo-chip ${directorCategory === 'custom' ? 'active' : ''}" data-dcat="custom">✍️ 貼上自訂網路故事大綱</button>
           </div>
 
-          ${directorBlueprintId === 'custom' ? `
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-              <input type="text" id="dir-custom-title" class="code-box" style="min-height:38px;height:38px;resize:none;flex:2;min-width:200px" value="${escapeHtml(directorCustomTitle)}" placeholder="故事標題（例如：紅果爆款《深情誘引》／2ch《きさらぎ駅》續篇...）" />
-              <select id="dir-custom-genre" class="secondary-btn" style="flex:1;min-width:130px">
-                <option value="romance" ${directorGenre === 'romance' ? 'selected' : ''}>💘 戀愛／豪門爽劇</option>
-                <option value="horror" ${directorGenre === 'horror' ? 'selected' : ''}>👻 都市傳說／恐怖</option>
-                <option value="revenge" ${directorGenre === 'revenge' ? 'selected' : ''}>⚡ 商戰／復仇打臉</option>
-                <option value="comedy" ${directorGenre === 'comedy' ? 'selected' : ''}>🤣 穿越／搞笑整頓</option>
-                <option value="cyber" ${directorGenre === 'cyber' ? 'selected' : ''}>⚡ 奇幻／修仙破案</option>
-              </select>
+          ${directorCategory !== 'custom' ? `
+            <div class="filter-row" style="margin-bottom:10px">
+              ${catBlueprints.map((bp) => `
+                <button class="chip ${directorBlueprintId === bp.id ? 'active' : ''}" data-bpid="${bp.id}">
+                  ${escapeHtml(bp.sourceTag.split(' ')[0])} ${escapeHtml(bp.title.replace(/^《|》.*$/g, '').slice(0, 18))}
+                </button>
+              `).join('')}
             </div>
-            <textarea id="dir-custom-synopsis" class="code-box" style="min-height:92px;margin-bottom:10px" placeholder="把網路上查到的故事情節、起承轉合直接貼在這裡（中文即可，越具體改編出來越好看！）">${escapeHtml(directorCustomSynopsis)}</textarea>
-          ` : `
             <div style="padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:12px">
               <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:5px">
                 <span class="badge badge-keigo">${escapeHtml(src.sourceTag)}</span>
@@ -429,11 +463,47 @@
               </div>
               <div style="font-size:13px;line-height:1.65;color:var(--text)">${escapeHtml(src.synopsis)}</div>
             </div>
+          ` : `
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <input type="text" id="dir-custom-title" class="code-box" style="min-height:38px;height:38px;resize:none;flex:2;min-width:200px" value="${escapeHtml(directorCustomTitle)}" placeholder="故事標題（例如：惡役千金退婚後／日本民俗怪談《山神娶親》...）" />
+              <select id="dir-custom-genre" class="secondary-btn" style="flex:1;min-width:140px">
+                <option value="romance" ${directorGenre === 'romance' ? 'selected' : ''}>💘 狗血戀愛／火葬場／惡役千金</option>
+                <option value="horror" ${directorGenre === 'horror' ? 'selected' : ''}>👻 日本神話傳說／民俗恐怖</option>
+                <option value="revenge" ${directorGenre === 'revenge' ? 'selected' : ''}>⚡ 豪門打臉／商戰復仇</option>
+                <option value="comedy" ${directorGenre === 'comedy' ? 'selected' : ''}>🤣 穿越搞笑整頓</option>
+              </select>
+            </div>
+            <textarea id="dir-custom-synopsis" class="code-box" style="min-height:92px;margin-bottom:10px" placeholder="把網路上查到的故事情節、起承轉合直接貼在這裡（中文即可，越具體改編出來越飽滿！）">${escapeHtml(directorCustomSynopsis)}</textarea>
           `}
 
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">2. 選擇話數飽滿度 ＆ 跨話無縫續寫</div>
+          <div class="filter-row" style="margin-bottom:8px">
+            <button class="chip ${directorSceneCount === 10 ? 'active' : ''}" data-dsc="10">📚 10 幕飽滿連載（推薦・約 7 分鐘）</button>
+            <button class="chip ${directorSceneCount === 12 ? 'active' : ''}" data-dsc="12">🎬 12 幕超長電影篇（約 9 分鐘）</button>
+            <button class="chip ${directorSceneCount === 6 ? 'active' : ''}" data-dsc="6">⚡ 6 幕快節奏（約 4 分鐘）</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+            <label style="font-size:12px;font-weight:700;color:var(--muted)">🔗 承接哪一話的結尾續寫（選配）：</label>
+            <select id="dir-continue-sel" class="secondary-btn" style="flex:1;min-width:220px;text-align:left">
+              <option value="">（開新故事第 1 話，不承接舊劇）</option>
+              ${allEps.filter((e) => e.isViralAdapted || e.isLongForm).map((e) => `
+                <option value="${e.id}" ${directorContinueEpId === e.id ? 'selected' : ''}>接續 ${escapeHtml(e.number)}｜${escapeHtml(e.title.slice(0, 34))}</option>
+              `).join('')}
+            </select>
+          </div>
+          ${prevEp ? `
+            <div style="padding:9px 12px;border-radius:10px;background:rgba(217,56,41,0.08);border:1px solid rgba(217,56,41,0.25);font-size:12px;margin-bottom:12px">
+              <strong>🔗 本話第 1 幕將無縫銜接上一話懸念斷章：</strong><br>
+              <span style="color:var(--muted)">「${escapeHtml(prevEp.cliffhanger || prevEp.hook)}」</span>
+            </div>
+          ` : ''}
+
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-            <div style="font-size:12px;font-weight:700;color:var(--muted)">2. 目標 JLPT 級別＆語意自動配對候選詞（不硬塞，由編劇只挑最自然的 6 詞 × 6 文法入戲）</div>
-            <button class="icon-btn" id="btn-dir-reshuffle" style="font-size:11.5px">🔄 換一批配對詞</button>
+            <div style="font-size:12px;font-weight:700;color:var(--muted)">3. 目標級別 ＆ 語意配對候選池（將從中自然挑 ${directorSceneCount} 詞 × ${directorSceneCount} 文法入戲）</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="icon-btn ${directorPreferUncovered ? 'active' : ''}" id="btn-dir-uncovered" style="font-size:11.5px">${directorPreferUncovered ? '🎯 零重複新詞優先：開' : '🎯 零重複新詞優先：關'}</button>
+              <button class="icon-btn" id="btn-dir-reshuffle" style="font-size:11.5px">🔄 換一批候選詞</button>
+            </div>
           </div>
           <div class="filter-row" style="margin-bottom:10px">
             ${['N1-N3', 'N1', 'N2', 'N3', 'N4', 'N5', 'ALL'].map((lv) => `
@@ -444,49 +514,65 @@
           <div class="panel-grid" style="margin-bottom:12px">
             <div style="padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border)">
               <div style="font-size:12px;font-weight:800;color:var(--scarlet);margin-bottom:6px">
-                🧩 語意配對候選單字（${matched.vocab.length ? `來自你的 ${loadedVocab.toLocaleString()} 詞庫` : '尚未載入 CSV，將由 AI 依級別自挑'}）
+                🧩 候選單字池（${matched.vocab.length ? `來自你的 ${loadedVocab.toLocaleString()} 詞庫` : '尚未載入 CSV，AI 將依級別自挑'}）
               </div>
               ${matched.vocab.length ? `
                 <div style="display:flex;gap:5px;flex-wrap:wrap">
-                  ${matched.vocab.slice(0, 14).map((w) => `<span class="badge badge-genre" title="${escapeHtml(w.meaning)}">${escapeHtml(w.word)}（${escapeHtml(w.meaning.slice(0, 8))}）</span>`).join('')}
+                  ${matched.vocab.slice(0, 18).map((w) => `<span class="badge badge-genre" title="${escapeHtml(w.meaning)}">${w._isUncovered ? '✨' : ''}${escapeHtml(w.word)}（${escapeHtml(w.meaning.slice(0, 7))}）</span>`).join('')}
                 </div>
               ` : `
                 <div style="font-size:12px;color:var(--muted);line-height:1.5">
-                  目前尚未一鍵載入 6,731 詞庫；你仍可直接生成劇情（AI 會自動挑選契合的 ${directorLevel} 真實單字），或點上方按鈕先載入 6,731 詞讓系統優先從你的詞庫挑詞！
+                  尚未一鍵載入 6,731 詞庫；你仍可直接生成 ${directorSceneCount} 幕長篇，或點上方按鈕先載入 6,731 詞讓系統自動消化未入戲單字！
                 </div>
               `}
             </div>
             <div style="padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border)">
               <div style="font-size:12px;font-weight:800;color:var(--teal);margin-bottom:6px">
-                📖 語意配對候選文法（來自內建 ${gTotal} 文法庫，優先挑到期／未精熟）
+                📖 候選文法池（來自內建 ${gTotal} 文法庫，✨＝尚未入戲新文法）
               </div>
               <div style="display:flex;gap:5px;flex-wrap:wrap">
-                ${matched.grammar.slice(0, 10).map((g) => `<span class="badge badge-level" title="${escapeHtml(g.meaning)}">${escapeHtml(g.level)} ${escapeHtml(g.pattern)}</span>`).join('')}
+                ${matched.grammar.slice(0, 14).map((g) => `<span class="badge badge-level" title="${escapeHtml(g.meaning)}">${g._isUncovered ? '✨' : ''}${escapeHtml(g.level)} ${escapeHtml(g.pattern)}</span>`).join('')}
               </div>
             </div>
           </div>
 
-          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">3. 生成 100% 通順連貫 6 幕劇本並永久收藏</div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">4. 一鍵生成 ${directorSceneCount} 幕飽滿長篇劇本並永久收錄</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
             <button class="primary-btn" id="btn-dir-gemini" style="flex:1;min-width:220px" ${directorGenerating ? 'disabled' : ''}>
-              ${directorGenerating ? '⏳ AI 編劇執筆中（約 8–15 秒）...' : '✨ 用 Gemini AI 生成並立刻開演'}
+              ${directorGenerating ? '⏳ AI 長篇執筆中（約 15–25 秒）...' : `✨ 用 Gemini AI 生成 ${directorSceneCount} 幕長篇並開演`}
             </button>
             <button class="secondary-btn" id="btn-dir-copy-prompt" style="flex:1;min-width:220px">
-              📋 複製 Story-First 編劇 Prompt（免費貼給任一 AI）
+              📋 複製 ${directorSceneCount} 幕長篇編劇 Prompt（免費貼給任一 AI）
             </button>
           </div>
 
           <details class="gist-guide">
-            <summary>📥 沒有 API Key？貼上免費 AI（ChatGPT / Claude / Gemini 網頁版）回傳的 JSON 直接上架開演</summary>
+            <summary>📥 沒有 API Key？貼上免費 AI（ChatGPT / Claude / Gemini 網頁版）回傳的 JSON 立刻上架開演</summary>
             <div style="margin-top:8px">
-              <textarea id="dir-paste-json" class="code-box" style="min-height:90px" placeholder="1. 點上方「📋 複製 Story-First 編劇 Prompt」貼到任意 AI 網頁版&#10;2. 把 AI 回傳的 JSON 貼在這裡，按下方按鈕即可永久上架並馬上開追！"></textarea>
-              <button class="primary-btn" id="btn-dir-publish-json" style="margin-top:8px">🎬 上架這部真實故事改編劇並開演</button>
+              <textarea id="dir-paste-json" class="code-box" style="min-height:90px" placeholder="1. 點上方「📋 複製長篇編劇 Prompt」貼到任意 AI 網頁版&#10;2. 把 AI 回傳的 JSON 貼在這裡，按下方按鈕即可永久上架並馬上開追！"></textarea>
+              <button class="primary-btn" id="btn-dir-publish-json" style="margin-top:8px">🎬 上架這話長篇連載並立刻開演</button>
             </div>
           </details>
         </section>
       `;
 
       bindDramaModeCommon(container);
+      container.querySelectorAll('[data-dcat]').forEach((btn) => {
+        btn.onclick = () => {
+          directorCategory = btn.dataset.dcat;
+          if (directorCategory === 'custom') {
+            directorBlueprintId = 'custom';
+          } else {
+            const firstInCat = blueprints.find((b) => b.category === directorCategory);
+            if (firstInCat) {
+              directorBlueprintId = firstInCat.id;
+              if (firstInCat.levelHint) directorLevel = firstInCat.levelHint;
+            }
+          }
+          directorMatchedCache = null;
+          renderDramaTab(container);
+        };
+      });
       container.querySelectorAll('[data-bpid]').forEach((btn) => {
         btn.onclick = () => {
           directorBlueprintId = btn.dataset.bpid;
@@ -496,6 +582,20 @@
           renderDramaTab(container);
         };
       });
+      container.querySelectorAll('[data-dsc]').forEach((btn) => {
+        btn.onclick = () => {
+          directorSceneCount = Number(btn.dataset.dsc) || 10;
+          directorMatchedCache = null;
+          renderDramaTab(container);
+        };
+      });
+      const contSel = $('#dir-continue-sel');
+      if (contSel) {
+        contSel.onchange = (e) => {
+          directorContinueEpId = e.target.value;
+          renderDramaTab(container);
+        };
+      }
       container.querySelectorAll('[data-dlv]').forEach((btn) => {
         btn.onclick = () => {
           directorLevel = btn.dataset.dlv;
@@ -510,12 +610,20 @@
       const synIn = $('#dir-custom-synopsis');
       if (synIn) synIn.oninput = (e) => { directorCustomSynopsis = e.target.value; };
 
+      const uncovBtn = $('#btn-dir-uncovered');
+      if (uncovBtn) {
+        uncovBtn.onclick = () => {
+          directorPreferUncovered = !directorPreferUncovered;
+          directorMatchedCache = null;
+          renderDramaTab(container);
+        };
+      }
       const reshuffleBtn = $('#btn-dir-reshuffle');
       if (reshuffleBtn) {
         reshuffleBtn.onclick = () => {
-          getDirectorCandidates(getActiveDirectorSource(), true);
+          getDirectorCandidates(getActiveDirectorSource(), coverage, true);
           renderDramaTab(container);
-          showToast('🔄 已重新語意配對一批候選單字與文法！');
+          showToast('🔄 已重新語意配對一批全新候選單字與文法！');
         };
       }
 
@@ -524,20 +632,22 @@
         copyPromptBtn.onclick = () => {
           const curSrc = getActiveDirectorSource();
           if (!curSrc.synopsis) {
-            showToast('請先貼上一段故事大綱，或選擇上方任一篇真實故事原型！');
+            showToast('請先貼上一段故事大綱，或選擇上方任一篇長篇藍圖！');
             return;
           }
-          const curMatched = getDirectorCandidates(curSrc, false);
+          const curMatched = getDirectorCandidates(curSrc, coverage, false);
           const prompt = DramaEngine.buildStoryFirstPrompt({
             title: curSrc.title,
             synopsis: curSrc.synopsis,
             genre: curSrc.genre,
             level: directorLevel,
+            sceneCount: directorSceneCount,
             candidateVocab: curMatched.vocab,
-            candidateGrammar: curMatched.grammar
+            candidateGrammar: curMatched.grammar,
+            previousEpisode: prevEp
           });
           if (navigator.clipboard) {
-            navigator.clipboard.writeText(prompt).then(() => showToast('📋 已複製 Story-First 編劇 Prompt！貼給任一 AI 即可生成連貫劇本'));
+            navigator.clipboard.writeText(prompt).then(() => showToast(`📋 已複製 ${directorSceneCount} 幕長篇連載 Prompt！貼給任一 AI 即可產出連貫劇本`));
           } else {
             const box = $('#dir-paste-json');
             if (box) box.value = prompt;
@@ -551,7 +661,7 @@
         geminiBtn.onclick = async () => {
           const curSrc = getActiveDirectorSource();
           if (!curSrc.synopsis) {
-            showToast('請先貼上一段故事大綱，或挑選一篇真實故事原型！');
+            showToast('請先貼上一段故事大綱，或挑選一篇長篇藍圖！');
             return;
           }
           let key = Store.loadGeminiKey();
@@ -563,26 +673,28 @@
           }
           directorGenerating = true;
           renderDramaTab(container);
-          showToast('🎬 Gemini 編劇正在依真實故事大綱執筆 6 幕連貫日劇...');
+          showToast(`🎬 Gemini 編劇正在執筆 ${directorSceneCount} 幕飽滿長篇連載...`);
           try {
-            const curMatched = getDirectorCandidates(curSrc, false);
+            const curMatched = getDirectorCandidates(curSrc, coverage, false);
             const ep = await DramaEngine.generateStoryEpisodeWithGemini({
               title: curSrc.title,
               synopsis: curSrc.synopsis,
               genre: curSrc.genre,
               level: directorLevel,
+              sceneCount: directorSceneCount,
               candidateVocab: curMatched.vocab,
-              candidateGrammar: curMatched.grammar
+              candidateGrammar: curMatched.grammar,
+              previousEpisode: prevEp
             }, key);
-            ep.isViralAdapted = true;
-            ep.seriesTag = curSrc.sourceTag || '🎬 真實故事改編';
+            ep.seriesTag = curSrc.sourceTag || ep.seriesTag;
             state.customEpisodes = state.customEpisodes.filter((x) => x.id !== ep.id);
             state.customEpisodes.unshift(ep);
             Store.saveState(state);
             directorGenerating = false;
+            directorMatchedCache = null;
             dramaMode = 'flagship';
             dramaRun = createSceneState(ep, 0);
-            showToast(`🎉 《${ep.title}》殺青上架，立刻開演！`);
+            showToast(`🎉 《${ep.title}》（${ep.scenes.length} 幕）殺青上架，立刻開演！`);
             render();
           } catch (err) {
             directorGenerating = false;
@@ -600,46 +712,20 @@
             const parsed = JSON.parse(rawText);
             const list = Array.isArray(parsed) ? parsed : [parsed];
             let firstEp = null;
-            for (const ep of list) {
-              if (!ep.title || !Array.isArray(ep.scenes) || !ep.scenes.length) {
+            for (const rawEp of list) {
+              if (!rawEp.title || !Array.isArray(rawEp.scenes) || !rawEp.scenes.length) {
                 throw new Error('缺少 title 或 scenes 陣列');
               }
-              ep.id = ep.id || `custom_story_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
-              ep.number = ep.number || '特映';
-              ep.level = ep.level || 'N2';
-              ep.genre = ep.genre || 'revenge';
-              ep.genreLabel = ep.genreLabel || '🎬 真實故事改編';
-              ep.duration = ep.duration || '4 分鐘';
-              ep.isViralAdapted = true;
-              ep.scenes = ep.scenes.map((s, idx) => {
-                const first = s.swapOrder ? s.grammar.answer : s.vocab.answer;
-                const second = s.swapOrder ? s.vocab.answer : s.grammar.answer;
-                const built = `${s.before || ''}${first || ''}${s.mid || ''}${second || ''}${s.after || ''}`;
-                return {
-                  ...s,
-                  fullPlain: built,
-                  fullRuby: s.fullRuby || built,
-                  ng: s.ng || '再確認一下這句的單字與文法接續！',
-                  vocab: { ...s.vocab, id: s.vocab.id || `${ep.id}_v${idx}` },
-                  grammar: { ...s.grammar, id: s.grammar.id || `${ep.id}_g${idx}` }
-                };
-              });
-              if (!Array.isArray(ep.recap) || !ep.recap.length) {
-                ep.recap = [{
-                  q: `本集關鍵詞「${ep.scenes[0].vocab.word}」的意思是？`,
-                  answer: ep.scenes[0].vocab.meaning,
-                  options: [ep.scenes[0].vocab.meaning, '逃避現場', '假裝忘記', '臨時放棄'],
-                  explain: `讀作 ${ep.scenes[0].vocab.reading}。`
-                }];
-              }
+              const ep = DramaEngine.normalizeEpisode(rawEp, getActiveDirectorSource().genre);
               state.customEpisodes = state.customEpisodes.filter((x) => x.id !== ep.id);
               state.customEpisodes.unshift(ep);
               if (!firstEp) firstEp = ep;
             }
             Store.saveState(state);
+            directorMatchedCache = null;
             dramaMode = 'flagship';
             dramaRun = createSceneState(firstEp, 0);
-            showToast(`🎬 成功上架《${firstEp.title}》並立刻開演！`);
+            showToast(`🎬 成功上架《${firstEp.title}》（${firstEp.scenes.length} 幕）並立刻開演！`);
             render();
           } catch (err) {
             showToast(`JSON 解析失敗：${err.message}`);
@@ -649,12 +735,15 @@
       return;
     }
 
-    // 真實爆款＆精品劇院列表
+    // 長篇＆爆款劇院列表（含即時關鍵字搜尋 + 狗血火葬場 / 民俗神話專區）
     const filters = [
-      { id: 'VIRAL', label: `🔥 網路爆款改編 (${viralCount})`, keigo: true },
+      { id: 'LONGFORM', label: `📚 10幕長篇連載 (${longCount})`, keigo: true },
+      { id: 'DOGBLOOD', label: `💘 狗血火葬場／惡役 (${dogbloodCount})`, keigo: true },
+      { id: 'FOLKLORE', label: `👻 民俗神話恐怖 (${folkloreCount})`, keigo: true },
+      { id: 'VIRAL', label: `🔥 全部爆款改編 (${viralCount})` },
       { id: 'N1-N3', label: '⚡ N1–N3 主力' },
-      { id: 'NOTES', label: '📓 歷年筆記', keigo: true },
-      { id: 'KEIGO', label: '🙇 敬語專區', keigo: true },
+      { id: 'NOTES', label: '📓 歷年筆記' },
+      { id: 'KEIGO', label: '🙇 敬語專區' },
       { id: 'ALL', label: `全部 (${allEps.length} 部)` },
       { id: 'N1', label: 'N1' },
       { id: 'N2', label: 'N2' },
@@ -663,55 +752,86 @@
       { id: 'N5', label: 'N5' }
     ];
 
-    // 若儲存的舊 filter 不在清單內則安全回落
     if (!filters.some((f) => f.id === dramaFilter)) dramaFilter = 'N1-N3';
+    const q = dramaSearch.trim().toLowerCase();
 
     const eps = allEps.filter((ep) => {
+      if (q) {
+        const hay = `${ep.number} ${ep.title} ${ep.hook} ${ep.seriesTag || ''} ${ep.genreLabel}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       if (dramaFilter === 'ALL') return true;
+      if (dramaFilter === 'LONGFORM') return Boolean(ep.isLongForm);
+      if (dramaFilter === 'DOGBLOOD') return ep.subGenre === 'dogblood' || ep.genre === 'romance' || ep.genre === 'revenge';
+      if (dramaFilter === 'FOLKLORE') return ep.subGenre === 'folklore' || ep.genre === 'horror';
       if (dramaFilter === 'VIRAL') return Boolean(ep.isViralAdapted);
       if (dramaFilter === 'NOTES') return Boolean(ep.isPersonalNote);
       if (dramaFilter === 'N1-N3') return ['N1', 'N2', 'N3'].includes(ep.level);
       if (dramaFilter === 'KEIGO') return ep.hasKeigo;
       return ep.level === dramaFilter;
-    }).sort((a, b) => Number(Boolean(b.isViralAdapted)) - Number(Boolean(a.isViralAdapted)));
+    }).sort((a, b) => {
+      const score = (e) => (e.isLongForm ? 4 : 0) + (e.isViralAdapted ? 2 : 0);
+      return score(b) - score(a);
+    });
 
     container.innerHTML = `
       ${heroBanner}
       ${modeSwitcher}
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <input type="text" id="drama-search-in" class="code-box" style="min-height:38px;height:38px;resize:none;flex:1" value="${escapeHtml(dramaSearch)}" placeholder="🔍 快速找劇（例如：火葬場、惡役千金、山神、如月車站、乖乖女、EP.14...）" />
+        ${dramaSearch ? '<button class="icon-btn" id="btn-clear-dsearch">清除</button>' : ''}
+      </div>
       <div class="filter-row">
         ${filters.map((f) => `
           <button class="chip ${f.keigo ? 'keigo-chip' : ''} ${dramaFilter === f.id ? 'active' : ''}" data-filter="${f.id}">${f.label}</button>
         `).join('')}
       </div>
 
-      <div class="episode-grid">
-        ${eps.map((ep) => {
-          const prog = state.episodeProgress[ep.id] || { sceneIndex: 0, completed: false };
-          const pct = prog.completed ? 100 : Math.round((prog.sceneIndex / ep.scenes.length) * 100);
-          return `
-            <article class="ep-card" data-genre="${ep.genre}" data-ep="${ep.id}">
-              <div class="ep-badges">
-                <span class="badge badge-level">${ep.number} · ${ep.level}</span>
-                ${ep.isViralAdapted ? `<span class="badge badge-keigo">${escapeHtml(ep.seriesTag || '🔥 爆款改編')}</span>` : ''}
-                ${ep.isPersonalNote ? '<span class="badge badge-keigo">📓 歷年筆記</span>' : ''}
-                ${ep.hasKeigo ? '<span class="badge badge-keigo">🙇 含敬語</span>' : ''}
-                <span class="badge badge-genre">${ep.genreLabel}</span>
-                ${prog.completed ? '<span class="badge badge-done">✓ 已追完</span>' : ''}
-              </div>
-              <h2 class="ep-title">${escapeHtml(ep.title)}</h2>
-              <p class="ep-hook">${escapeHtml(ep.hook)}</p>
-              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-              <div class="ep-meta">
-                <span>⏱ ${ep.duration}（${ep.scenes.length} 幕＋閃回）</span>
-                <strong style="color:var(--scarlet)">${prog.completed ? '重溫名場面 →' : prog.sceneIndex > 0 ? `續追第 ${prog.sceneIndex + 1} 幕 →` : '立即開追 →'}</strong>
-              </div>
-            </article>
-          `;
-        }).join('')}
-      </div>
+      ${eps.length ? `
+        <div class="episode-grid">
+          ${eps.map((ep) => {
+            const prog = state.episodeProgress[ep.id] || { sceneIndex: 0, completed: false };
+            const pct = prog.completed ? 100 : Math.round((prog.sceneIndex / ep.scenes.length) * 100);
+            return `
+              <article class="ep-card" data-genre="${ep.genre}" data-ep="${ep.id}">
+                <div class="ep-badges">
+                  <span class="badge badge-level">${ep.number} · ${ep.level}</span>
+                  ${ep.isLongForm ? `<span class="badge badge-done">📚 ${ep.scenes.length}幕長篇</span>` : ''}
+                  ${ep.isViralAdapted ? `<span class="badge badge-keigo">${escapeHtml(ep.seriesTag || '🔥 爆款改編')}</span>` : ''}
+                  ${ep.isPersonalNote ? '<span class="badge badge-keigo">📓 歷年筆記</span>' : ''}
+                  ${ep.hasKeigo ? '<span class="badge badge-keigo">🙇 含敬語</span>' : ''}
+                  <span class="badge badge-genre">${ep.genreLabel}</span>
+                  ${prog.completed ? '<span class="badge badge-done">✓ 已追完</span>' : ''}
+                </div>
+                <h2 class="ep-title">${escapeHtml(ep.title)}</h2>
+                <p class="ep-hook">${escapeHtml(ep.hook)}</p>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                <div class="ep-meta">
+                  <span>⏱ ${ep.duration}（${ep.scenes.length} 幕＋閃回）</span>
+                  <strong style="color:var(--scarlet)">${prog.completed ? '重溫名場面 →' : prog.sceneIndex > 0 ? `續追第 ${prog.sceneIndex + 1} 幕 →` : '立即開追 →'}</strong>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      ` : '<div class="mode-card" style="text-align:center;color:var(--muted)">找不到符合條件的劇集，請換個關鍵字或點「全部」查看全部 23 部劇！</div>'}
     `;
 
     bindDramaModeCommon(container);
+    const dSearch = $('#drama-search-in');
+    if (dSearch) {
+      dSearch.oninput = (e) => {
+        dramaSearch = e.target.value;
+        const pos = dSearch.selectionStart;
+        renderDramaTab(container);
+        const nextIn = $('#drama-search-in');
+        if (nextIn) { nextIn.focus(); nextIn.setSelectionRange(pos, pos); }
+      };
+    }
+    const clearBtn = $('#btn-clear-dsearch');
+    if (clearBtn) {
+      clearBtn.onclick = () => { dramaSearch = ''; renderDramaTab(container); };
+    }
     container.querySelectorAll('[data-filter]').forEach((btn) => {
       btn.onclick = () => {
         dramaFilter = btn.dataset.filter;
@@ -799,7 +919,7 @@
         <div class="theater-wrap">
           <div class="stage-card genre-${ep.genre}">
             <div class="ep-badges" style="margin-bottom:10px">
-              <span class="badge badge-done">🎬 本集追完！</span>
+              <span class="badge badge-done">🎬 本話追完！</span>
               <span class="badge badge-level">${ep.number} · ${ep.level}</span>
               ${ep.hasKeigo ? '<span class="badge badge-keigo">🙇 敬語解鎖</span>' : ''}
             </div>
@@ -813,13 +933,26 @@
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               ${nextId ? `<button class="primary-btn" id="btn-next-ep">▶ 續追下一話：${escapeHtml(nextLabel)}</button>` : ''}
-              <button class="secondary-btn" id="btn-replay-ep" style="flex:1">↺ 再刷一次本集</button>
+              <button class="secondary-btn" id="btn-write-sequel" style="flex:1;min-width:200px">✍️ 用長篇導演室無縫續寫下一話</button>
+              <button class="secondary-btn" id="btn-replay-ep" style="flex:1">↺ 再刷一次本話</button>
               <button class="secondary-btn" id="btn-back-list" style="flex:1">← 返回片單</button>
             </div>
           </div>
         </div>
       `;
       if (nextId) $('#btn-next-ep').onclick = () => startEpisode(nextId, true);
+      $('#btn-write-sequel').onclick = () => {
+        dramaRun = null;
+        dramaMode = 'director';
+        directorContinueEpId = ep.id;
+        directorCategory = ep.genre === 'horror' ? 'folklore' : 'dogblood';
+        directorGenre = ep.genre || 'romance';
+        directorLevel = ep.level || 'N2';
+        directorSceneCount = 10;
+        directorMatchedCache = null;
+        render();
+        showToast('🎬 已自動帶入上一話斷章，直接點生成即可無縫續追 10 幕下一話！');
+      };
       $('#btn-replay-ep').onclick = () => startEpisode(ep.id, true);
       $('#btn-back-list').onclick = () => { dramaRun = null; render(); };
       return;
