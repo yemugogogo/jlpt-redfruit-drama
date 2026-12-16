@@ -9,6 +9,7 @@ window.AkamiStorage = (() => {
   const DEFAULT_STATE = {
     theme: 'dark',
     showFurigana: true,
+    kanaOnly: false,      // 關閉漢字模式（純平假名＋片假名，存於本機快取）
     autoSpeak: true,
     speechRate: 0.95,
     levelFilter: 'N1-N3',

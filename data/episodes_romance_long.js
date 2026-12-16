@@ -830,7 +830,7 @@
           before: '涼宮白雪による経歴詐称および特許の盗用について、当社は一切の',
           mid: 'を認めず、法的措置を',
           after: '。',
-          fullRuby: '<ruby>涼宮白雪<rt>すずみやしらゆき</rt></ruby>による<ruby>経歴詐称<rt>けいれきさしょう</rt></ruby>および<ruby>特許<rt>とっきょ</rt></ruby>の<ruby>盗用<rt>とうよう</rt></ruby>について、<ruby>当社<rt>とうしゃ</rt></ruby>は<ruby>一切<rt>いっさい</rt></ruby>の<ruby>弁解<rt>べんかい</rt></ruby>を<ruby>認<rt>みと</rt></ruby>めず、<ruby>法的措置<rt>ほうてきそち</rt></ruby>を<ruby>講<rt>こう</rt></ruby>じる所存です。',
+          fullRuby: '<ruby>涼宮白雪<rt>すずみやしらゆき</rt></ruby>による<ruby>経歴詐称<rt>けいれきさしょう</rt></ruby>および<ruby>特許<rt>とっきょ</rt></ruby>の<ruby>盗用<rt>とうよう</rt></ruby>について、<ruby>当社<rt>とうしゃ</rt></ruby>は<ruby>一切<rt>いっさい</rt></ruby>の<ruby>弁解<rt>べんかい</rt></ruby>を<ruby>認<rt>みと</rt></ruby>めず、<ruby>法的措置<rt>ほうてきそち</rt></ruby>を<ruby>講<rt>こう</rt></ruby>じる<ruby>所存<rt>しょぞん</rt></ruby>です。',
           fullPlain: '涼宮白雪による経歴詐称および特許の盗用について、当社は一切の弁解を認めず、法的措置を講じる所存です。',
           zh: '關於涼宮白雪偽造履歷及盜用專利一事，本公司絕不接受任何狡辯，決意採取法律行動。',
           ng: '第 1 拍找「狡辯／辯解（べんかい）」；第 2 拍找 N1 正式決意「講じる所存です」！',

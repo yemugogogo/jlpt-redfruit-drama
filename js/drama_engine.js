@@ -224,18 +224,18 @@ window.AkamiDramaEngine = (() => {
     return { vocab: matchedVocab, grammar: matchedGrammar };
   }
 
-  /* === 產出「長篇連載・故事優先（Story-First）」編劇 Prompt（支援 10-12 幕＋跨話續寫） === */
+  /* === 產出「長篇連載・故事優先（Story-First）」編劇 Prompt（支援 10-20 幕長卷＋跨話續寫） === */
   function buildStoryFirstPrompt({
     title,
     synopsis,
     genre,
     level,
-    sceneCount = 10,
+    sceneCount = 20,
     candidateVocab = [],
     candidateGrammar = [],
     previousEpisode = null
   }) {
-    const count = Math.max(6, Math.min(12, Number(sceneCount) || 10));
+    const count = Math.max(6, Math.min(20, Number(sceneCount) || 20));
     const vLines = candidateVocab.length
       ? candidateVocab.map((w) => `- ${w.word}（${w.reading}｜${w.meaning}｜${w.level}｜id:${w.id}）`).join('\n')
       : `（尚未載入 CSV，請依 JLPT ${level} 挑選 ${count} 個最自然貼合劇情的真實單字）`;
@@ -251,28 +251,33 @@ window.AkamiDramaEngine = (() => {
 請延續角色人設與情感推進，絕對不要重複上一話已經演過的橋段！`
       : '';
 
+    const novelCoaching = count >= 16
+      ? '【篇幅與文風指定：台灣早期言情小說長卷體（20 幕完整起承轉合！）】請參考席絹、于晴、樓雨晴、黑潔明等經典台灣言情小說的細膩慢火節奏：每幕舞台旁白（stage）要有豐富的眼神動作、環境光影與內心戲描寫；第 1–4 幕鋪陳初遇／契約／試探、第 5–9 幕細膩描寫同居互動與暗自心動、第 10–14 幕醋意拉扯與誤會決裂、第 15–20 幕爆發真相與追妻火葬場／深情對峙，千萬不要草草跳過情感過程！'
+      : '';
+
     const genreCoaching = genre === 'horror'
       ? '氛圍要求：營造濃厚日本民俗神話與鄉野傳說質感（地藏封印、山神禁忌、古村秘辛、神道敬語），伏筆層層推進、令人背脊發涼！'
       : '氛圍要求：情感張力與狗血爽感拉滿（惡役千金清醒反殺／萬人嫌逆襲萬人迷／前期冷漠後期追妻火葬場），人物對話交鋒犀利自然、適當融入豪門與商務敬語！';
 
-    return `你是頂尖的日本長篇輕小說／微短劇編劇兼 JLPT 日語名師。
-請採用【長篇故事優先（Long-Form Story-First）】原則，改編以下故事成為一部 **共 ${count} 幕、劇情飽滿有起承轉合、台詞 100% 自然道地、讓人一口氣追完還想看下一話** 的日文連載劇集！
+    return `你是頂尖的日本長篇輕小說／台灣經典言情風格編劇兼 JLPT 日語名師。
+請採用【長篇故事優先（Long-Form Story-First）】原則，改編以下故事成為一部 **共 ${count} 幕、劇情極度飽滿有起承轉合、台詞 100% 自然道地、讓人一口氣追完還想看下一卷** 的日文連載長篇！
 
 【故事原型】
 劇名：${title}
-風格：${genre}｜目標難度：${level}｜本話幕數：**${count} 幕**
+風格：${genre}｜目標難度：${level}｜本卷幕數：**${count} 幕**
 ${genreCoaching}
+${novelCoaching}
 故事大綱：
 ${synopsis}
 ${prevBlock}
 
 【絕對創作鐵則（請嚴格遵守！）】
-1. **劇情飽滿連貫與語句通順為最高優先！** 第 1 幕到第 ${count} 幕必須完整鋪陳（第1–2幕衝突開場、第3–5幕層層升級與伏筆、第6–8幕高潮反轉打臉／揭開真相、第9–${count}幕爆發名場面＋強力下集懸念斷章），角色之間必須互相對話回應，絕不可以出現生硬拼貼句！
-2. **自然入戲（絕不硬塞）**：請優先從下方「尚未入戲候選單字池」與「候選文法池」中，挑選放進該幕台詞**最自然、毫無違和感**的 **${count} 個單字**與 **${count} 個文法**（請保留候選詞原本的 id 以利追蹤覆蓋進度；若某幕確實需要更貼切的詞，允許自行微調成最適合的 JLPT ${level} 單字）。
-3. 每一幕設計 2 個挖空（第 1 空單字／活用，第 2 空文法／敬語；若文法在前請加 "swapOrder": true），並嚴格保證字元完全一致：
+1. **劇情飽滿連貫與語句通順為最高優先！** 第 1 幕到第 ${count} 幕必須完整鋪陳，角色之間必須互相對話回應、情感細膩堆疊，絕不可以出現生硬拼貼句！
+2. **自然入戲（絕不硬塞）＆片假名融入**：請優先從下方「尚未入戲候選單字池」與「候選文法池」中，挑選放進該幕台詞**最自然、毫無違和感**的 **${count} 個單字**與 **${count} 個文法**（請保留候選詞原本的 id 以利追蹤覆蓋進度；也請在台詞中自然融入實用的日常片假名外來語如 カフェ、ホテル、メッセージ、ドレス、プライド 等幫助練習片假名！）。
+3. **純假名模式相容（重要！）**：每一幕的 \`fullRuby\` 請務必為**每一個漢字**都加上 \`<ruby>漢字<rt>かな</rt></ruby>\` 標音，讓「關閉漢字（純假名模式）」可以 100% 精準顯示平假名＋片假名！
+4. 每一幕設計 2 個挖空（第 1 空單字／活用，第 2 空文法／敬語；若文法在前請加 "swapOrder": true），並嚴格保證字元完全一致：
    \`before + (swapOrder ? grammar.answer : vocab.answer) + mid + (swapOrder ? vocab.answer : grammar.answer) + after === fullPlain\`
-4. 每個挖空提供 3 個合理但錯誤的干擾項（distractors），皆不可與 answer 重複。
-5. 集末附上 3 題 recap 閃回複習題（每題 4 個選項且包含正確答案）。
+5. 每個挖空提供 3 個合理但錯誤的干擾項（distractors），皆不可與 answer 重複；集末附上 3 題 recap 閃回複習題。
 
 【尚未入戲候選單字池（依劇情語意篩選，請優先從中挑選最自然的 ${count} 個）】
 ${vLines}
@@ -283,29 +288,30 @@ ${gLines}
 請嚴格只回傳合法 JSON 物件（不要多餘解釋文字）：
 {
   "id": "custom_long_${Date.now()}",
-  "number": "${previousEpisode ? '續話' : '長篇'}",
+  "number": "${previousEpisode ? '續卷' : (count >= 16 ? '長卷' : '長篇')}",
   "level": "${level === 'N1-N3' || level === 'ALL' ? 'N2' : level}",
   "hasKeigo": true,
   "isViralAdapted": true,
   "isLongForm": true,
+  "isNovelLength": ${count >= 16 ? 'true' : 'false'},
   "subGenre": "${genre === 'horror' ? 'folklore' : 'dogblood'}",
-  "seriesTag": "${genre === 'horror' ? '👻 自訂長篇・民俗神話' : '💘 自訂長篇・狗血火葬場'}",
+  "seriesTag": "${genre === 'horror' ? '👻 自訂長卷・民俗神話' : '📖 自訂長卷・台灣言情體'}",
   "genre": "${genre}",
-  "genreLabel": "${genre === 'horror' ? '👻 民俗神話・長篇連載' : '💘 狗血戀愛・長篇連載'}",
-  "duration": "${count >= 10 ? '7 分鐘' : '4 分鐘'}",
-  "title": "吸睛長篇連載話數標題（繁中）",
-  "hook": "2 句話飽滿劇情簡介（繁中）",
-  "cliffhanger": "讓人超想按下一話的強力懸念斷章（繁中）",
+  "genreLabel": "${genre === 'horror' ? '👻 民俗神話・長卷連載' : '📖 台灣言情小說・長卷'}",
+  "duration": "${count >= 16 ? '14 分鐘' : (count >= 10 ? '7 分鐘' : '4 分鐘')}",
+  "title": "吸睛長卷連載標題（繁中）",
+  "hook": "2–3 句話飽滿劇情簡介（繁中）",
+  "cliffhanger": "讓人超想按下一卷的強力懸念斷章（繁中）",
   "scenes": [
     {
       "speaker": "角色名",
       "role": "角色身分",
       "avatar": "單一emoji",
-      "stage": "【第1幕・情節標題】飽滿劇情舞台指示與氛圍描寫（繁中）",
+      "stage": "【第1幕・章回情節標題】細膩的動作、神情、場景光影與內心獨白（繁中）",
       "before": "第一空前的日文",
       "mid": "兩空之間的日文",
       "after": "第二空後的日文",
-      "fullRuby": "完整日文台詞（可含 <ruby>漢字<rt>かな</rt></ruby>）",
+      "fullRuby": "完整日文台詞（所有漢字皆加 <ruby>漢字<rt>かな</rt></ruby>）",
       "fullPlain": "完整日文台詞純文字（必須精確等於 before + first + mid + second + after）",
       "zh": "自然繁中翻譯",
       "ng": "答錯時的簡短提示（繁中）",
@@ -348,13 +354,14 @@ ${gLines}
 
   function normalizeEpisode(ep, fallbackGenre = 'romance') {
     ep.id = ep.id || `custom_long_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
-    ep.number = ep.number || '連載';
+    ep.number = ep.number || (ep.scenes.length >= 16 ? '長卷' : '連載');
     ep.level = ep.level || 'N2';
     ep.genre = ep.genre || fallbackGenre;
-    ep.genreLabel = ep.genreLabel || (ep.genre === 'horror' ? '👻 民俗神話・連載' : '💘 狗血戀愛・連載');
-    ep.duration = ep.duration || (ep.scenes.length >= 10 ? '7 分鐘' : '4 分鐘');
+    ep.genreLabel = ep.genreLabel || (ep.genre === 'horror' ? '👻 民俗神話・長卷' : '📖 台灣言情・長卷');
+    ep.duration = ep.duration || (ep.scenes.length >= 16 ? '14 分鐘' : (ep.scenes.length >= 10 ? '7 分鐘' : '4 分鐘'));
     ep.isViralAdapted = true;
     ep.isLongForm = ep.scenes.length >= 9;
+    ep.isNovelLength = ep.scenes.length >= 16;
     ep.subGenre = ep.subGenre || (ep.genre === 'horror' ? 'folklore' : 'dogblood');
 
     ep.scenes = ep.scenes.map((s, idx) => {
@@ -389,7 +396,7 @@ ${gLines}
 
     if (!Array.isArray(ep.recap) || ep.recap.length === 0) {
       ep.recap = [{
-        q: `本話關鍵單字「${ep.scenes[0].vocab.word}」的意思是？`,
+        q: `本卷關鍵單字「${ep.scenes[0].vocab.word}」的意思是？`,
         answer: ep.scenes[0].vocab.meaning,
         options: [ep.scenes[0].vocab.meaning, '逃避責任', '假裝不知', '徹底放棄'],
         explain: `讀作 ${ep.scenes[0].vocab.reading}。`
@@ -411,7 +418,7 @@ ${gLines}
         generationConfig: {
           responseMimeType: 'application/json',
           temperature: 0.78,
-          maxOutputTokens: 16384
+          maxOutputTokens: 32768
         }
       })
     });

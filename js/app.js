@@ -4,6 +4,7 @@
   const Store = window.AkamiStorage;
   const Speech = window.AkamiSpeech;
   const CSV = window.AkamiCSV;
+  const Kana = window.AkamiKana;
   const DramaEngine = window.AkamiDramaEngine;
 
   let state = Store.loadState();
@@ -18,11 +19,12 @@
   let directorCustomSynopsis = '';
   let directorGenre = 'romance';
   let directorLevel = 'N2';
-  let directorSceneCount = 10; // 6 | 10 | 12
+  let directorSceneCount = 20; // 20 | 10 | 12 | 6
   let directorContinueEpId = '';
   let directorPreferUncovered = true;
   let directorMatchedCache = null; // { key, vocab, grammar }
   let directorGenerating = false;
+  let peekKanjiThisScene = false; // 純假名模式下暫時偷看本幕漢字
   let oneClickLoading = null; // null | { step, total, status }
   let grammarSearch = '';
   let grammarLevelFilter = 'N1-N3';
@@ -216,9 +218,14 @@
           </div>
         </div>
         <div class="top-actions">
-          <button class="icon-btn ${state.showFurigana ? 'active' : ''}" id="btn-furigana" title="開關假名注音（關閉可練漢字讀音）">
-            ${state.showFurigana ? 'あ 假名開' : '漢 假名關'}
+          <button class="icon-btn ${state.kanaOnly ? 'active' : ''}" id="btn-kana-only" title="關閉漢字模式：劇場台詞與選項全面改為平假名／片假名（設定自動存在本機快取）">
+            ${state.kanaOnly ? 'あ 純假名(漢字已關)' : '漢 關閉漢字'}
           </button>
+          ${!state.kanaOnly ? `
+            <button class="icon-btn ${state.showFurigana ? 'active' : ''}" id="btn-furigana" title="開關振假名注音（關閉可練漢字讀音）">
+              ${state.showFurigana ? '振假名開' : '振假名關'}
+            </button>
+          ` : ''}
           <button class="icon-btn ${state.autoSpeak ? 'active' : ''}" id="btn-speak-toggle" title="自動日文朗讀">
             ${state.autoSpeak ? '🔊 朗讀開' : '🔇 靜音'}
           </button>
@@ -257,13 +264,26 @@
       <main id="view-container"></main>
     `;
 
-    $('#btn-furigana').onclick = () => {
-      state.showFurigana = !state.showFurigana;
+    $('#btn-kana-only').onclick = () => {
+      state.kanaOnly = !state.kanaOnly;
+      peekKanjiThisScene = false;
       Store.saveState(state);
       applyBodyPrefs();
       render();
-      showToast(state.showFurigana ? '已顯示振假名注音' : '已隱藏假名：漢字讀音強化模式');
+      showToast(state.kanaOnly
+        ? 'あ 已關閉漢字（純假名模式・已存快取）：劇場全面改以平假名＋片假名顯示！'
+        : '漢 已恢復顯示漢字！');
     };
+    const furiBtn = $('#btn-furigana');
+    if (furiBtn) {
+      furiBtn.onclick = () => {
+        state.showFurigana = !state.showFurigana;
+        Store.saveState(state);
+        applyBodyPrefs();
+        render();
+        showToast(state.showFurigana ? '已顯示振假名注音' : '已隱藏假名：漢字讀音強化模式');
+      };
+    }
     $('#btn-speak-toggle').onclick = () => {
       state.autoSpeak = !state.autoSpeak;
       if (!state.autoSpeak) Speech.stop();
@@ -476,10 +496,11 @@
             <textarea id="dir-custom-synopsis" class="code-box" style="min-height:92px;margin-bottom:10px" placeholder="把網路上查到的故事情節、起承轉合直接貼在這裡（中文即可，越具體改編出來越飽滿！）">${escapeHtml(directorCustomSynopsis)}</textarea>
           `}
 
-          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">2. 選擇話數飽滿度 ＆ 跨話無縫續寫</div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">2. 選擇話數飽滿度 ＆ 跨卷無縫續寫</div>
           <div class="filter-row" style="margin-bottom:8px">
-            <button class="chip ${directorSceneCount === 10 ? 'active' : ''}" data-dsc="10">📚 10 幕飽滿連載（推薦・約 7 分鐘）</button>
+            <button class="chip keigo-chip ${directorSceneCount === 20 ? 'active' : ''}" data-dsc="20">📖 20 幕台灣言情小說長卷（推薦・約 14 分鐘）</button>
             <button class="chip ${directorSceneCount === 12 ? 'active' : ''}" data-dsc="12">🎬 12 幕超長電影篇（約 9 分鐘）</button>
+            <button class="chip ${directorSceneCount === 10 ? 'active' : ''}" data-dsc="10">📚 10 幕飽滿連載（約 7 分鐘）</button>
             <button class="chip ${directorSceneCount === 6 ? 'active' : ''}" data-dsc="6">⚡ 6 幕快節奏（約 4 分鐘）</button>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
@@ -735,9 +756,11 @@
       return;
     }
 
-    // 長篇＆爆款劇院列表（含即時關鍵字搜尋 + 狗血火葬場 / 民俗神話專區）
+    // 長篇＆爆款劇院列表（含即時關鍵字搜尋 + 台灣言情20幕長卷 / 狗血火葬場 / 民俗神話專區）
+    const novelCount = allEps.filter((e) => e.isNovelLength).length;
     const filters = [
-      { id: 'LONGFORM', label: `📚 10幕長篇連載 (${longCount})`, keigo: true },
+      { id: 'NOVEL', label: `📖 20幕台灣言情長卷 (${novelCount})`, keigo: true },
+      { id: 'LONGFORM', label: `📚 長篇連載10–20幕 (${longCount})`, keigo: true },
       { id: 'DOGBLOOD', label: `💘 狗血火葬場／惡役 (${dogbloodCount})`, keigo: true },
       { id: 'FOLKLORE', label: `👻 民俗神話恐怖 (${folkloreCount})`, keigo: true },
       { id: 'VIRAL', label: `🔥 全部爆款改編 (${viralCount})` },
@@ -761,6 +784,7 @@
         if (!hay.includes(q)) return false;
       }
       if (dramaFilter === 'ALL') return true;
+      if (dramaFilter === 'NOVEL') return Boolean(ep.isNovelLength);
       if (dramaFilter === 'LONGFORM') return Boolean(ep.isLongForm);
       if (dramaFilter === 'DOGBLOOD') return ep.subGenre === 'dogblood' || ep.genre === 'romance' || ep.genre === 'revenge';
       if (dramaFilter === 'FOLKLORE') return ep.subGenre === 'folklore' || ep.genre === 'horror';
@@ -770,7 +794,7 @@
       if (dramaFilter === 'KEIGO') return ep.hasKeigo;
       return ep.level === dramaFilter;
     }).sort((a, b) => {
-      const score = (e) => (e.isLongForm ? 4 : 0) + (e.isViralAdapted ? 2 : 0);
+      const score = (e) => (e.isNovelLength ? 8 : 0) + (e.isLongForm ? 4 : 0) + (e.isViralAdapted ? 2 : 0);
       return score(b) - score(a);
     });
 
@@ -778,7 +802,7 @@
       ${heroBanner}
       ${modeSwitcher}
       <div style="display:flex;gap:8px;margin-bottom:8px">
-        <input type="text" id="drama-search-in" class="code-box" style="min-height:38px;height:38px;resize:none;flex:1" value="${escapeHtml(dramaSearch)}" placeholder="🔍 快速找劇（例如：火葬場、惡役千金、山神、如月車站、乖乖女、EP.14...）" />
+        <input type="text" id="drama-search-in" class="code-box" style="min-height:38px;height:38px;resize:none;flex:1" value="${escapeHtml(dramaSearch)}" placeholder="🔍 快速找劇（例如：玫瑰、火葬場、惡役千金、山神、如月車站、乖乖女...）" />
         ${dramaSearch ? '<button class="icon-btn" id="btn-clear-dsearch">清除</button>' : ''}
       </div>
       <div class="filter-row">
@@ -796,7 +820,7 @@
               <article class="ep-card" data-genre="${ep.genre}" data-ep="${ep.id}">
                 <div class="ep-badges">
                   <span class="badge badge-level">${ep.number} · ${ep.level}</span>
-                  ${ep.isLongForm ? `<span class="badge badge-done">📚 ${ep.scenes.length}幕長篇</span>` : ''}
+                  ${ep.isNovelLength ? `<span class="badge badge-done">📖 ${ep.scenes.length}幕言情長卷</span>` : (ep.isLongForm ? `<span class="badge badge-done">📚 ${ep.scenes.length}幕長篇</span>` : '')}
                   ${ep.isViralAdapted ? `<span class="badge badge-keigo">${escapeHtml(ep.seriesTag || '🔥 爆款改編')}</span>` : ''}
                   ${ep.isPersonalNote ? '<span class="badge badge-keigo">📓 歷年筆記</span>' : ''}
                   ${ep.hasKeigo ? '<span class="badge badge-keigo">🙇 含敬語</span>' : ''}
@@ -814,7 +838,7 @@
             `;
           }).join('')}
         </div>
-      ` : '<div class="mode-card" style="text-align:center;color:var(--muted)">找不到符合條件的劇集，請換個關鍵字或點「全部」查看全部 23 部劇！</div>'}
+      ` : `<div class="mode-card" style="text-align:center;color:var(--muted)">找不到符合條件的劇集，請換個關鍵字或點「全部」查看全部 ${allEps.length} 部劇！</div>`}
     `;
 
     bindDramaModeCommon(container);
@@ -875,6 +899,7 @@
   }
 
   function createSceneState(ep, sceneIdx) {
+    peekKanjiThisScene = false;
     const scene = ep.scenes[sceneIdx];
     const slotOrder = scene.swapOrder ? ['grammar', 'vocab'] : ['vocab', 'grammar'];
     return {
@@ -933,7 +958,7 @@
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               ${nextId ? `<button class="primary-btn" id="btn-next-ep">▶ 續追下一話：${escapeHtml(nextLabel)}</button>` : ''}
-              <button class="secondary-btn" id="btn-write-sequel" style="flex:1;min-width:200px">✍️ 用長篇導演室無縫續寫下一話</button>
+              <button class="secondary-btn" id="btn-write-sequel" style="flex:1;min-width:200px">✍️ 用長篇導演室無縫續寫下一卷</button>
               <button class="secondary-btn" id="btn-replay-ep" style="flex:1">↺ 再刷一次本話</button>
               <button class="secondary-btn" id="btn-back-list" style="flex:1">← 返回片單</button>
             </div>
@@ -948,10 +973,10 @@
         directorCategory = ep.genre === 'horror' ? 'folklore' : 'dogblood';
         directorGenre = ep.genre || 'romance';
         directorLevel = ep.level || 'N2';
-        directorSceneCount = 10;
+        directorSceneCount = ep.isNovelLength ? 20 : 10;
         directorMatchedCache = null;
         render();
-        showToast('🎬 已自動帶入上一話斷章，直接點生成即可無縫續追 10 幕下一話！');
+        showToast(`🎬 已自動帶入上一卷斷章，直接點生成即可無縫續追 ${directorSceneCount} 幕下一卷！`);
       };
       $('#btn-replay-ep').onclick = () => startEpisode(ep.id, true);
       $('#btn-back-list').onclick = () => { dramaRun = null; render(); };
@@ -1039,6 +1064,8 @@
     const currentTrack = run.step < 2 ? run.slotOrder[run.step] : null;
     const firstTrack = run.slotOrder[0];
     const secondTrack = run.slotOrder[1];
+    const useKana = Boolean(state.kanaOnly && !peekKanjiThisScene && Kana);
+    const kanaParts = useKana ? Kana.extractSceneKanaParts(scene) : null;
 
     function renderSlot(track) {
       const isFilled = Boolean(run.filled[track]);
@@ -1047,7 +1074,10 @@
       const cls = isFilled
         ? (track === 'vocab' ? 'filled-vocab' : 'filled-grammar')
         : (track === 'vocab' ? 'slot-vocab' : 'slot-grammar') + (isActive ? ' active-slot' : '');
-      return `<span class="slot-pill ${cls}">${isFilled ? escapeHtml(run.filled[track]) : label}</span>`;
+      const filledText = isFilled
+        ? (useKana ? (track === firstTrack ? kanaParts.first : kanaParts.second) : run.filled[track])
+        : label;
+      return `<span class="slot-pill ${cls}">${escapeHtml(filledText)}</span>`;
     }
 
     const hintTexts = [];
@@ -1062,6 +1092,11 @@
     }
 
     const choices = currentTrack ? run.choicesCache[currentTrack] : [];
+    const dialogueHtml = run.step === 2
+      ? (useKana ? `<span style="letter-spacing:0.04em">${escapeHtml(kanaParts.full)}</span>` : scene.fullRuby)
+      : (useKana
+        ? `<span style="letter-spacing:0.04em">${escapeHtml(kanaParts.before)}${renderSlot(firstTrack)}${escapeHtml(kanaParts.mid)}${renderSlot(secondTrack)}${escapeHtml(kanaParts.after)}</span>`
+        : `${escapeHtml(scene.before)}${renderSlot(firstTrack)}${escapeHtml(scene.mid)}${renderSlot(secondTrack)}${escapeHtml(scene.after)}`);
 
     container.innerHTML = `
       <div class="theater-wrap">
@@ -1070,6 +1105,7 @@
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
             <span class="badge badge-level">${ep.number} · ${ep.level}</span>
             <span class="badge badge-genre">第 ${run.sceneIdx + 1}/${ep.scenes.length} 幕</span>
+            ${state.kanaOnly ? `<span class="badge badge-keigo">${useKana ? 'あ 純假名訓練中（無漢字）' : '👁️ 暫看原漢字'}</span>` : ''}
             ${ep.isViralAdapted ? `<span class="badge badge-keigo">${escapeHtml(ep.seriesTag || '🔥 爆款改編')}</span>` : ''}
           </div>
         </div>
@@ -1087,15 +1123,14 @@
               <div class="speaker-name">${escapeHtml(scene.speaker)}</div>
               <div class="speaker-role">${escapeHtml(scene.role)}</div>
             </div>
-            ${run.step === 2 ? `<button class="icon-btn" id="btn-speak-scene" style="margin-left:auto">🔊 朗讀台詞</button>` : ''}
+            <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+              ${state.kanaOnly ? `<button class="icon-btn" id="btn-peek-kanji" style="font-size:12px">${peekKanjiThisScene ? 'あ 回純假名' : '👁️ 偷看漢字'}</button>` : ''}
+              ${run.step === 2 ? `<button class="icon-btn" id="btn-speak-scene">🔊 朗讀台詞</button>` : ''}
+            </div>
           </div>
 
           <div class="dialogue-box">
-            <div class="jp-line">
-              ${run.step === 2
-                ? scene.fullRuby
-                : `${escapeHtml(scene.before)}${renderSlot(firstTrack)}${escapeHtml(scene.mid)}${renderSlot(secondTrack)}${escapeHtml(scene.after)}`}
-            </div>
+            <div class="jp-line">${dialogueHtml}</div>
             <div class="zh-sub">台詞情境：${escapeHtml(scene.zh)}</div>
           </div>
 
@@ -1114,12 +1149,15 @@
             ${hintTexts.length ? `<div class="hint-box">${hintTexts.join('<br>')}</div>` : ''}
 
             <div class="choices-grid">
-              ${choices.map((opt, idx) => `
-                <button class="choice-btn" data-opt="${escapeHtml(opt)}">
-                  <span class="choice-key">${idx + 1}</span>
-                  <span>${escapeHtml(opt)}</span>
-                </button>
-              `).join('')}
+              ${choices.map((opt, idx) => {
+                const displayOpt = useKana ? Kana.formatChoice(opt, currentTrack, scene) : opt;
+                return `
+                  <button class="choice-btn" data-opt="${escapeHtml(opt)}">
+                    <span class="choice-key">${idx + 1}</span>
+                    <span>${escapeHtml(displayOpt)}</span>
+                  </button>
+                `;
+              }).join('')}
             </div>
 
             ${run.ngMsg ? `<div class="ng-banner">🎬 <strong>NG 重拍！</strong> ${escapeHtml(run.ngMsg)}</div>` : ''}
@@ -1132,13 +1170,13 @@
               <div class="breakdown-grid">
                 <div class="track-pill">
                   <span style="color:var(--scarlet);font-weight:800">單字軌道 · ${scene.vocab.level}${scene.vocab.isKeigo ? ' · 敬語' : ''}</span>
-                  <strong>${escapeHtml(scene.vocab.word)}（${escapeHtml(scene.vocab.reading)}）</strong>
+                  <strong>${useKana ? escapeHtml(scene.vocab.reading) : `${escapeHtml(scene.vocab.word)}（${escapeHtml(scene.vocab.reading)}）`}</strong>
                   <div>${escapeHtml(scene.vocab.meaning)}｜${escapeHtml(scene.vocab.pos)}</div>
-                  <div style="color:var(--muted);margin-top:4px">${escapeHtml(scene.vocab.conjHint)}</div>
+                  <div style="color:var(--muted);margin-top:4px">${escapeHtml(useKana ? Kana.toPureKana(scene.vocab.conjHint, scene) : scene.vocab.conjHint)}</div>
                 </div>
                 <div class="track-pill">
                   <span style="color:var(--teal);font-weight:800">文法軌道 · ${scene.grammar.level}${scene.grammar.isKeigo ? ' · 敬語' : ''}</span>
-                  <strong>${escapeHtml(scene.grammar.pattern)}</strong>
+                  <strong>${escapeHtml(useKana ? Kana.toPureKana(scene.grammar.pattern, scene) : scene.grammar.pattern)}</strong>
                   <div>${escapeHtml(scene.grammar.meaning)}</div>
                   <div style="color:var(--muted);margin-top:4px">接續：${escapeHtml(scene.grammar.connection)}<br>${escapeHtml(scene.grammar.nuance)}</div>
                 </div>
@@ -1153,6 +1191,14 @@
     `;
 
     $('#btn-exit-drama').onclick = () => { Speech.stop(); dramaRun = null; render(); };
+
+    const peekBtn = $('#btn-peek-kanji');
+    if (peekBtn) {
+      peekBtn.onclick = () => {
+        peekKanjiThisScene = !peekKanjiThisScene;
+        renderDramaPlayer(container);
+      };
+    }
 
     const hintBtn = $('#btn-hint');
     if (hintBtn) {
@@ -1891,28 +1937,38 @@
     const order = s.swapOrder ? ['grammar', 'vocab'] : ['vocab', 'grammar'];
     const curTrack = forgeRun.step < 2 ? order[forgeRun.step] : null;
     const opts = curTrack ? forgeRun.optsCache[curTrack] : [];
+    const useKana = Boolean(state.kanaOnly && Kana);
+    const kp = useKana ? Kana.extractSceneKanaParts(s) : null;
 
     const slotHtml = (t) => {
       const done = Boolean(forgeRun.filled[t]);
       const act = curTrack === t;
       const cls = done ? (t === 'vocab' ? 'filled-vocab' : 'filled-grammar') : (t === 'vocab' ? 'slot-vocab' : 'slot-grammar') + (act ? ' active-slot' : '');
-      return `<span class="slot-pill ${cls}">${done ? escapeHtml(forgeRun.filled[t]) : (t === 'vocab' ? '單字＋活用' : '文法／敬語')}</span>`;
+      const text = done
+        ? (useKana ? (t === order[0] ? kp.first : kp.second) : forgeRun.filled[t])
+        : (t === 'vocab' ? '單字＋活用' : '文法／敬語');
+      return `<span class="slot-pill ${cls}">${escapeHtml(text)}</span>`;
     };
+
+    const forgeLine = forgeRun.step === 2
+      ? (useKana ? escapeHtml(kp.full) : s.fullRuby)
+      : (useKana
+        ? `${escapeHtml(kp.before)}${slotHtml(order[0])}${escapeHtml(kp.mid)}${slotHtml(order[1])}${escapeHtml(kp.after)}`
+        : `${escapeHtml(s.before)}${slotHtml(order[0])}${escapeHtml(s.mid)}${slotHtml(order[1])}${escapeHtml(s.after)}`);
 
     container.innerHTML = `
       <div class="mode-card">
         <div class="theater-header" style="margin-bottom:10px">
           <button class="secondary-btn" id="btn-forge-exit">← 退出</button>
-          <div style="display:flex;gap:6px">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
             ${forgeRun.inRetry ? '<span class="badge badge-keigo">🔁 局末錯題回馬槍</span>' : `<span class="badge badge-level">第 ${forgeRun.idx + 1} / ${forgeRun.queue.length} 題</span>`}
             <span class="badge badge-genre">${s.grammar.level}${s.grammar.isKeigo ? '・敬語' : ''}</span>
+            ${useKana ? '<span class="badge badge-keigo">あ 純假名</span>' : ''}
           </div>
         </div>
 
         <div class="dialogue-box">
-          <div class="jp-line">
-            ${forgeRun.step === 2 ? s.fullRuby : `${escapeHtml(s.before)}${slotHtml(order[0])}${escapeHtml(s.mid)}${slotHtml(order[1])}${escapeHtml(s.after)}`}
-          </div>
+          <div class="jp-line">${forgeLine}</div>
           <div class="zh-sub">目標句意：${escapeHtml(s.zh)}</div>
         </div>
 
@@ -1925,7 +1981,7 @@
             </div>
           </div>
           <div class="choices-grid">
-            ${opts.map((opt, idx) => `<button class="choice-btn" data-fopt="${escapeHtml(opt)}"><span class="choice-key">${idx + 1}</span><span>${escapeHtml(opt)}</span></button>`).join('')}
+            ${opts.map((opt, idx) => `<button class="choice-btn" data-fopt="${escapeHtml(opt)}"><span class="choice-key">${idx + 1}</span><span>${escapeHtml(useKana ? Kana.formatChoice(opt, curTrack, s) : opt)}</span></button>`).join('')}
           </div>
         ` : `
           <div class="breakdown-card">

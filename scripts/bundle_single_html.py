@@ -12,6 +12,8 @@ js_files = [
     "data/episodes_viral.js",
     "data/episodes_romance_long.js",
     "data/episodes_folklore_long.js",
+    "data/episodes_tw_romance_1.js",
+    "data/episodes_tw_romance_2.js",
     "data/bank.js",
     "data/personal_notes.js",
     "data/grammar_bank.js",
@@ -19,6 +21,7 @@ js_files = [
     "js/storage.js",
     "js/speech.js",
     "js/csv_importer.js",
+    "js/kana_mode.js",
     "js/drama_engine.js",
     "js/app.js",
 ]

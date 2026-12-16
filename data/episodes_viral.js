@@ -1589,7 +1589,7 @@
           before: '耳元で囁かれた瞬間、全身が震えて声が出そうになったが、',
           mid: '',
           after: '必死に堪えた。',
-          fullRuby: '<ruby>耳元<rt>みみもと</rt></ruby>で<ruby>囁<rt>ささや</rt></ruby>かれた<ruby>瞬間<rt>しゅんかん</rt></ruby>、<ruby>全身<rt>ぜんしん</rt></ruby>が<ruby>震<rt>ふる</rt></ruby>えて<ruby>声<rt>こえ</rt></ruby>が<ruby>出<rt>で</rt></ruby>そうになったが、<ruby>振<rt>ふ</rt></ruby>り返ることなく<ruby>必死<rt>ひっし</rt></ruby>に<ruby>堪<rt>こら</rt></ruby>えた。',
+          fullRuby: '<ruby>耳元<rt>みみもと</rt></ruby>で<ruby>囁<rt>ささや</rt></ruby>かれた<ruby>瞬間<rt>しゅんかん</rt></ruby>、<ruby>全身<rt>ぜんしん</rt></ruby>が<ruby>震<rt>ふる</rt></ruby>えて<ruby>声<rt>こえ</rt></ruby>が<ruby>出<rt>で</rt></ruby>そうになったが、<ruby>振<rt>ふ</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>ることなく<ruby>必死<rt>ひっし</rt></ruby>に<ruby>堪<rt>こら</rt></ruby>えた。',
           fullPlain: '耳元で囁かれた瞬間、全身が震えて声が出そうになったが、振り返ることなく必死に堪えた。',
           zh: '被她在耳邊低語的瞬間，我全身發抖差點叫出聲，但我一次也沒回頭拼命忍住了。',
           ng: '「回頭看（ふりかえる）」＋「完全沒有做～就（ことなく）」！',

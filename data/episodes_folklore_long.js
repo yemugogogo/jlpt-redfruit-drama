@@ -331,7 +331,7 @@
           before: '急いで住職を呼ばなければ！日が沈めば、村の結界は完全に',
           mid: 'てしまう',
           after: 'んだ！',
-          fullRuby: '<ruby>急<rt>いそ</rt></ruby>いで<ruby>住職<rt>じゅうしょく</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>ばなければ！<ruby>日<rt>ひ</rt></ruby>が<ruby>沈<rt>しず</rt></ruby>めば、<ruby>村<rt>むら</rt></ruby>の<ruby>結界<rt>けっかい</rt></ruby>は<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>消<rt>き</rt></ruby>え<ruby>去<rt>さ</rt></ruby>ってしまう恐れがあるんだ！',
+          fullRuby: '<ruby>急<rt>いそ</rt></ruby>いで<ruby>住職<rt>じゅうしょく</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>ばなければ！<ruby>日<rt>ひ</rt></ruby>が<ruby>沈<rt>しず</rt></ruby>めば、<ruby>村<rt>むら</rt></ruby>の<ruby>結界<rt>けっかい</rt></ruby>は<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>消<rt>き</rt></ruby>え<ruby>去<rt>さ</rt></ruby>ってしまう<ruby>恐<rt>おそ</rt></ruby>れがあるんだ！',
           fullPlain: '急いで住職を呼ばなければ！日が沈めば、村の結界は完全に消え去ってしまう恐れがあるんだ！',
           zh: '必須趕快請住持過來！一旦太陽下山，村子的結界恐怕就會徹底消失啊！',
           ng: '第 1 拍找「徹底消逝（消え去っ）」；第 2 拍找 N2「恐怕會發生危險（恐れがある）」！',
