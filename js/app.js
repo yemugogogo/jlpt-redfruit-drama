@@ -388,15 +388,15 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
             <div style="flex:1;min-width:240px">
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
-                <span class="badge badge-done">✓ 已內建 ${allEps.length} 部連貫劇（含 ${longCount} 部 10 幕長篇連載！）</span>
+                <span class="badge badge-done">✓ 全庫 ${allEps.length} 部西幻連貫劇（含 ${longCount} 部 10–20 幕長卷！）</span>
                 <span class="badge badge-done">✓ ${gTotal} 個 N1–N5 完整文法</span>
                 <span class="badge badge-keigo">🌐 可一鍵載入 6,731 單字</span>
               </div>
-              <strong style="font-size:15px;display:block;margin-bottom:4px">一鍵載入 6,731 單字全庫：讓整套單字與 ${gTotal} 文法逐步入戲變成追不完的長篇故事！</strong>
+              <strong style="font-size:15px;display:block;margin-bottom:4px">一鍵載入 6,731 單字全庫：讓整套單字與 ${gTotal} 文法逐步入戲變成追不完的西幻長卷！</strong>
               <div style="font-size:12.5px;color:var(--muted)" id="oneclick-status-msg">
                 ${oneClickLoading
                   ? `(${oneClickLoading.step}/${oneClickLoading.total}) ${escapeHtml(oneClickLoading.status)}`
-                  : '載入後不僅可在 5 秒閃擊專刷原書例句，更可在「🎬 長篇連載導演室」開啟「零重複入戲」模式，把還沒學過的單字與文法自然寫進 10–12 幕狗血火葬場或日本民俗怪談！'}
+                  : '載入後不僅可在 5 秒閃擊專刷原書例句，更可在「🎬 西幻長卷導演室」開啟「零重複入戲」模式，把還沒學過的單字與文法自然寫進 10–20 幕西幻公爵火葬場或古神禁忌神話！'}
               </div>
             </div>
             <button class="primary-btn" id="btn-oneclick-load" style="width:auto;padding:11px 16px;white-space:nowrap" ${oneClickLoading ? 'disabled' : ''}>
@@ -407,16 +407,16 @@
       `
       : `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding:8px 12px;border-radius:12px;background:rgba(16,185,129,0.09);border:1px solid rgba(16,185,129,0.3);font-size:12.5px">
-          <span>✅ <strong>全量資料庫已就緒</strong>：<strong>${loadedVocab.toLocaleString()} 單字</strong> × <strong>${gTotal} 文法</strong>（已入戲 <strong>${coverage.vocabCovered}</strong> 詞・<strong>${coverage.grammarCovered}</strong> 文法，可於長篇導演室持續推進！）</span>
+          <span>✅ <strong>全量資料庫已就緒</strong>：<strong>${loadedVocab.toLocaleString()} 單字</strong> × <strong>${gTotal} 文法</strong>（已入戲 <strong>${coverage.vocabCovered}</strong> 詞・<strong>${coverage.grammarCovered}</strong> 文法，可於西幻長卷導演室持續推進！）</span>
           <button class="icon-btn" id="btn-jump-csv-blitz" style="font-size:12px">📚 去刷 6,731 萬詞原句 →</button>
         </div>
       `;
 
-    // 模式切換列：長篇爆款＆精品劇院 vs 長篇連載導演室
+    // 模式切換列：西幻長卷劇院 vs 西幻長卷導演室
     const modeSwitcher = `
       <div class="filter-row" style="margin-bottom:10px">
-        <button class="chip ${dramaMode === 'flagship' ? 'active' : ''}" data-dmode="flagship">🌟 長篇＆爆款劇院（${allEps.length} 部連貫劇）</button>
-        <button class="chip keigo-chip ${dramaMode === 'director' ? 'active' : ''}" data-dmode="director">🎬 長篇連載導演室（10–12幕 × 全庫入戲）</button>
+        <button class="chip ${dramaMode === 'flagship' ? 'active' : ''}" data-dmode="flagship">🏰 西幻長卷劇院（${allEps.length} 部連貫劇）</button>
+        <button class="chip keigo-chip ${dramaMode === 'director' ? 'active' : ''}" data-dmode="director">🎬 西幻長卷導演室（10–20幕 × 全庫入戲）</button>
       </div>
     `;
 
@@ -435,8 +435,8 @@
 
         <section class="panel" style="margin-bottom:12px;border-color:rgba(234,179,8,0.35)">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-            <strong style="font-size:14px">📊 全量資料庫「長篇故事化」入戲進度</strong>
-            <span class="badge badge-keigo">每話 10–12 幕零重複推進整套詞庫</span>
+            <strong style="font-size:14px">📊 全量資料庫「西幻長卷故事化」入戲進度</strong>
+            <span class="badge badge-keigo">每卷 10–20 幕零重複推進整套詞庫</span>
           </div>
           <div class="panel-grid">
             <div>
@@ -452,19 +452,19 @@
 
         <section class="panel" style="margin-bottom:12px">
           <div class="ep-badges" style="margin-bottom:6px">
-            <span class="badge badge-keigo">🎬 長篇連載・故事優先引擎 v4.0</span>
-            <span class="badge badge-level">支援 10–12 幕飽滿劇情 × 承接上集斷章</span>
+            <span class="badge badge-keigo">🏰 西幻長卷・故事優先引擎 v6.0</span>
+            <span class="badge badge-level">西幻世界觀 × 20幕言情小說細膩篇幅</span>
           </div>
-          <h2 style="margin:0 0 6px;font-size:17px">客製你的專屬長篇連載：狗血火葬場／惡役千金 × 日本民俗神話恐怖</h2>
+          <h2 style="margin:0 0 6px;font-size:17px">客製你的專屬西幻長卷：公爵火葬場／惡役千金 × 古神民俗禁忌恐怖</h2>
           <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.6">
-            挑選你最愛的長篇題材（或貼上自訂網路大綱），系統會優先從你<strong>「還沒入戲過的全新單字與文法」</strong>裡語意挑出最契合這話劇情的候選池，一話一話串成追不完的長篇連載！
+            挑選你最愛的西幻題材（或貼上自訂故事大綱），系統會優先從你<strong>「還沒入戲過的全新單字與文法」</strong>裡語意挑出候選池，以言情小說般的 20 幕細膩拉扯篇幅串成追不完的西幻長卷！
           </p>
 
-          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">1. 選擇主打題材專區</div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">1. 選擇西幻主打題材專區</div>
           <div class="filter-row" style="margin-bottom:8px">
-            <button class="chip ${directorCategory === 'dogblood' ? 'active' : ''}" data-dcat="dogblood">💘 狗血戀愛・惡役千金／火葬場 (${blueprints.filter((b) => b.category === 'dogblood').length})</button>
-            <button class="chip ${directorCategory === 'folklore' ? 'active' : ''}" data-dcat="folklore">👻 日本神話傳說・民俗恐怖 (${blueprints.filter((b) => b.category === 'folklore').length})</button>
-            <button class="chip keigo-chip ${directorCategory === 'custom' ? 'active' : ''}" data-dcat="custom">✍️ 貼上自訂網路故事大綱</button>
+            <button class="chip ${directorCategory === 'dogblood' ? 'active' : ''}" data-dcat="dogblood">💘 西幻狗血戀愛・惡役千金／公爵火葬場 (${blueprints.filter((b) => b.category === 'dogblood').length})</button>
+            <button class="chip ${directorCategory === 'folklore' ? 'active' : ''}" data-dcat="folklore">👻 西幻古神神話・禁忌民俗恐怖 (${blueprints.filter((b) => b.category === 'folklore').length})</button>
+            <button class="chip keigo-chip ${directorCategory === 'custom' ? 'active' : ''}" data-dcat="custom">✍️ 貼上自訂西幻故事大綱</button>
           </div>
 
           ${directorCategory !== 'custom' ? `
@@ -485,28 +485,28 @@
             </div>
           ` : `
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-              <input type="text" id="dir-custom-title" class="code-box" style="min-height:38px;height:38px;resize:none;flex:2;min-width:200px" value="${escapeHtml(directorCustomTitle)}" placeholder="故事標題（例如：惡役千金退婚後／日本民俗怪談《山神娶親》...）" />
+              <input type="text" id="dir-custom-title" class="code-box" style="min-height:38px;height:38px;resize:none;flex:2;min-width:200px" value="${escapeHtml(directorCustomTitle)}" placeholder="故事標題（例如：北境冰龍大公退婚火葬場／古林妖精花嫁...）" />
               <select id="dir-custom-genre" class="secondary-btn" style="flex:1;min-width:140px">
-                <option value="romance" ${directorGenre === 'romance' ? 'selected' : ''}>💘 狗血戀愛／火葬場／惡役千金</option>
-                <option value="horror" ${directorGenre === 'horror' ? 'selected' : ''}>👻 日本神話傳說／民俗恐怖</option>
-                <option value="revenge" ${directorGenre === 'revenge' ? 'selected' : ''}>⚡ 豪門打臉／商戰復仇</option>
-                <option value="comedy" ${directorGenre === 'comedy' ? 'selected' : ''}>🤣 穿越搞笑整頓</option>
+                <option value="romance" ${directorGenre === 'romance' ? 'selected' : ''}>💘 西幻狗血戀愛／火葬場／惡役千金</option>
+                <option value="horror" ${directorGenre === 'horror' ? 'selected' : ''}>👻 西幻古神神話／禁忌民俗恐怖</option>
+                <option value="revenge" ${directorGenre === 'revenge' ? 'selected' : ''}>⚡ 西幻宮廷打臉／魔石商戰</option>
+                <option value="comedy" ${directorGenre === 'comedy' ? 'selected' : ''}>🤣 西幻魔王城搞笑整頓</option>
               </select>
             </div>
-            <textarea id="dir-custom-synopsis" class="code-box" style="min-height:92px;margin-bottom:10px" placeholder="把網路上查到的故事情節、起承轉合直接貼在這裡（中文即可，越具體改編出來越飽滿！）">${escapeHtml(directorCustomSynopsis)}</textarea>
+            <textarea id="dir-custom-synopsis" class="code-box" style="min-height:92px;margin-bottom:10px" placeholder="把你想演的西幻故事情節、起承轉合直接貼在這裡（中文即可，越具體改編出來越飽滿！）">${escapeHtml(directorCustomSynopsis)}</textarea>
           `}
 
-          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">2. 選擇話數飽滿度 ＆ 跨卷無縫續寫</div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">2. 選擇卷數飽滿度 ＆ 跨卷無縫續寫</div>
           <div class="filter-row" style="margin-bottom:8px">
-            <button class="chip keigo-chip ${directorSceneCount === 20 ? 'active' : ''}" data-dsc="20">📖 20 幕台灣言情小說長卷（推薦・約 14 分鐘）</button>
-            <button class="chip ${directorSceneCount === 12 ? 'active' : ''}" data-dsc="12">🎬 12 幕超長電影篇（約 9 分鐘）</button>
-            <button class="chip ${directorSceneCount === 10 ? 'active' : ''}" data-dsc="10">📚 10 幕飽滿連載（約 7 分鐘）</button>
+            <button class="chip keigo-chip ${directorSceneCount === 20 ? 'active' : ''}" data-dsc="20">📖 20 幕西幻言情長卷（推薦・約 14 分鐘）</button>
+            <button class="chip ${directorSceneCount === 12 ? 'active' : ''}" data-dsc="12">🎬 12 幕西幻電影篇（約 9 分鐘）</button>
+            <button class="chip ${directorSceneCount === 10 ? 'active' : ''}" data-dsc="10">📚 10 幕西幻連載（約 7 分鐘）</button>
             <button class="chip ${directorSceneCount === 6 ? 'active' : ''}" data-dsc="6">⚡ 6 幕快節奏（約 4 分鐘）</button>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
-            <label style="font-size:12px;font-weight:700;color:var(--muted)">🔗 承接哪一話的結尾續寫（選配）：</label>
+            <label style="font-size:12px;font-weight:700;color:var(--muted)">🔗 承接哪一卷的結尾續寫（選配）：</label>
             <select id="dir-continue-sel" class="secondary-btn" style="flex:1;min-width:220px;text-align:left">
-              <option value="">（開新故事第 1 話，不承接舊劇）</option>
+              <option value="">（開新西幻故事第 1 卷，不承接舊劇）</option>
               ${allEps.filter((e) => e.isViralAdapted || e.isLongForm).map((e) => `
                 <option value="${e.id}" ${directorContinueEpId === e.id ? 'selected' : ''}>接續 ${escapeHtml(e.number)}｜${escapeHtml(e.title.slice(0, 34))}</option>
               `).join('')}
@@ -756,17 +756,17 @@
       return;
     }
 
-    // 長篇＆爆款劇院列表（含即時關鍵字搜尋 + 台灣言情20幕長卷 / 狗血火葬場 / 民俗神話專區）
+    // 西幻長卷＆爆款劇院列表（含即時關鍵字搜尋 + 西幻20幕言情長卷 / 狗血火葬場 / 古神民俗專區）
     const novelCount = allEps.filter((e) => e.isNovelLength).length;
     const filters = [
-      { id: 'NOVEL', label: `📖 20幕台灣言情長卷 (${novelCount})`, keigo: true },
-      { id: 'LONGFORM', label: `📚 長篇連載10–20幕 (${longCount})`, keigo: true },
-      { id: 'DOGBLOOD', label: `💘 狗血火葬場／惡役 (${dogbloodCount})`, keigo: true },
-      { id: 'FOLKLORE', label: `👻 民俗神話恐怖 (${folkloreCount})`, keigo: true },
-      { id: 'VIRAL', label: `🔥 全部爆款改編 (${viralCount})` },
+      { id: 'NOVEL', label: `📖 西幻20幕言情長卷 (${novelCount})`, keigo: true },
+      { id: 'LONGFORM', label: `📚 西幻長篇連載10–20幕 (${longCount})`, keigo: true },
+      { id: 'DOGBLOOD', label: `💘 西幻狗血火葬場／惡役 (${dogbloodCount})`, keigo: true },
+      { id: 'FOLKLORE', label: `👻 西幻古神民俗恐怖 (${folkloreCount})`, keigo: true },
+      { id: 'VIRAL', label: `🔥 爆款西幻改編 (${viralCount})` },
       { id: 'N1-N3', label: '⚡ N1–N3 主力' },
       { id: 'NOTES', label: '📓 歷年筆記' },
-      { id: 'KEIGO', label: '🙇 敬語專區' },
+      { id: 'KEIGO', label: '🙇 宮廷＆敬語' },
       { id: 'ALL', label: `全部 (${allEps.length} 部)` },
       { id: 'N1', label: 'N1' },
       { id: 'N2', label: 'N2' },
@@ -802,7 +802,7 @@
       ${heroBanner}
       ${modeSwitcher}
       <div style="display:flex;gap:8px;margin-bottom:8px">
-        <input type="text" id="drama-search-in" class="code-box" style="min-height:38px;height:38px;resize:none;flex:1" value="${escapeHtml(dramaSearch)}" placeholder="🔍 快速找劇（例如：玫瑰、火葬場、惡役千金、山神、如月車站、乖乖女...）" />
+        <input type="text" id="drama-search-in" class="code-box" style="min-height:38px;height:38px;resize:none;flex:1" value="${escapeHtml(dramaSearch)}" placeholder="🔍 快速找劇（例如：冰龍公爵、惡役千金、乖乖女、古林神話、魔導車站、魔王...）" />
         ${dramaSearch ? '<button class="icon-btn" id="btn-clear-dsearch">清除</button>' : ''}
       </div>
       <div class="filter-row">
@@ -815,30 +815,32 @@
         <div class="episode-grid">
           ${eps.map((ep) => {
             const prog = state.episodeProgress[ep.id] || { sceneIndex: 0, completed: false };
-            const pct = prog.completed ? 100 : Math.round((prog.sceneIndex / ep.scenes.length) * 100);
+            const hasNewExpandedScenes = Boolean(prog.completed && prog.sceneIndex > 0 && prog.sceneIndex < ep.scenes.length);
+            const pct = prog.completed ? 100 : Math.min(100, Math.round((prog.sceneIndex / ep.scenes.length) * 100));
             return `
               <article class="ep-card" data-genre="${ep.genre}" data-ep="${ep.id}">
                 <div class="ep-badges">
                   <span class="badge badge-level">${ep.number} · ${ep.level}</span>
-                  ${ep.isNovelLength ? `<span class="badge badge-done">📖 ${ep.scenes.length}幕言情長卷</span>` : (ep.isLongForm ? `<span class="badge badge-done">📚 ${ep.scenes.length}幕長篇</span>` : '')}
-                  ${ep.isViralAdapted ? `<span class="badge badge-keigo">${escapeHtml(ep.seriesTag || '🔥 爆款改編')}</span>` : ''}
+                  ${ep.isNovelLength ? `<span class="badge badge-done">📖 ${ep.scenes.length}幕西幻長卷</span>` : (ep.isLongForm ? `<span class="badge badge-done">📚 ${ep.scenes.length}幕長篇</span>` : '')}
+                  ${ep.isViralAdapted ? `<span class="badge badge-keigo">${escapeHtml(ep.seriesTag || '🔥 西幻改編')}</span>` : ''}
                   ${ep.isPersonalNote ? '<span class="badge badge-keigo">📓 歷年筆記</span>' : ''}
                   ${ep.hasKeigo ? '<span class="badge badge-keigo">🙇 含敬語</span>' : ''}
                   <span class="badge badge-genre">${ep.genreLabel}</span>
                   ${prog.completed ? '<span class="badge badge-done">✓ 已追完</span>' : ''}
+                  ${hasNewExpandedScenes ? `<span class="badge badge-keigo">✨ 已加長至 ${ep.scenes.length} 幕</span>` : ''}
                 </div>
                 <h2 class="ep-title">${escapeHtml(ep.title)}</h2>
                 <p class="ep-hook">${escapeHtml(ep.hook)}</p>
                 <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
                 <div class="ep-meta">
                   <span>⏱ ${ep.duration}（${ep.scenes.length} 幕＋閃回）</span>
-                  <strong style="color:var(--scarlet)">${prog.completed ? '重溫名場面 →' : prog.sceneIndex > 0 ? `續追第 ${prog.sceneIndex + 1} 幕 →` : '立即開追 →'}</strong>
+                  <strong style="color:var(--scarlet)">${hasNewExpandedScenes ? '重溫＋體驗新擴寫幕 →' : prog.completed ? '重溫名場面 →' : prog.sceneIndex > 0 ? `續追第 ${prog.sceneIndex + 1} 幕 →` : '立即開追 →'}</strong>
                 </div>
               </article>
             `;
           }).join('')}
         </div>
-      ` : `<div class="mode-card" style="text-align:center;color:var(--muted)">找不到符合條件的劇集，請換個關鍵字或點「全部」查看全部 ${allEps.length} 部劇！</div>`}
+      ` : `<div class="mode-card" style="text-align:center;color:var(--muted)">找不到符合條件的劇集，請換個關鍵字或點「全部」查看全部 ${allEps.length} 部西幻劇！</div>`}
     `;
 
     bindDramaModeCommon(container);
