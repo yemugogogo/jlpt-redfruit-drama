@@ -1,0 +1,1442 @@
+{
+  "id": "pack_sea_god_1",
+  "tag": "ancient_myth",
+  "version": "7.0.0",
+  "episodes": [
+    {
+      "id": "ep-pack-sea-god-1",
+      "number": "EP.29",
+      "level": "N1",
+      "hasKeigo": true,
+      "isViralAdapted": true,
+      "isLongForm": true,
+      "isNovelLength": true,
+      "is3Slot": true,
+      "subGenre": "folklore",
+      "seriesTag": "👻 古神禁忌3槽長卷・海神新娘",
+      "genre": "horror",
+      "genreLabel": "👻 古神民俗・3槽(2詞+1文法)",
+      "duration": "16 分鐘",
+      "title": "《鐘樓下的海神新娘（上卷）》迷霧海港七日禁忌鐘聲，揭開深海古神百年的替身花嫁契約！",
+      "hook": "哥德迷霧海港×克蘇魯民俗怪談×古神溫柔救贖 20 幕長卷（3 槽升級：40 個 N1–N3 單字 × 20 個全新未入戲文法）！海底鐘聲、珊瑚碑文、血月鐘樓浮上與深海指環誓言！",
+      "cliffhanger": "陽光撒落碧海碼頭，一枚泛著星輝的銀珊瑚指環靜靜套在她無名指上，海風低語：「待深海靈脈平復之日，我必踏浪歸來迎娶妳。」",
+      "scenes": [
+        {
+          "speaker": "セラフィナ",
+          "role": "尋訪失蹤雙胞胎姊姊的少女",
+          "avatar": "🚢",
+          "stage": "【第1幕・濃霧封鎖的哥德海港】一艘古老蒸汽船駛入終年不散的乳白濃霧。セラフィナ手握姊姊寄出的最後一封浸鹽信箋，踏上這座名為「ミストポート（迷霧港）」的陰森漁港。",
+          "segments": [
+            "行方不明になった姉の",
+            "",
+            "、この港の住民は誰も真実の",
+            "を語ろうとしない。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>行方不明<rt>ゆくえふめい</rt></ruby>になった<ruby>姉<rt>あね</rt></ruby>の<ruby>痕跡<rt>こんせき</rt></ruby>について、この<ruby>港<rt>みなと</rt></ruby>の<ruby>住民<rt>じゅうみん</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>も<ruby>真実<rt>しんじつ</rt></ruby>の<ruby>経緯<rt>けいい</rt></ruby>を<ruby>語<rt>かた</rt></ruby>ろうとしない。",
+          "fullPlain": "行方不明になった姉の痕跡について、この港の住民は誰も真実の経緯を語ろうとしない。",
+          "zh": "關於下落不明的姊姊留下的痕跡，這座港口的居民竟沒有一個人願意說出真實經過。",
+          "ng": "第1拍「痕跡（こんせき）」；第2拍 N3「關於～（について）」；第3拍「來龍去脈經過（けいい）」！",
+          "vocab": {
+            "id": "v_sg1_01_konseki",
+            "word": "痕跡",
+            "reading": "こんせき",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "痕跡、線索殘跡",
+            "conjHint": "讀作 こんせき",
+            "answer": "痕跡",
+            "distractors": [
+              "奇跡",
+              "軌跡",
+              "遺跡"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_01_keii",
+            "word": "経緯",
+            "reading": "けいい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "經過、來龍去脈",
+            "conjHint": "讀作 けいい",
+            "answer": "経緯",
+            "distractors": [
+              "範囲",
+              "周囲",
+              "権威"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_nitsuite",
+            "pattern": "〜について",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "探討主題",
+            "meaning": "關於～（調查、討論對象）",
+            "connection": "名詞＋について",
+            "answer": "について",
+            "distractors": [
+              "にとって",
+              "によって",
+              "に対して"
+            ],
+            "nuance": "推理與民俗怪談調查開場最自然的主題標記！"
+          }
+        },
+        {
+          "speaker": "港の老長老",
+          "role": "敲著魚骨手杖警告外來者的長老",
+          "avatar": "🕯️",
+          "stage": "【第2幕・七日海神禁忌石碑】港口中央立著一座長滿藤壺的黑色石碑。乾瘦老長老攔住セラフィナ，用沙啞的喉音指著碑文上暗紅色的古老戒律！",
+          "segments": [
+            "満月の七日間、海辺の鐘楼へ",
+            "に近づく",
+            "！古神の",
+            "に触れれば二度と戻れんぞ。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>満月<rt>まんげつ</rt></ruby>の<ruby>七日間<rt>なのかかん</rt></ruby>、<ruby>海辺<rt>うみべ</rt></ruby>の<ruby>鐘楼<rt>しょうろう</rt></ruby>へ<ruby>無断<rt>むだん</rt></ruby>に<ruby>近<rt>ちか</rt></ruby>づくべからず！<ruby>古神<rt>こしん</rt></ruby>の<ruby>禁忌<rt>きんき</rt></ruby>に<ruby>触<rt>ふ</rt></ruby>れれば<ruby>二度<rt>にど</rt></ruby>と<ruby>戻<rt>もど</rt></ruby>れんぞ。",
+          "fullPlain": "満月の七日間、海辺の鐘楼へ無断に近づくべからず！古神の禁忌に触れれば二度と戻れんぞ。",
+          "zh": "滿月七日之內，嚴禁擅自靠近海濱鐘樓！膽敢觸犯古神禁忌者，永世不得重返陸地！",
+          "ng": "第1拍「擅自未經允許（むだん）」；第2拍 N1 文言禁令「絕不可～（べからず）」；第3拍「禁忌（きんき）」！",
+          "vocab": {
+            "id": "v_sg1_02_mudan",
+            "word": "無断",
+            "reading": "むだん",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "擅自、未經許可",
+            "conjHint": "無断に＝擅自地",
+            "answer": "無断",
+            "distractors": [
+              "油断",
+              "判断",
+              "遮断"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_02_kinki",
+            "word": "禁忌",
+            "reading": "きんき",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "禁忌、不可觸碰的戒律",
+            "conjHint": "禁忌に触れる＝觸犯禁忌",
+            "answer": "禁忌",
+            "distractors": [
+              "禁止",
+              "厳禁",
+              "解禁"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_bekarazu",
+            "pattern": "〜べからず",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "古老禁令",
+            "meaning": "嚴禁～、絕不可～（石碑告示文體）",
+            "connection": "動詞辞書形＋べからず",
+            "answer": "べからず",
+            "distractors": [
+              "べくもない",
+              "べく",
+              "ではあるまいか"
+            ],
+            "nuance": "古神民俗石碑上刻著「近づくべからず」，詭譎氛圍一秒拉滿！"
+          }
+        },
+        {
+          "speaker": "セラフィナ",
+          "role": "午夜聽見海底鐘聲的少女",
+          "avatar": "🔔",
+          "stage": "【第3幕・來自海底的沉沒青銅鐘聲】午夜零時，旅社窗外濃霧翻湧——竟從漆黑深海底下傳來沉悶悠長的青銅鐘聲，彷彿整座沉沒古城正在潮水下低聲呼喚她的真名！",
+          "segments": [
+            "海底から響く低い",
+            "は、まるで私を",
+            "の底へ誘っている",
+            "。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>海底<rt>かいてい</rt></ruby>から<ruby>響<rt>ひび</rt></ruby>く<ruby>低<rt>ひく</rt></ruby>い<ruby>鐘音<rt>しょうおん</rt></ruby>は、まるで<ruby>私<rt>わたし</rt></ruby>を<ruby>深淵<rt>しんえん</rt></ruby>の<ruby>底<rt>そこ</rt></ruby>へ<ruby>誘<rt>いざな</rt></ruby>っているかのようだ。",
+          "fullPlain": "海底から響く低い鐘音は、まるで私を深淵の底へ誘っているかのようだ。",
+          "zh": "從海底傳來的低沉鐘聲，簡直彷彿正在引誘我走向無底深淵似的。",
+          "ng": "第1拍「鐘聲（しょうおん）」；第2拍「深淵（しんえん）」；第3拍 N2「彷彿～一般（かのようだ）」！",
+          "vocab": {
+            "id": "v_sg1_03_shouon",
+            "word": "鐘音",
+            "reading": "しょうおん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "鐘聲",
+            "conjHint": "讀作 しょうおん",
+            "answer": "鐘音",
+            "distractors": [
+              "騒音",
+              "雑音",
+              "余韻"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_03_shinen",
+            "word": "深淵",
+            "reading": "しんえん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "深淵、深不可測之底",
+            "conjHint": "深淵の底＝深淵之底",
+            "answer": "深淵",
+            "distractors": [
+              "淵源",
+              "辺境",
+              "境界"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_kanoyouda",
+            "pattern": "〜かのようだ",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "虛幻比喻",
+            "meaning": "彷彿～一般（明明不是卻宛如）",
+            "connection": "普通形＋かのようだ",
+            "answer": "かのようだ",
+            "distractors": [
+              "ものだ",
+              "わけだ",
+              "ばかりだ"
+            ],
+            "nuance": "常搭配「まるで」呼應，克蘇魯式幻聽的精準語感！"
+          }
+        },
+        {
+          "speaker": "セラフィナ",
+          "role": "在廢棄燈塔尋獲珊瑚日記的偵探",
+          "avatar": "📓",
+          "stage": "【第4幕・廢棄燈塔裡的珊瑚日記】她冒雨撬開荒廢燈塔的鐵門，在焦黑壁爐暗格找到姊姊藏起來的防水日記——原來這座港口每逢百年就會秘密獻祭一名「海神花嫁」！",
+          "segments": [
+            "姉の残した日記",
+            "、この港の繁栄は百年に一度の",
+            "という残酷な",
+            "で保たれているらしい。"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>姉<rt>あね</rt></ruby>の<ruby>残<rt>のこ</rt></ruby>した<ruby>日記<rt>にっき</rt></ruby>によると、この<ruby>港<rt>みなと</rt></ruby>の<ruby>繁栄<rt>はんえい</rt></ruby>は<ruby>百年<rt>ひゃくねん</rt></ruby>に<ruby>一度<rt>いちど</rt></ruby>の<ruby>生贄<rt>いけにえ</rt></ruby>という<ruby>残酷<rt>ざんこく</rt></ruby>な<ruby>風習<rt>ふうしゅう</rt></ruby>で<ruby>保<rt>たも</rt></ruby>たれているらしい。",
+          "fullPlain": "姉の残した日記によると、この港の繁栄は百年に一度の生贄という残酷な風習で保たれているらしい。",
+          "zh": "根據姊姊留下的日記，這座港口的繁榮似乎是靠每百年一次活人獻祭的殘酷習俗維繫的。",
+          "ng": "第1拍 N3 情報來源「根據～（によると）」；第2拍「活祭犧牲品（いけにえ）」；第3拍「習俗風習（ふうしゅう）」！",
+          "vocab": {
+            "id": "v_sg1_04_ikenie",
+            "word": "生贄",
+            "reading": "いけにえ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "活祭品、犧牲品",
+            "conjHint": "讀作 いけにえ",
+            "answer": "生贄",
+            "distractors": [
+              "捧げ物",
+              "贈り物",
+              "忘れ物"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_04_fuushuu",
+            "word": "風習",
+            "reading": "ふうしゅう",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "風俗、古老習俗",
+            "conjHint": "殘酷な風習＝殘酷陋習",
+            "answer": "風習",
+            "distractors": [
+              "習慣",
+              "慣習",
+              "復習"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_ni_yoru_to",
+            "pattern": "〜によると／〜によれば",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "情報來源",
+            "meaning": "根據～（消息／文獻來源）",
+            "connection": "名詞＋によると＋〜らしい／そうだ",
+            "answer": "によると",
+            "distractors": [
+              "にとって",
+              "について",
+              "に対して"
+            ],
+            "nuance": "前後呼應「〜によると……〜らしい」，標準傳聞句型結構！"
+          }
+        },
+        {
+          "speaker": "セラフィナ",
+          "role": "察覺港鎮居民異狀的少女",
+          "avatar": "👁️",
+          "stage": "【第5幕・街頭居民詭異的魚鱗微笑】走回石板街時，她驚覺路邊魚販與旅社老闆頸側都泛著青白鱗光，望著她的眼神宛如看著待宰白羊，呼吸也顯得有些發緊！",
+          "segments": [
+            "街の住民たちの",
+            "が不気味すぎて、恐怖で",
+            "が少し乱れ",
+            "になっている。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>街<rt>まち</rt></ruby>の<ruby>住民<rt>じゅうみん</rt></ruby>たちの<ruby>視線<rt>しせん</rt></ruby>が<ruby>不気味<rt>ぶきみ</rt></ruby>すぎて、<ruby>恐怖<rt>きょうふ</rt></ruby>で<ruby>呼吸<rt>こきゅう</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>乱<rt>みだ</rt></ruby>れぎみになっている。",
+          "fullPlain": "街の住民たちの視線が不気味すぎて、恐怖で呼吸が少し乱れぎみになっている。",
+          "zh": "街上居民們的視線實在詭異得令人發毛，我因為恐懼連呼吸都有點凌亂起來了。",
+          "ng": "第1拍「視線（しせん）」；第2拍「呼吸（こきゅう）」；第3拍 N3 輕微徵兆「有點～傾向（ぎみ）」！",
+          "vocab": {
+            "id": "v_sg1_05_shisen",
+            "word": "視線",
+            "reading": "しせん",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "視線、目光",
+            "conjHint": "讀作 しせん",
+            "answer": "視線",
+            "distractors": [
+              "目線",
+              "直線",
+              "曲線"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_05_kokyuu",
+            "word": "呼吸",
+            "reading": "こきゅう",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "呼吸",
+            "conjHint": "呼吸が乱れる＝呼吸急促凌亂",
+            "answer": "呼吸",
+            "distractors": [
+              "吸収",
+              "吸入",
+              "呼応"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_gimi",
+            "pattern": "Vます幹／名詞＋ぎみ",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "輕微徵兆",
+            "meaning": "有點～的感覺／稍微～",
+            "connection": "動詞ます幹＋ぎみ",
+            "answer": "ぎみ",
+            "distractors": [
+              "がち",
+              "っぽい",
+              "だらけ"
+            ],
+            "nuance": "「風邪ぎみ」「疲れぎみ」「乱れぎみ」，細膩刻畫恐懼漸生的生理徵兆！"
+          }
+        },
+        {
+          "speaker": "レイヴァン",
+          "role": "提著幽藍煤油燈的蒼白守燈人",
+          "avatar": "🏮",
+          "stage": "【第6幕・白髮守燈人的急切警告】窄巷霧中忽然伸出一隻冰涼修長的手拉住她！那名有著銀白長髮與深藍眼眸的神秘守燈人壓低聲音，要她趁夜霧尚未封港前立刻逃命！",
+          "segments": [
+            "今夜の",
+            "が完全に満ちない",
+            "、この呪われた港から",
+            "して逃げるんだ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>今夜<rt>こんや</rt></ruby>の<ruby>潮汐<rt>ちょうせき</rt></ruby>が<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>満<rt>み</rt></ruby>ちないうちに、この<ruby>呪<rt>のろ</rt></ruby>われた<ruby>港<rt>みなと</rt></ruby>から<ruby>脱出<rt>だっしゅつ</rt></ruby>して<ruby>逃<rt>に</rt></ruby>げるんだ！",
+          "fullPlain": "今夜の潮汐が完全に満ちないうちに、この呪われた港から脱出して逃げるんだ！",
+          "zh": "趁今晚的潮汐還沒完全漲滿之前，快從這座受詛咒的海港逃出去！",
+          "ng": "第1拍「潮汐（ちょうせき）」；第2拍 N3「趁著還沒～前（うちに）」；第3拍「逃脫脫出（だっしゅつ）」！",
+          "vocab": {
+            "id": "v_sg1_06_chouseki",
+            "word": "潮汐",
+            "reading": "ちょうせき",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "潮汐、漲退潮",
+            "conjHint": "讀作 ちょうせき",
+            "answer": "潮汐",
+            "distractors": [
+              "潮流",
+              "満潮",
+              "干潮"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_06_dasshutsu",
+            "word": "脱出",
+            "reading": "だっしゅつ",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "逃脫、脫困",
+            "conjHint": "讀作 だっしゅつ",
+            "answer": "脱出",
+            "distractors": [
+              "救出",
+              "進出",
+              "提出"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_uchini",
+            "pattern": "〜ないうちに",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "趁早時限",
+            "meaning": "趁著還沒～之前",
+            "connection": "動詞ない形＋うちに",
+            "answer": "うちに",
+            "distractors": [
+              "たびに",
+              "ついでに",
+              "かわりに"
+            ],
+            "nuance": "鬼魅海港的倒數壓迫感，趁漲潮封港前快逃！"
+          }
+        },
+        {
+          "speaker": "セラフィナ",
+          "role": "被血紅礁石困住的孤勇少女",
+          "avatar": "🌊",
+          "stage": "【第7幕・血紅暗礁封死航道】她衝向碼頭想偷開小艇，卻見港灣出口竟憑空升起一圈猩紅珊瑚暗礁！滔天黑浪拍岸，海港徹底成為與世隔絕的密室！",
+          "segments": [
+            "紅い珊瑚礁が",
+            "を塞いでしまい、船を出して逃げ",
+            "——もう",
+            "を決めるしかない！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>紅<rt>あか</rt></ruby>い<ruby>珊瑚礁<rt>さんごしょう</rt></ruby>が<ruby>航路<rt>こうろ</rt></ruby>を<ruby>塞<rt>ふさ</rt></ruby>いでしまい、<ruby>船<rt>ふね</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<ruby>逃<rt>に</rt></ruby>げようにも<ruby>逃<rt>に</rt></ruby>げられない——もう<ruby>覚悟<rt>かくご</rt></ruby>を<ruby>決<rt>き</rt></ruby>めるしかない！",
+          "fullPlain": "紅い珊瑚礁が航路を塞いでしまい、船を出して逃げようにも逃げられない——もう覚悟を決めるしかない！",
+          "zh": "血紅珊瑚礁徹底封死了航道，想開船逃跑也根本無處可逃——現在只能下定決心了！",
+          "ng": "第1拍「航道航路（こうろ）」；第2拍 N1 無計可施「想逃也逃不了（ようにも逃げられない）」；第3拍「覺悟決心（かくご）」！",
+          "vocab": {
+            "id": "v_sg1_07_kouro",
+            "word": "航路",
+            "reading": "こうろ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "航道、航海路線",
+            "conjHint": "航路を塞ぐ＝封死航道",
+            "answer": "航路",
+            "distractors": [
+              "進路",
+              "通路",
+              "迷路"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_07_kakugo",
+            "word": "覚悟",
+            "reading": "かくご",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "覺悟、心理準備",
+            "conjHint": "覚悟を決める＝下定決心",
+            "answer": "覚悟",
+            "distractors": [
+              "感覚",
+              "錯覚",
+              "自覚"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_you_ni_mo_nai",
+            "pattern": "V意向形＋にも＋V可能否定",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "無計可施",
+            "meaning": "就算想～也根本沒辦法～",
+            "connection": "逃げようにも逃げられない",
+            "answer": "ようにも逃げられない",
+            "distractors": [
+              "ようものなら",
+              "たところで",
+              "ざるを得ない"
+            ],
+            "nuance": "海港成為孤島密室、走投無路的極致絕望感！"
+          }
+        },
+        {
+          "speaker": "セラフィナ",
+          "role": "夜探禁忌海神祠的少女",
+          "avatar": "⛩️",
+          "stage": "【第8幕・闖入海蝕洞古神祠】既然無路可退，她決定直搗黃龍！趁著鎮民舉行祭海遊行，她隻身潛入礁岩下的海蝕洞神祠，翻開供桌上那本以海獸皮裝訂的花嫁名簿。",
+          "segments": [
+            "長老の厳しい",
+            "",
+            "、姉を救うために私は禁断の",
+            "へ足を踏み入れた。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>長老<rt>ちょうろう</rt></ruby>の<ruby>厳<rt>きび</rt></ruby>しい<ruby>警告<rt>けいこく</rt></ruby>にもかかわらず、<ruby>姉<rt>あね</rt></ruby>を<ruby>救<rt>すく</rt></ruby>うために<ruby>私<rt>わたし</rt></ruby>は<ruby>禁断<rt>きんだん</rt></ruby>の<ruby>祭壇<rt>さいだん</rt></ruby>へ<ruby>足<rt>あし</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>み<ruby>入<rt>い</rt></ruby>れた。",
+          "fullPlain": "長老の厳しい警告にもかかわらず、姉を救うために私は禁断の祭壇へ足を踏み入れた。",
+          "zh": "儘管長老發出嚴厲警告，為了拯救姊姊，我依然毅然踏入了禁忌祭壇。",
+          "ng": "第1拍「警告（けいこく）」；第2拍 N2 強烈逆接「儘管～卻依然（にもかかわらず）」；第3拍「祭壇（さいだん）」！",
+          "vocab": {
+            "id": "v_sg1_08_keikoku",
+            "word": "警告",
+            "reading": "けいこく",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "警告、告誡",
+            "conjHint": "讀作 けいこく",
+            "answer": "警告",
+            "distractors": [
+              "報告",
+              "広告",
+              "予告"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_08_saidan",
+            "word": "祭壇",
+            "reading": "さいだん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "祭壇、神壇",
+            "conjHint": "禁断の祭壇＝禁忌祭壇",
+            "answer": "祭壇",
+            "distractors": [
+              "講壇",
+              "教壇",
+              "花壇"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_nimokakawarazu",
+            "pattern": "〜にもかかわらず",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "強烈逆接",
+            "meaning": "儘管～卻還是～",
+            "connection": "名詞／普通形＋にもかかわらず",
+            "answer": "にもかかわらず",
+            "distractors": [
+              "にかかわらず",
+              "にわたって",
+              "に際して"
+            ],
+            "nuance": "注意與「にかかわらず（不論）」只有一字「も」之差，JLPT 經典陷阱題！"
+          }
+        },
+        {
+          "speaker": "セラフィナ",
+          "role": "驚見百年珊瑚碑刻著自己名字的少女",
+          "avatar": "😱",
+          "stage": "【第9幕・百年珊瑚碑上的雙生名字】燭火搖曳，她翻開名簿赫然倒抽一口冷氣——百年前失蹤的初代海神新娘肖像竟與自己長得一模一樣，而「替身花嫁」欄上寫著她與姊姊的雙生姓名！",
+          "segments": [
+            "百年前の",
+            "に姉と私の名が刻まれているなんて、この港には恐ろしい",
+            "が隠されている",
+            "！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>百年前<rt>ひゃくねんまえ</rt></ruby>の<ruby>石碑<rt>せきひ</rt></ruby>に<ruby>姉<rt>あね</rt></ruby>と<ruby>私<rt>わたし</rt></ruby>の<ruby>名<rt>な</rt></ruby>が<ruby>刻<rt>きざ</rt></ruby>まれているなんて、この<ruby>港<rt>みなと</rt></ruby>には<ruby>恐<rt>おそ</rt></ruby>ろしい<ruby>秘密<rt>ひみつ</rt></ruby>が<ruby>隠<rt>かく</rt></ruby>されているに<ruby>違<rt>ちが</rt></ruby>いない！",
+          "fullPlain": "百年前の石碑に姉と私の名が刻まれているなんて、この港には恐ろしい秘密が隠されているに違いない！",
+          "zh": "百年前的石碑上竟然刻著姊姊與我的名字，這座海港必定隱藏著駭人聽聞的秘密！",
+          "ng": "第1拍「石碑（せきひ）」；第2拍「秘密（ひみつ）」；第3拍 N3 高度確信「必定是～（に違いない）」！",
+          "vocab": {
+            "id": "v_sg1_09_sekihi",
+            "word": "石碑",
+            "reading": "せきひ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "石碑、古碑",
+            "conjHint": "讀作 せきひ",
+            "answer": "石碑",
+            "distractors": [
+              "墓碑",
+              "記念碑",
+              "石像"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_09_himitsu",
+            "word": "秘密",
+            "reading": "ひみつ",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "秘密",
+            "conjHint": "秘密が隠されている＝藏著秘密",
+            "answer": "秘密",
+            "distractors": [
+              "機密",
+              "親密",
+              "厳密"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_ni_chigainai",
+            "pattern": "〜に違いない",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "確信推斷",
+            "meaning": "必定是～、肯定是～",
+            "connection": "普通形＋に違いない",
+            "answer": "に違いない",
+            "distractors": [
+              "とは限らない",
+              "わけではない",
+              "わけがない"
+            ],
+            "nuance": "推開百年輪迴宿命大門的震撼斷言！"
+          }
+        },
+        {
+          "speaker": "セラフィナ",
+          "role": "遭舉火把港民團團包圍的少女",
+          "avatar": "🔥",
+          "stage": "【第10幕・火把包圍！詭異的海神花嫁合唱】石碑才剛觸碰，洞口驟然亮起數十支藍焰火把！港民戴著白珊瑚面具步步逼近，伴隨著低沉的潮水詠唱聲，整座港鎮陷入瘋狂祭典！",
+          "segments": [
+            "最初の低い",
+            "",
+            "、港中の住民が白い仮面をかぶって異様な",
+            "を始めた！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>最初<rt>さいしょ</rt></ruby>の<ruby>低<rt>ひく</rt></ruby>い<ruby>詠唱<rt>えいしょう</rt></ruby>を<ruby>皮切<rt>かわき</rt></ruby>りに、<ruby>港中<rt>みなとじゅう</rt></ruby>の<ruby>住民<rt>じゅうみん</rt></ruby>が<ruby>白<rt>しろ</rt></ruby>い<ruby>仮面<rt>かめん</rt></ruby>をかぶって<ruby>異様<rt>いよう</rt></ruby>な<ruby>行進<rt>こうしん</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めた！",
+          "fullPlain": "最初の低い詠唱を皮切りに、港中の住民が白い仮面をかぶって異様な行進を始めた！",
+          "zh": "以最初那道低沉詠唱為開端，全港居民戴上白面具展開了一場詭異駭人的祭典遊行！",
+          "ng": "第1拍「詠唱（えいしょう）」；第2拍 N1 連鎖引爆「以～為開端（を皮切りに）」；第3拍「行進遊行（こうしん）」！",
+          "vocab": {
+            "id": "v_sg1_10_eishou",
+            "word": "詠唱",
+            "reading": "えいしょう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "詠唱、吟唱咒歌",
+            "conjHint": "讀作 えいしょう",
+            "answer": "詠唱",
+            "distractors": [
+              "合唱",
+              "斉唱",
+              "暗唱"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_10_koushin",
+            "word": "行進",
+            "reading": "こうしん",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "遊行、列隊行進",
+            "conjHint": "異様な行進＝詭異遊行",
+            "answer": "行進",
+            "distractors": [
+              "前進",
+              "促進",
+              "推進"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_wo_kawakiri_ni",
+            "pattern": "〜を皮切りに（して）",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "連鎖開端",
+            "meaning": "以～為開端（後續接連爆發）",
+            "connection": "名詞＋を皮切りに",
+            "answer": "を皮切りに",
+            "distractors": [
+              "をよそに",
+              "を口実に",
+              "をものともせず"
+            ],
+            "nuance": "一聲低吟引爆全港白面具狂熱遊行的驚悚連鎖！"
+          }
+        },
+        {
+          "speaker": "レイヴァン",
+          "role": "揮碎藍燈救走她的神秘守燈人",
+          "avatar": "💠",
+          "stage": "【第11幕・墜入潮汐秘道！冰冷掌心的守護】千鈞一髮之際，レイヴァン從暗礁躍下擊碎引火藍燈，在港民撲上前的剎那一把將她攬入懷中，縱身躍進秘密暗河潮洞！",
+          "segments": [
+            "青いランタンが砕け散る",
+            "、彼は私の手を引いて",
+            "の奥にある秘密の",
+            "へ飛び込んだ！"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>青<rt>あお</rt></ruby>いランタンが<ruby>砕<rt>くだ</rt></ruby>け<ruby>散<rt>ち</rt></ruby>るなり、<ruby>彼<rt>かれ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<ruby>手<rt>て</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>いて<ruby>暗闇<rt>くらやみ</rt></ruby>の<ruby>奥<rt>おく</rt></ruby>にある<ruby>秘密<rt>ひみつ</rt></ruby>の<ruby>洞窟<rt>どうくつ</rt></ruby>へ<ruby>飛<rt>と</rt></ruby>び<ruby>込<rt>こ</rt></ruby>んだ！",
+          "fullPlain": "青いランタンが砕け散るなり、彼は私の手を引いて暗闇の奥にある秘密の洞窟へ飛び込んだ！",
+          "zh": "藍色油燈剛一應聲碎裂，他便立刻牽起我的手，縱身躍入黑暗深處的秘密海蝕洞！",
+          "ng": "第1拍 N1 緊接突發「剛一～就立刻（なり）」；第2拍「黑暗（くらやみ）」；第3拍「洞窟（どうくつ）」！",
+          "vocab": {
+            "id": "v_sg1_11_kurayami",
+            "word": "暗闇",
+            "reading": "くらやみ",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "黑暗、漆黑之中",
+            "conjHint": "讀作 くらやみ",
+            "answer": "暗闇",
+            "distractors": [
+              "夕闇",
+              "薄暗",
+              "深闇"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_11_doukutsu",
+            "word": "洞窟",
+            "reading": "どうくつ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "洞窟、岩洞",
+            "conjHint": "讀作 どうくつ",
+            "answer": "洞窟",
+            "distractors": [
+              "発掘",
+              "採掘",
+              "窮屈"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_nari_to",
+            "pattern": "V辞書形＋なり",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "瞬間緊接",
+            "meaning": "剛一～就緊接著（出人意料的動作）",
+            "connection": "動詞辞書形＋なり",
+            "answer": "なり",
+            "distractors": [
+              "だに",
+              "すら",
+              "そばから"
+            ],
+            "nuance": "燈滅瞬間牽手跳進海底秘洞，心跳爆表的浪漫逃亡！"
+          }
+        },
+        {
+          "speaker": "レイヴァン",
+          "role": "指著深海壁畫揭開百年謊言的守燈人",
+          "avatar": "🏛️",
+          "stage": "【第12幕・海底古壁畫的顛覆真相】水下星藻映照出宏偉古壁畫——原來海神從來不曾索要活人祭品！是百年前貪婪的港主以鎖鏈囚禁守護海神，並捏造獻祭神話來牟取珍珠暴利！",
+          "segments": [
+            "古来より語り継がれた",
+            "がすべて真実",
+            "。鎖に繋がれ、利用されてきた",
+            "は古神のほうだ。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>古来<rt>こらい</rt></ruby>より<ruby>語<rt>かた</rt></ruby>り<ruby>継<rt>つ</rt></ruby>がれた<ruby>伝承<rt>でんしょう</rt></ruby>がすべて<ruby>真実<rt>しんじつ</rt></ruby>とは<ruby>限<rt>かぎ</rt></ruby>らない。<ruby>鎖<rt>くさり</rt></ruby>に<ruby>繋<rt>つな</rt></ruby>がれ、<ruby>利用<rt>りよう</rt></ruby>されてきた<ruby>被害者<rt>ひがいしゃ</rt></ruby>は<ruby>古神<rt>こしん</rt></ruby>のほうだ。",
+          "fullPlain": "古来より語り継がれた伝承がすべて真実とは限らない。鎖に繋がれ、利用されてきた被害者は古神のほうだ。",
+          "zh": "自古流傳下來的傳說未必全都是真相。被鐵鎖束縛、長年遭人利用的受害者，其實才是古神那一方。",
+          "ng": "第1拍「古老傳承（でんしょう）」；第2拍 N3 部分否定「未必～（とは限らない）」；第3拍「受害者（ひがいしゃ）」！",
+          "vocab": {
+            "id": "v_sg1_12_denshou",
+            "word": "伝承",
+            "reading": "でんしょう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "古老傳說、世代傳承",
+            "conjHint": "讀作 でんしょう",
+            "answer": "伝承",
+            "distractors": [
+              "継承",
+              "了承",
+              "保証"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_12_higaisha",
+            "word": "被害者",
+            "reading": "ひがいしゃ",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "受害者",
+            "conjHint": "讀作 ひがいしゃ",
+            "answer": "被害者",
+            "distractors": [
+              "加害者",
+              "容疑者",
+              "関係者"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_to_wa_kagiranai",
+            "pattern": "〜とは限らない",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "打破迷思",
+            "meaning": "未必～、不一定～",
+            "connection": "普通形＋とは限らない",
+            "answer": "とは限らない",
+            "distractors": [
+              "に違いない",
+              "わけがない",
+              "どころではない"
+            ],
+            "nuance": "反轉整個民俗怪談世界觀的核心揭秘！"
+          }
+        },
+        {
+          "speaker": "レイヴァン",
+          "role": "承載海神碎魂、暗中護佑新娘百年的男人",
+          "avatar": "🌊",
+          "stage": "【第13幕・海神化身的深情自白】銀髮男人撫過洞壁上的沉眠晶殼——姊姊正安詳沉睡在保護結界裡！他低聲坦白，自己便是古神殘留的人形化身，百年來一直在暗中偷藏所有被推下海的新娘。",
+          "segments": [
+            "無垢な少女たちを",
+            "の闇に沈めることなど、俺には承諾し",
+            "。姉上もずっとこの",
+            "で護っていたのだ。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>無垢<rt>むく</rt></ruby>な<ruby>少女<rt>しょうじょ</rt></ruby>たちを<ruby>絶望<rt>ぜつぼう</rt></ruby>の<ruby>闇<rt>やみ</rt></ruby>に<ruby>沈<rt>しず</rt></ruby>めることなど、<ruby>俺<rt>おれ</rt></ruby>には<ruby>承諾<rt>しょうだく</rt></ruby>しかねる。<ruby>姉上<rt>あねうえ</rt></ruby>もずっとこの<ruby>聖域<rt>せいいき</rt></ruby>で<ruby>護<rt>まも</rt></ruby>っていたのだ。",
+          "fullPlain": "無垢な少女たちを絶望の闇に沈めることなど、俺には承諾しかねる。姉上もずっとこの聖域で護っていたのだ。",
+          "zh": "將無辜少女沉入絕望深海這種事，我無論如何都難以答應。妳姊姊也一直被我妥善護在這座聖域裡。",
+          "ng": "第1拍「絕望（ぜつぼう）」；第2拍 N2 委婉堅決拒絕「難以做到～（かねる）」；第3拍「聖域（せいいき）」！",
+          "vocab": {
+            "id": "v_sg1_13_zetsubou",
+            "word": "絶望",
+            "reading": "ぜつぼう",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "絕望",
+            "conjHint": "讀作 ぜつぼう",
+            "answer": "絶望",
+            "distractors": [
+              "希望",
+              "野望",
+              "渇望"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_13_seiiki",
+            "word": "聖域",
+            "reading": "せいいき",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "聖域、神聖庇護所",
+            "conjHint": "讀作 せいいき",
+            "answer": "聖域",
+            "distractors": [
+              "海域",
+              "領域",
+              "区域"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_kaneru",
+            "pattern": "Vます幹＋かねる",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "委婉拒絶",
+            "meaning": "難以做到～、礙於良心無法答應",
+            "connection": "動詞ます幹＋かねる",
+            "answer": "かねる",
+            "distractors": [
+              "かねない",
+              "がたい",
+              "ざるを得ない"
+            ],
+            "nuance": "「承諾しかねる（恕難從命／無法答應）」對比「かねない（恐怕會）」！"
+          }
+        },
+        {
+          "speaker": "貪欲な港主",
+          "role": "持黑鹽魚叉闖入秘洞的幕後黑手",
+          "avatar": "🔱",
+          "stage": "【第14幕・港主逼宮！黑鹽鎖鏈的威脅】暗河洞口炸裂！真正操控祭典百年的貪婪港主帶著武裝獵手闖入，舉起專剋海神的黑鹽魚叉獰笑威脅！",
+          "segments": [
+            "百年続いた我が一族の",
+            "を邪魔し",
+            "、姉妹もろとも",
+            "の底へ沈めてくれるわ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>百年<rt>ひゃくねん</rt></ruby><ruby>続<rt>つづ</rt></ruby>いた<ruby>我<rt>わ</rt></ruby>が<ruby>一族<rt>いちぞく</rt></ruby>の<ruby>利権<rt>りけん</rt></ruby>を<ruby>邪魔<rt>じゃま</rt></ruby>しようものなら、<ruby>姉妹<rt>しまい</rt></ruby>もろとも<ruby>海溝<rt>かいこう</rt></ruby>の<ruby>底<rt>そこ</rt></ruby>へ<ruby>沈<rt>しず</rt></ruby>めてくれるわ！",
+          "fullPlain": "百年続いた我が一族の利権を邪魔しようものなら、姉妹もろとも海溝の底へ沈めてくれるわ！",
+          "zh": "萬一妳膽敢妨礙我家族延續百年的暴利特權，我就把妳們姊妹倆一併沉進海溝深底！",
+          "ng": "第1拍「特權利益（りけん）」；第2拍 N1 嚴厲威嚇「萬一膽敢～的話（ようものなら）」；第3拍「海溝（かいこう）」！",
+          "vocab": {
+            "id": "v_sg1_14_riken",
+            "word": "利権",
+            "reading": "りけん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "特權利益、壟斷利權",
+            "conjHint": "讀作 りけん",
+            "answer": "利権",
+            "distractors": [
+              "人権",
+              "主権",
+              "覇権"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_14_kaikou",
+            "word": "海溝",
+            "reading": "かいこう",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "深海海溝",
+            "conjHint": "海溝の底＝深海溝底",
+            "answer": "海溝",
+            "distractors": [
+              "海峡",
+              "海岸",
+              "海流"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_you_mono_nara",
+            "pattern": "V意向形＋ものなら",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "極端後果",
+            "meaning": "萬一膽敢～的話（必遭慘烈下場）",
+            "connection": "動詞意向形＋ものなら",
+            "answer": "ようものなら",
+            "distractors": [
+              "ようにもない",
+              "たところで",
+              "とあれば"
+            ],
+            "nuance": "反派撕下神聖面具、露出赤裸貪婪本性的 N1 霸氣威脅！"
+          }
+        },
+        {
+          "speaker": "セラフィナ",
+          "role": "目睹沉沒鐘樓破海而出的少女",
+          "avatar": "⛪",
+          "stage": "【第15幕・第七夜滿月！海底鐘樓震撼升起】第七夜子時血月當空！隨著港主啟動黑祭壇，沉沒海底百年的巨大石造鐘樓竟轟然破浪升起，無數古老星光鎖鏈在半空劇烈震鳴！",
+          "segments": [
+            "海底の鐘楼が",
+            "した",
+            "、巨大な",
+            "が港の空全体を覆い尽くした！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>海底<rt>かいてい</rt></ruby>の<ruby>鐘楼<rt>しょうろう</rt></ruby>が<ruby>浮上<rt>ふじょう</rt></ruby>したばかりか、<ruby>巨大<rt>きょだい</rt></ruby>な<ruby>渦潮<rt>うずしお</rt></ruby>が<ruby>港<rt>みなと</rt></ruby>の<ruby>空<rt>そら</rt></ruby><ruby>全体<rt>ぜんたい</rt></ruby>を<ruby>覆<rt>おお</rt></ruby>い<ruby>尽<rt>つ</rt></ruby>くした！",
+          "fullPlain": "海底の鐘楼が浮上したばかりか、巨大な渦潮が港の空全体を覆い尽くした！",
+          "zh": "不僅海底鐘樓震撼浮出海面，巨大的深海漩渦甚至覆蓋了整片海港夜空！",
+          "ng": "第1拍「浮上水面（ふじょう）」；第2拍 N2 遞進驚愕「不僅～甚至還（ばかりか）」；第3拍「漩渦海潮（うずしお）」！",
+          "vocab": {
+            "id": "v_sg1_15_fujou",
+            "word": "浮上",
+            "reading": "ふじょう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "浮上、浮出水面",
+            "conjHint": "讀作 ふじょう",
+            "answer": "浮上",
+            "distractors": [
+              "上昇",
+              "炎上",
+              "向上"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_15_uzushio",
+            "word": "渦潮",
+            "reading": "うずしお",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "海面漩渦、急流旋渦",
+            "conjHint": "讀作 うずしお",
+            "answer": "渦潮",
+            "distractors": [
+              "満潮",
+              "干潮",
+              "黒潮"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_bakari_ka",
+            "pattern": "〜ばかりか",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "遞進驚嘆",
+            "meaning": "不僅～甚至還～",
+            "connection": "普通形＋ばかりか",
+            "answer": "ばかりか",
+            "distractors": [
+              "ばかりに",
+              "だけに",
+              "だけあって"
+            ],
+            "nuance": "克蘇魯奇觀層層升級的 N2 必考遞進句型！"
+          }
+        },
+        {
+          "speaker": "姉・クララ",
+          "role": "自珊瑚晶殼甦醒的雙胞胎姊姊",
+          "avatar": "💎",
+          "stage": "【第16幕・雙生共鳴！擊碎偽祭壇的號角】セラフィナ的呼喚喚醒了晶殼中的姊姊クララ！姊妹兩人十指緊扣，齊聲舉起初代海神新娘遺留的銀珊瑚短杖，誓要徹底斬斷百年鎖鏈！",
+          "segments": [
+            "どんな",
+            "が待ち受けていようと、二人で力を合わせてこの呪われた",
+            "を破壊し",
+            "てみせるわ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "どんな<ruby>試練<rt>しれん</rt></ruby>が<ruby>待<rt>ま</rt></ruby>ち<ruby>受<rt>う</rt></ruby>けていようと、<ruby>二人<rt>ふたり</rt></ruby>で<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせてこの<ruby>呪<rt>のろ</rt></ruby>われた<ruby>鎖<rt>くさり</rt></ruby>を<ruby>破壊<rt>はかい</rt></ruby>し<ruby>抜<rt>ぬ</rt></ruby>いてみせるわ！",
+          "fullPlain": "どんな試練が待ち受けていようと、二人で力を合わせてこの呪われた鎖を破壊し抜いてみせるわ！",
+          "zh": "不管前方等待著怎樣的試煉，我們姊妹倆合力一定要將這道受詛咒的鎖鏈徹底粉碎！",
+          "ng": "第1拍「試煉考驗（しれん）」；第2拍「鎖鏈（くさり）」；第3拍 N3 複合動詞「堅持徹底做完（抜い）」！",
+          "vocab": {
+            "id": "v_sg1_16_shiren",
+            "word": "試練",
+            "reading": "しれん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "試煉、嚴峻考驗",
+            "conjHint": "讀作 しれん",
+            "answer": "試練",
+            "distractors": [
+              "訓練",
+              "鍛錬",
+              "洗練"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_16_kusari",
+            "word": "鎖",
+            "reading": "くさり",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "鎖鏈、枷鎖",
+            "conjHint": "讀作 くさり",
+            "answer": "鎖",
+            "distractors": [
+              "錨",
+              "鍵",
+              "網"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_nuku",
+            "pattern": "Vます幹＋抜く（ぬく）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "貫徹到底",
+            "meaning": "堅持到底完成～、徹底～",
+            "connection": "動詞ます幹＋抜く（て形：抜いて）",
+            "answer": "抜い",
+            "distractors": [
+              "かけ",
+              "きれ",
+              "だし"
+            ],
+            "nuance": "「破壊し抜く」「守り抜く」熱血雙女主聯手反攻的最高燃點！"
+          }
+        },
+        {
+          "speaker": "レイヴァン",
+          "role": "重獲古神真身神力的深海守護者",
+          "avatar": "⚡",
+          "stage": "【第17幕・束縛海神百年的黑鐵錨崩裂】銀光刺穿偽祭壇，囚禁古神百年的黑鐵錨轟然斷裂！レイヴァン周身綻放滄藍神輝，怒視試圖逃跑的貪婪港主！",
+          "segments": [
+            "罪なき少女たちの",
+            "を踏み躙り、百年間も",
+            "を重ねたお前の罪は到底許し",
+            "！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>罪<rt>つみ</rt></ruby>なき<ruby>少女<rt>しょうじょ</rt></ruby>たちの<ruby>尊厳<rt>そんげん</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>み<ruby>躙<rt>にじ</rt></ruby>り、<ruby>百年間<rt>ひゃくねんかん</rt></ruby>も<ruby>欺瞞<rt>ぎまん</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねたお<ruby>前<rt>まえ</rt></ruby>の<ruby>罪<rt>つみ</rt></ruby>は<ruby>到底<rt>とうてい</rt></ruby><ruby>許<rt>ゆる</rt></ruby>しがたい！",
+          "fullPlain": "罪なき少女たちの尊厳を踏み躙り、百年間も欺瞞を重ねたお前の罪は到底許しがたい！",
+          "zh": "踐踏無辜少女的尊嚴、長達百年反覆行騙的你，所犯下的罪孽實在令人難以寬恕！",
+          "ng": "第1拍「尊嚴（そんげん）」；第2拍「欺瞞騙局（ぎまん）」；第3拍 N2 情感上極難接受「難以～（がたい）」！",
+          "vocab": {
+            "id": "v_sg1_17_songen",
+            "word": "尊厳",
+            "reading": "そんげん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "尊嚴",
+            "conjHint": "尊厳を踏み躙る＝踐踏尊嚴",
+            "answer": "尊厳",
+            "distractors": [
+              "威厳",
+              "荘厳",
+              "厳粛"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_17_giman",
+            "word": "欺瞞",
+            "reading": "ぎまん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "欺瞞、偽善騙局",
+            "conjHint": "讀作 ぎまん",
+            "answer": "欺瞞",
+            "distractors": [
+              "傲慢",
+              "怠慢",
+              "自慢"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_gatai",
+            "pattern": "Vます幹＋がたい",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "心理極難",
+            "meaning": "難以～（從情感／道義上無法接受）",
+            "connection": "許し／信じ／忘れ＋がたい",
+            "answer": "がたい",
+            "distractors": [
+              "かねる",
+              "かねない",
+              "づらい"
+            ],
+            "nuance": "「許しがたい（難以原諒）」「信じがたい（難以置信）」N2 頂級慣用搭配！"
+          }
+        },
+        {
+          "speaker": "セラフィナ",
+          "role": "與深海古神締結和平新約的少女",
+          "avatar": "🌙",
+          "stage": "【第18幕・驚濤化作星海！古神的溫柔回應】眾人原本以為脫困的古神將掀起海嘯吞沒港鎮——然而出乎所有人預料，レイヴァン只是輕輕撫平狂浪，將港主交由人類律法審判！",
+          "segments": [
+            "港が呑み込まれるという人々の",
+            "",
+            "、古神は荒れ狂う大波を静め、美しい",
+            "を海面に広げてくださった。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>港<rt>みなと</rt></ruby>が<ruby>呑<rt>の</rt></ruby>み<ruby>込<rt>こ</rt></ruby>まれるという<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>予想<rt>よそう</rt></ruby>に<ruby>反<rt>はん</rt></ruby>して、<ruby>古神<rt>こしん</rt></ruby>は<ruby>荒<rt>あ</rt></ruby>れ<ruby>狂<rt>くる</rt></ruby>う<ruby>大波<rt>おおなみ</rt></ruby>を<ruby>静<rt>しず</rt></ruby>め、<ruby>美<rt>うつく</rt></ruby>しい<ruby>星屑<rt>ほしくず</rt></ruby>を<ruby>海面<rt>かいめん</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>げてくださった。",
+          "fullPlain": "港が呑み込まれるという人々の予想に反して、古神は荒れ狂う大波を静め、美しい星屑を海面に広げてくださった。",
+          "zh": "出乎眾人以為海港將遭吞沒的預料，古神反而撫平了狂怒巨浪，在海面上鋪開一片璀璨星塵。",
+          "ng": "第1拍「預料預測（よそう）」；第2拍 N3「出乎～預料／與～相反（に反して）」；第3拍「星塵（ほしくず）」！",
+          "vocab": {
+            "id": "v_sg1_18_yosou",
+            "word": "予想",
+            "reading": "よそう",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "預料、預測",
+            "conjHint": "予想に反して＝出乎意料",
+            "answer": "予想",
+            "distractors": [
+              "想像",
+              "理想",
+              "構想"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_18_hoshikuzu",
+            "word": "星屑",
+            "reading": "ほしくず",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "星屑、滿天星塵",
+            "conjHint": "讀作 ほしくず",
+            "answer": "星屑",
+            "distractors": [
+              "星座",
+              "星雲",
+              "流星"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_ni_hanshite",
+            "pattern": "〜に反して",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "違背預期",
+            "meaning": "與～相反、出乎～意料",
+            "connection": "予想／期待＋に反して",
+            "answer": "に反して",
+            "distractors": [
+              "に応じて",
+              "に対して",
+              "に関して"
+            ],
+            "nuance": "搭配敬語「広げてくださった」，展現神明遠超凡人偏見的慈悲！"
+          }
+        },
+        {
+          "speaker": "セラフィナ",
+          "role": "破曉時分與姊姊相擁重逢的少女",
+          "avatar": "🌅",
+          "stage": "【第19幕・濃霧散盡！重見天日的迷霧港】百年不散的濃霧在第一道晨曦下徹底消融。失蹤的歷代被囚者全數生還上岸，姊妹倆緊緊相擁，海港終於迎來真正的自由黎明！",
+          "segments": [
+            "恐怖に屈せず、最後まで",
+            "を信じ抜いた",
+            "、百年の霧が晴れてこの",
+            "に辿り着けたのね。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>恐怖<rt>きょうふ</rt></ruby>に<ruby>屈<rt>くっ</rt></ruby>せず、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>絆<rt>きずな</rt></ruby>を<ruby>信<rt>しん</rt></ruby>じ<ruby>抜<rt>ぬ</rt></ruby>いたからこそ、<ruby>百年<rt>ひゃくねん</rt></ruby>の<ruby>霧<rt>きり</rt></ruby>が<ruby>晴<rt>は</rt></ruby>れてこの<ruby>夜明<rt>よあ</rt></ruby>けに<ruby>辿<rt>たど</rt></ruby>り<ruby>着<rt>つ</rt></ruby>けたのね。",
+          "fullPlain": "恐怖に屈せず、最後まで絆を信じ抜いたからこそ、百年の霧が晴れてこの夜明けに辿り着けたのね。",
+          "zh": "正因為不向恐懼低頭、直到最後一刻仍堅信彼此羈絆，百年迷霧才終於散盡，讓我們迎來這道黎明啊。",
+          "ng": "第1拍「羈絆（きずな）」；第2拍 N2 唯一核心原因「正因為～才（からこそ）」；第3拍「黎明破曉（よあけ）」！",
+          "vocab": {
+            "id": "v_sg1_19_kizuna",
+            "word": "絆",
+            "reading": "きずな",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "羈絆、深厚情誼",
+            "conjHint": "讀作 きずな",
+            "answer": "絆",
+            "distractors": [
+              "縁",
+              "誓",
+              "掟"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_19_yoake",
+            "word": "夜明け",
+            "reading": "よあけ",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "黎明、破曉時分",
+            "conjHint": "讀作 よあけ",
+            "answer": "夜明け",
+            "distractors": [
+              "夕暮れ",
+              "日暮れ",
+              "明け方"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_karakoso",
+            "pattern": "〜からこそ",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "核心強調",
+            "meaning": "正因為～才～",
+            "connection": "普通形＋からこそ",
+            "answer": "からこそ",
+            "distractors": [
+              "からといって",
+              "からして",
+              "からみると"
+            ],
+            "nuance": "「信じ抜いたからこそ」溫暖有力地總結姊妹與海神的救贖之旅！"
+          }
+        },
+        {
+          "speaker": "レイヴァン",
+          "role": "化作海風在銀珊瑚指環中低語的古神",
+          "avatar": "💍",
+          "stage": "【第20幕・碧海晴空下的海神指環與續卷餘韻】碼頭陽光燦爛，レイヴァン為修復海洋靈脈暫歸深海。離別前，一枚泛著星輝的銀珊瑚戒指靜靜滑上セラフィナ無名指，海風傳來他溫柔低語——",
+          "segments": [
+            "百年ぶりの穏やかな潮風と、君との",
+            "を胸に深海へ還れるとは、まさに",
+            "",
+            "だ。必ずまた迎えに行く。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>百年<rt>ひゃくねん</rt></ruby>ぶりの<ruby>穏<rt>おだ</rt></ruby>やかな<ruby>潮風<rt>しおかぜ</rt></ruby>と、<ruby>君<rt>きみ</rt></ruby>との<ruby>再会<rt>さいかい</rt></ruby>を<ruby>胸<rt>むね</rt></ruby>に<ruby>深海<rt>しんかい</rt></ruby>へ<ruby>還<rt>かえ</rt></ruby>れるとは、まさに<ruby>歓喜<rt>かんき</rt></ruby>の<ruby>極<rt>きわ</rt></ruby>みだ。<ruby>必<rt>かなら</rt></ruby>ずまた<ruby>迎<rt>むか</rt></ruby>えに<ruby>行<rt>い</rt></ruby>く。",
+          "fullPlain": "百年ぶりの穏やかな潮風と、君との再会を胸に深海へ還れるとは、まさに歓喜の極みだ。必ずまた迎えに行く。",
+          "zh": "能懷抱百年未見的溫柔海風，以及與妳重逢的期盼重返深海，這真是歡喜至極之事。我必定會再回來迎娶妳。",
+          "ng": "第1拍「重逢再會（さいかい）」；第2拍「歡喜喜悅（かんき）」；第3拍 N1 極致感嘆「～之極（の極み）」！",
+          "vocab": {
+            "id": "v_sg1_20_saikai",
+            "word": "再会",
+            "reading": "さいかい",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "重逢、再會",
+            "conjHint": "讀作 さいかい",
+            "answer": "再会",
+            "distractors": [
+              "再開",
+              "大会",
+              "面会"
+            ]
+          },
+          "vocab2": {
+            "id": "v_sg1_20_kanki",
+            "word": "歓喜",
+            "reading": "かんき",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "歡喜、狂喜雀躍",
+            "conjHint": "歓喜の極み＝喜悅至極",
+            "answer": "歓喜",
+            "distractors": [
+              "換気",
+              "喚起",
+              "寒気"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_no_kiwami",
+            "pattern": "〜の極み（きわみ）",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "極致詠嘆",
+            "meaning": "～之極、極度～",
+            "connection": "抽象感情名詞＋の極み",
+            "answer": "の極み",
+            "distractors": [
+              "の至り",
+              "の末に",
+              "の限り"
+            ],
+            "nuance": "古神莊嚴溫柔的文雅道別，為上卷留下無限浪漫遐想！"
+          }
+        }
+      ],
+      "recap": [
+        {
+          "q": "「海辺の鐘楼へ無断に近づくべからず」中 N1「〜べからず」常用於哪種語境？",
+          "answer": "古老石碑、告示或嚴厲禁令（嚴禁～）",
+          "options": [
+            "古老石碑、告示或嚴厲禁令（嚴禁～）",
+            "委婉請求對方幫忙",
+            "表達內心感激至極",
+            "表示輕微身體不適徵兆"
+          ],
+          "explain": "文言禁止形「べからず」常見於禁忌石碑、公園立牌與家訓！"
+        },
+        {
+          "q": "「警告にもかかわらず」與「天候にかかわらず」的差異是？",
+          "answer": "にもかかわらず＝儘管（逆接）；にかかわらず＝不論（不受限制）",
+          "options": [
+            "にもかかわらず＝儘管（逆接）；にかかわらず＝不論（不受限制）",
+            "兩者完全可以互換",
+            "にもかかわらず只能接動詞",
+            "にかかわらず只用於恐怖語氣"
+          ],
+          "explain": "JLPT N2 最愛考的一字「も」陷阱！"
+        },
+        {
+          "q": "「船を出して逃げようにも逃げられない」中 N1「V意向形＋にも＋V可能否定」意思是？",
+          "answer": "就算想～也根本沒辦法～（無計可施）",
+          "options": [
+            "就算想～也根本沒辦法～（無計可施）",
+            "萬一膽敢～必遭重罰",
+            "剛一～就立刻發生",
+            "不僅～甚至還～"
+          ],
+          "explain": "同一動詞重複「意向形＋にも＋可能否定」，強烈表達走投無路！"
+        }
+      ]
+    }
+  ]
+}

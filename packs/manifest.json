@@ -1,0 +1,84 @@
+{
+  "version": "7.0.0",
+  "updatedAt": "2026-12-16",
+  "tags": [
+    {
+      "id": "magic_world",
+      "icon": "🪄",
+      "label": "魔法世界・王立魔導學院",
+      "desc": "霍格華茲式分院星盤、魔藥與魔杖決鬥、禁忌圖書館探秘"
+    },
+    {
+      "id": "narnia",
+      "icon": "🦁",
+      "label": "納尼亞奇幻・冰雪魔境",
+      "desc": "衣櫃後的永冬松林、白雪女巫詛咒與金色獅王預言"
+    },
+    {
+      "id": "duke_romance",
+      "icon": "💘",
+      "label": "西幻惡役・龍騎士火葬場",
+      "desc": "退婚流放、龍騎士血契與宮廷追妻火葬場（3 槽升級）"
+    },
+    {
+      "id": "ancient_myth",
+      "icon": "👻",
+      "label": "古神禁忌・迷霧海港神話",
+      "desc": "七日海神禁忌契約、鐘樓詛咒與古神民俗怪談（3 槽升級）"
+    }
+  ],
+  "packs": [
+    {
+      "id": "pack_magic_academy_1",
+      "tag": "magic_world",
+      "file": "packs/magic_academy_1.json",
+      "title": "《星輝魔導學院錄（上卷）》",
+      "subtitle": "被封為無魔力庶女的我，竟覺醒了千年禁忌星光魔杖！",
+      "levels": "N1–N3",
+      "scenesCount": 20,
+      "vocabCount": 40,
+      "grammarCount": 20,
+      "is3Slot": true,
+      "badge": "🪄 魔法世界 · 3槽(2詞+1文法)"
+    },
+    {
+      "id": "pack_narnia_winter_1",
+      "tag": "narnia",
+      "file": "packs/narnia_winter_1.json",
+      "title": "《衣櫃後的永冬王國（上卷）》",
+      "subtitle": "推開古堡杉木衣櫃，白雪女巫的百年永冬與金色雄獅的預言！",
+      "levels": "N1–N3",
+      "scenesCount": 20,
+      "vocabCount": 40,
+      "grammarCount": 20,
+      "is3Slot": true,
+      "badge": "🦁 納尼亞奇幻 · 3槽(2詞+1文法)"
+    },
+    {
+      "id": "pack_duke_exile_1",
+      "tag": "duke_romance",
+      "file": "packs/duke_exile_1.json",
+      "title": "《被流放的惡役王妃（上卷）》",
+      "subtitle": "王儲當眾退婚流放那夜，我與北境龍騎士簽下十年復仇血契！",
+      "levels": "N1–N3",
+      "scenesCount": 20,
+      "vocabCount": 40,
+      "grammarCount": 20,
+      "is3Slot": true,
+      "badge": "💘 西幻火葬場 · 3槽(2詞+1文法)"
+    },
+    {
+      "id": "pack_sea_god_1",
+      "tag": "ancient_myth",
+      "file": "packs/sea_god_1.json",
+      "title": "《鐘樓下的海神新娘（上卷）》",
+      "subtitle": "迷霧海港七日禁忌鐘聲，揭開深海古神百年的替身花嫁契約！",
+      "levels": "N1–N3",
+      "scenesCount": 20,
+      "vocabCount": 40,
+      "grammarCount": 20,
+      "is3Slot": true,
+      "badge": "👻 古神民俗 · 3槽(2詞+1文法)"
+    }
+  ]
+}

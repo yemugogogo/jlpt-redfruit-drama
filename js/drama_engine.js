@@ -108,10 +108,32 @@ window.AkamiDramaEngine = (() => {
       levelHint: 'N2',
       keywords: ['アルバイト', '海', '旅館', '部屋', '禁止', '秘密', '覗く', '鍵', '夜', '怪しい', '逃げる', '気づく', '音', '約束', '守る', '真相', '儀式', '海神', '急ぐ', '助ける'],
       synopsis: '三名魔法學院見習生趁仲夏長假受聘前往偏遠海崖的古老礁岩古堡旅宿幫忙，優雅的女管家只立下一條鐵律：「午夜後絕不可靠近二樓盡頭上鎖的石門。」某夜主角聽見門縫傳出古語吟唱與驚濤拍岸聲，忍不住透過鎖孔窺探了一眼，竟驚覺這座古堡世世代代都在尋找外來旅人替領主家族承擔「深海八目古神」的血祭替身詛咒！'
+    },
+
+    /* === 🪄 魔法世界・王立魔導學院＆納尼亞式冰雪魔境 === */
+    {
+      id: 'bp_magic_academy',
+      category: 'magic_world',
+      title: '《星輝魔導學院錄（續卷）：禁忌圖書館的失落魔典與三校魔導盃陰謀！》',
+      sourceTag: '🪄 魔法世界・魔導學院奇幻',
+      genre: 'romance',
+      levelHint: 'N2',
+      keywords: ['魔法', '学院', '杖', '秘密', '才能', '試験', '決闘', '約束', '仲間', '危険', '真実', '守る', '奇跡', '誇り', '光', '闇', '契約', '成長', '勇気', '運命'],
+      synopsis: '承接《星輝魔導學院錄（上卷）》！覺醒千年星光魔杖的庶女學徒艾琳，受邀參加帝國三校聯合魔導錦標賽。賽事背後卻潛伏著試圖復活暗影魔神的黑巫師勢力，她必須一邊解開冷峻魔藥學長克勞德隱藏的家族血咒，一邊與夥伴潛入午夜禁忌書庫奪回失落的星辰魔典！'
+    },
+    {
+      id: 'bp_narnia_chronicles',
+      category: 'narnia',
+      title: '《衣櫃後的永冬王國（續卷）：黎明破冰遠航與黃金獅王的失落星冠！》',
+      sourceTag: '🦁 納尼亞奇幻・冰雪魔境史詩',
+      genre: 'romance',
+      levelHint: 'N2',
+      keywords: ['王国', '雪', '冬', '森', '予言', '勇気', '旅', '約束', '仲間', '希望', '奇跡', '守る', '裏切り', '許す', '光', '海', '王冠', '真実', '自由', '伝説'],
+      synopsis: '承接《衣櫃後的永冬王國（上卷）》！春天重返永冬王國一年後，主角兄妹透過古堡油畫再次被捲入奇幻世界，登上「黎明踏浪號」魔法帆船前往迷霧群島尋找失落的七位領主與黃金獅王星冠，在會說話的森靈與海怪試煉中迎來命運的抉擇！'
     }
   ];
 
-  /* === 追蹤 6,731 單字 × 523 文法在全劇集中的「已入戲覆蓋進度」 === */
+  /* === 追蹤 6,731 單字 × 523 文法在全劇集中的「已入戲覆蓋進度」（完整支援 vocab + vocab2 雙詞 3 槽！） === */
   function getCoverageStats(allEpisodes = [], importedVocab = [], grammarBank = []) {
     const coveredWordSet = new Set();
     const coveredVocabIdSet = new Set();
@@ -120,9 +142,12 @@ window.AkamiDramaEngine = (() => {
 
     (allEpisodes || []).forEach((ep) => {
       (ep.scenes || []).forEach((s) => {
-        if (s.vocab) {
-          if (s.vocab.id) coveredVocabIdSet.add(s.vocab.id);
-          if (s.vocab.word) coveredWordSet.add(String(s.vocab.word).replace(/（.*?）|\(.*?\)/g, '').trim());
+        for (const vKey of ['vocab', 'vocab2']) {
+          const vObj = s[vKey];
+          if (vObj) {
+            if (vObj.id) coveredVocabIdSet.add(vObj.id);
+            if (vObj.word) coveredWordSet.add(String(vObj.word).replace(/（.*?）|\(.*?\)/g, '').trim());
+          }
         }
         if (s.grammar) {
           if (s.grammar.id) coveredGrammarIdSet.add(s.grammar.id);
@@ -158,7 +183,7 @@ window.AkamiDramaEngine = (() => {
     };
   }
 
-  /* === 語意匹配＋零重複優先：挑出最契合這話故事且「尚未入戲」的單字與文法 === */
+  /* === 語意匹配＋零重複優先：為「每幕 2 個 N1–N3 單字＋1 個文法」挑出 2 倍未入戲候選詞！ === */
   function matchCandidatesForStory(storyText, keywords, level, allCsvItems, grammarBank, cardsState = {}, options = {}) {
     const {
       coveredWordSet = new Set(),
@@ -166,11 +191,11 @@ window.AkamiDramaEngine = (() => {
       coveredGrammarIdSet = new Set(),
       coveredPatternSet = new Set(),
       preferUncovered = true,
-      sceneCount = 10
+      sceneCount = 20
     } = options || {};
 
-    const vocabLimit = Math.max(18, sceneCount * 2 + 4);
-    const grammarLimit = Math.max(14, sceneCount + 6);
+    const vocabLimit = Math.max(44, sceneCount * 2 + 8);
+    const grammarLimit = Math.max(22, sceneCount + 6);
 
     const kwList = (keywords || []).filter(Boolean);
     const fullQuery = `${storyText || ''} ${kwList.join(' ')}`;
@@ -216,7 +241,7 @@ window.AkamiDramaEngine = (() => {
       const c = cardsState[`g:${g.id}`];
       if (!c) score += 15;
       else if (c.due <= Date.now()) score += 25;
-      if (/(敬語|授受|復仇|恐怖|怪談|商務|決心|禁忌|讓步|神)/.test((g.family || '') + fullQuery)) score += 6;
+      if (/(敬語|授受|復仇|恐怖|怪談|魔法|決心|禁忌|讓步|神)/.test((g.family || '') + fullQuery)) score += 6;
       return { g, isUncovered: !isAlreadyCovered, score: score + Math.random() * 22 };
     }).sort((a, b) => b.score - a.score);
 
@@ -224,7 +249,7 @@ window.AkamiDramaEngine = (() => {
     return { vocab: matchedVocab, grammar: matchedGrammar };
   }
 
-  /* === 產出「西幻世界觀 × 台灣早期言情細膩長卷」編劇 Prompt（支援 10-20 幕長卷＋跨話續寫） === */
+  /* === 產出「西幻／魔法世界／納尼亞 × 3 槽（2 單字＋1 文法）長卷」編劇 Prompt === */
   function buildStoryFirstPrompt({
     title,
     synopsis,
@@ -236,9 +261,10 @@ window.AkamiDramaEngine = (() => {
     previousEpisode = null
   }) {
     const count = Math.max(6, Math.min(20, Number(sceneCount) || 20));
+    const vNeeded = count * 2;
     const vLines = candidateVocab.length
       ? candidateVocab.map((w) => `- ${w.word}（${w.reading}｜${w.meaning}｜${w.level}｜id:${w.id}）`).join('\n')
-      : `（尚未載入 CSV，請依 JLPT ${level} 挑選 ${count} 個最自然貼合劇情的真實單字）`;
+      : `（尚未載入 CSV，請依 JLPT ${level} 挑選 ${vNeeded} 個最自然貼合劇情的真實單字）`;
     const gLines = candidateGrammar.map((g) => `- ${g.pattern}（${g.meaning}｜接續：${g.connection}｜${g.level}｜id:${g.id}）`).join('\n');
 
     const prevBlock = previousEpisode
@@ -248,23 +274,23 @@ window.AkamiDramaEngine = (() => {
 上一卷結尾懸念斷章（本卷第 1 幕請緊接此處往下演！）：
 「${previousEpisode.cliffhanger || previousEpisode.hook || ''}」
 上一卷主要登場角色：${Array.from(new Set((previousEpisode.scenes || []).map((s) => s.speaker))).slice(0, 5).join('、')}
-請延續西幻世界觀、角色人設與情感推進，絕對不要重複上一卷已經演過的橋段！`
+請延續西幻／魔法世界觀、角色人設與情感推進，絕對不要重複上一卷已經演過的橋段！`
       : '';
 
     const novelCoaching = count >= 16
-      ? '【篇幅與情感節奏指定：參考台灣早期言情小說的 20 幕長卷篇幅（但世界觀必須 100% 是西方奇幻！）】請採用席絹、于晴、樓雨晴等經典言情小說的細膩慢火拉扯與長篇飽滿結構：每幕舞台旁白（stage）要有歐式古堡光影、眼神動作與層層遞進的內心獨白；第 1–4 幕鋪陳初遇／契約／宮廷試探、第 5–9 幕細膩描寫古堡同居與暗自心動、第 10–14 幕醋意誤會與決裂、第 15–20 幕爆發真相與追妻火葬場／深情對峙，千萬不要草草跳過情感過程！'
-      : '【世界觀與篇幅指定】全篇採用西方奇幻世界觀（歐式魔法帝國、公爵古堡、騎士團、王宮舞會、古林精靈與古神遺蹟），同時保持 10 幕以上的飽滿情感與懸念推演！';
+      ? '【篇幅與情感節奏指定：參考台灣早期言情小說的 20 幕長卷篇幅（世界觀為西方奇幻／魔法學院／納尼亞冰雪魔境！）】每幕舞台旁白（stage）要有歐式古堡、魔導學院或永冬松林的光影、動作與內心獨白；第 1–4 幕鋪陳初遇與異界啟程、第 5–9 幕細膩描寫羈絆與試探、第 10–14 幕衝突與背叛反轉、第 15–20 幕高潮對決與深情收尾！'
+      : '【世界觀與篇幅指定】全篇採用西方奇幻／魔法世界觀，保持 10 幕以上的飽滿情感與懸念推演！';
 
     const genreCoaching = genre === 'horror'
-      ? '氛圍要求：營造濃厚「西幻神話與禁忌民俗恐怖」質感（古神聖遺物、四隅聖碑封印、妖精花嫁、永夜古村、深海古神儀式、聖殿禱詞與敬語），伏筆層層推進、令人背脊發涼！'
-      : '氛圍要求：營造濃厚「西幻宮廷狗血言情」質感（惡役公爵千金清醒反殺／萬人嫌真千金騎士哥哥火葬場／北境冰龍大公前期冷漠後期追妻火葬場），人物對話交鋒犀利自然、適當融入宮廷貴族敬語！';
+      ? '氛圍要求：營造濃厚「西幻神話與禁忌民俗恐怖」質感（古神聖遺物、四隅聖碑封印、妖精花嫁、深海古神儀式、聖殿禱詞與敬語），伏筆層層推進！'
+      : '氛圍要求：營造濃厚「西幻魔法世界／納尼亞奇幻／宮廷狗血言情」質感，對話交鋒犀利自然、適當融入宮廷貴族敬語與魔導詞彙！';
 
-    return `你是頂尖的西方奇幻（歐式魔法帝國／公爵古堡／古神傳說）長篇輕小說編劇兼 JLPT 日語名師。
-請採用【西幻世界觀 ＋ 台灣早期言情長卷篇幅（Story-First）】原則，改編以下故事成為一部 **共 ${count} 幕、劇情極度飽滿有起承轉合、台詞 100% 自然道地、讓人一口氣追完還想看下一卷** 的日文西幻連載長篇！
+    return `你是頂尖的西方奇幻（魔法學院／納尼亞冰雪魔境／公爵古堡／古神傳說）長篇輕小說編劇兼 JLPT 日語名師。
+請採用【西幻世界觀 ＋ 3 槽雙單字強化（每幕 2 個 N1–N3 單字 ＋ 1 個文法）】原則，改編以下故事成為一部 **共 ${count} 幕、收錄 ${vNeeded} 個單字 ＋ ${count} 個文法、台詞 100% 自然道地** 的日文西幻連載長篇！
 
 【故事原型】
 劇名：${title}
-風格：${genre}｜目標難度：${level}｜本卷幕數：**${count} 幕**
+風格：${genre}｜目標難度：${level}｜本卷幕數：**${count} 幕（3 槽升級：共 ${vNeeded} 單字 × ${count} 文法）**
 ${genreCoaching}
 ${novelCoaching}
 故事大綱：
@@ -272,17 +298,17 @@ ${synopsis}
 ${prevBlock}
 
 【絕對創作鐵則（請嚴格遵守！）】
-1. **100% 西幻故事基調 ＋ 長篇細膩飽滿！** 場景與人物一律設定在歐式奇幻魔法帝國／公爵領地／古林神域，第 1 幕到第 ${count} 幕必須完整鋪陳，角色互相對話回應、情感細膩堆疊，絕不出現現代違合物件或生硬拼貼句！
-2. **自然入戲（絕不硬塞）＆片假名融入**：請優先從下方「尚未入戲候選單字池」與「候選文法池」中，挑選放進該幕台詞**最自然、毫無違和感**的 **${count} 個單字**與 **${count} 個文法**（請保留候選詞原本的 id 以利追蹤覆蓋進度；也請在台詞中自然融入實用的西幻／日常片假名如 ドレス、マント、サロン、ネックレス、キャンドル、プライド、ルーン、エメラルド 等幫助練習片假名！）。
-3. **純假名模式相容（重要！）**：每一幕的 \`fullRuby\` 請務必為**每一個漢字**都加上 \`<ruby>漢字<rt>かな</rt></ruby>\` 標音，讓「關閉漢字（純假名模式）」可以 100% 精準顯示平假名＋片假名！
-4. 每一幕設計 2 個挖空（第 1 空單字／活用，第 2 空文法／敬語；若文法在前請加 "swapOrder": true），並嚴格保證字元完全一致：
-   \`before + (swapOrder ? grammar.answer : vocab.answer) + mid + (swapOrder ? vocab.answer : grammar.answer) + after === fullPlain\`
-5. 每個挖空提供 3 個合理但錯誤的干擾項（distractors），皆不可與 answer 重複；集末附上 3 題 recap 閃回複習題。
+1. **100% 西幻／魔法世界觀 ＋ 長篇細膩飽滿！** 第 1 幕到第 ${count} 幕完整鋪陳，台詞自然流暢、絕不生硬拼貼！
+2. **每幕 3 槽（2 個 N1–N3 單字 ＋ 1 個文法）**：請從下方「尚未入戲候選單字池」自然挑選 **${vNeeded} 個單字**（每幕 \`vocab\` 與 \`vocab2\` 各 1 個，優先 N1–N3）與「候選文法池」中 **${count} 個文法**（保留原始 id），並自然融入片假名（如 ワンド、マント、クリスタル、ポーション、ライオン、ランタン 等）。
+3. **純假名模式相容（重要！）**：每一幕的 \`fullRuby\` 請務必為**每一個漢字**加上 \`<ruby>漢字<rt>かな</rt></ruby>\` 標音！
+4. 每一幕使用 \`segments\`（長度為 4 的字串陣列）與 \`slotOrder\`（例如 \`["vocab", "vocab2", "grammar"]\` 或 \`["vocab", "grammar", "vocab2"]\`），並嚴格保證字元完全一致：
+   \`segments[0] + ans(slotOrder[0]) + segments[1] + ans(slotOrder[1]) + segments[2] + ans(slotOrder[2]) + segments[3] === fullPlain\`
+5. 每個挖空提供 3 個合理干擾項（distractors），不可與 answer 重複；集末附上 3 題 recap 閃回複習題。
 
-【尚未入戲候選單字池（依劇情語意篩選，請優先從中挑選最自然的 ${count} 個）】
+【尚未入戲候選單字池（請優先挑選 ${vNeeded} 個自然入戲）】
 ${vLines}
 
-【尚未入戲候選文法池（從 523 文法庫篩選，請優先從中挑選最自然的 ${count} 個）】
+【尚未入戲候選文法池（請優先挑選 ${count} 個自然入戲）】
 ${gLines}
 
 請嚴格只回傳合法 JSON 物件（不要多餘解釋文字）：
@@ -294,60 +320,34 @@ ${gLines}
   "isViralAdapted": true,
   "isLongForm": true,
   "isNovelLength": ${count >= 16 ? 'true' : 'false'},
+  "is3Slot": true,
   "subGenre": "${genre === 'horror' ? 'folklore' : 'dogblood'}",
-  "seriesTag": "${genre === 'horror' ? '👻 西幻自訂長卷・古神民俗' : '📖 西幻自訂長卷・言情長篇'}",
+  "seriesTag": "${genre === 'horror' ? '👻 西幻3槽長卷・古神民俗' : '🪄 西幻3槽長卷・2詞+1文法'}",
   "genre": "${genre}",
-  "genreLabel": "${genre === 'horror' ? '👻 西幻神話民俗・長卷' : '📖 西幻言情長卷'}",
-  "duration": "${count >= 16 ? '14 分鐘' : (count >= 10 ? '7 分鐘' : '4 分鐘')}",
+  "genreLabel": "${genre === 'horror' ? '👻 西幻神話民俗・3槽長卷' : '🪄 西幻魔法長卷・3槽'}",
+  "duration": "${count >= 16 ? '16 分鐘' : (count >= 10 ? '9 分鐘' : '5 分鐘')}",
   "title": "吸睛西幻長卷連載標題（繁中）",
   "hook": "2–3 句話飽滿西幻劇情簡介（繁中）",
   "cliffhanger": "讓人超想按下一卷的強力懸念斷章（繁中）",
   "scenes": [
     {
-      "speaker": "西幻角色名（可含片假名）",
-      "role": "西幻角色身分",
+      "speaker": "西幻角色名",
+      "role": "角色身分",
       "avatar": "單一emoji",
-      "stage": "【第1幕・章回情節標題】細膩的西幻古堡光影、動作神情與內心獨白（繁中）",
-      "before": "第一空前的日文",
-      "mid": "兩空之間的日文",
-      "after": "第二空後的日文",
-      "fullRuby": "完整日文台詞（所有漢字皆加 <ruby>漢字<rt>かな</rt></ruby>）",
-      "fullPlain": "完整日文台詞純文字（必須精確等於 before + first + mid + second + after）",
+      "stage": "【第1幕・章回標題】細膩西幻場景與內心獨白（繁中）",
+      "segments": ["第1空前日文", "第1與第2空間日文", "第2與第3空間日文", "第3空後日文"],
+      "slotOrder": ["vocab", "vocab2", "grammar"],
+      "fullRuby": "完整日文台詞（所有漢字加 <ruby>漢字<rt>かな</rt></ruby>）",
+      "fullPlain": "必須精確等於 segments[0]+ans0+segments[1]+ans1+segments[2]+ans2+segments[3]",
       "zh": "自然繁中翻譯",
-      "ng": "答錯時的簡短提示（繁中）",
-      "vocab": {
-        "id": "保留候選單字id或v_custom_1",
-        "word": "原形單字",
-        "reading": "平假名讀音",
-        "pos": "詞性",
-        "level": "N2",
-        "isKeigo": false,
-        "meaning": "繁中意思",
-        "conjHint": "活用或讀音提示",
-        "answer": "填入句中的精確字串",
-        "distractors": ["干擾1", "干擾2", "干擾3"]
-      },
-      "grammar": {
-        "id": "保留候選文法id或g_custom_1",
-        "pattern": "文法句型",
-        "level": "N2",
-        "isKeigo": false,
-        "family": "文法分類",
-        "meaning": "繁中語氣",
-        "connection": "接續公式",
-        "answer": "填入句中的精確字串",
-        "distractors": ["干擾1", "干擾2", "干擾3"],
-        "nuance": "精準辨析說明"
-      }
+      "ng": "答錯簡短提示（繁中）",
+      "vocab": { "id": "保留候選id", "word": "單字1", "reading": "讀音", "pos": "詞性", "level": "N2", "isKeigo": false, "meaning": "繁中意思", "conjHint": "活用提示", "answer": "填入字串", "distractors": ["干擾1", "干擾2", "干擾3"] },
+      "vocab2": { "id": "保留候選id", "word": "單字2", "reading": "讀音", "pos": "詞性", "level": "N2", "isKeigo": false, "meaning": "繁中意思", "conjHint": "活用提示", "answer": "填入字串", "distractors": ["干擾1", "干擾2", "干擾3"] },
+      "grammar": { "id": "保留候選id", "pattern": "文法句型", "level": "N2", "isKeigo": false, "family": "文法分類", "meaning": "繁中語氣", "connection": "接續公式", "answer": "填入字串", "distractors": ["干擾1", "干擾2", "干擾3"], "nuance": "精準辨析" }
     }
   ],
   "recap": [
-    {
-      "q": "集末閃回問題（繁中）",
-      "answer": "正確選項",
-      "options": ["正確選項", "干擾A", "干擾B", "干擾C"],
-      "explain": "簡短解析"
-    }
+    { "q": "集末閃回問題", "answer": "正確選項", "options": ["正確選項", "干擾A", "干擾B", "干擾C"], "explain": "簡短解析" }
   ]
 }`;
   }
@@ -357,17 +357,15 @@ ${gLines}
     ep.number = ep.number || (ep.scenes.length >= 16 ? '長卷' : '連載');
     ep.level = ep.level || 'N2';
     ep.genre = ep.genre || fallbackGenre;
-    ep.genreLabel = ep.genreLabel || (ep.genre === 'horror' ? '👻 西幻神話・長卷' : '📖 西幻言情・長卷');
-    ep.duration = ep.duration || (ep.scenes.length >= 16 ? '14 分鐘' : (ep.scenes.length >= 10 ? '7 分鐘' : '4 分鐘'));
+    ep.genreLabel = ep.genreLabel || (ep.genre === 'horror' ? '👻 西幻神話・長卷' : '🪄 西幻魔法・長卷');
+    ep.duration = ep.duration || (ep.scenes.length >= 16 ? '16 分鐘' : (ep.scenes.length >= 10 ? '8 分鐘' : '4 分鐘'));
     ep.isViralAdapted = true;
     ep.isLongForm = ep.scenes.length >= 9;
     ep.isNovelLength = ep.scenes.length >= 16;
+    ep.is3Slot = ep.scenes.some((s) => Boolean(s.vocab2));
     ep.subGenre = ep.subGenre || (ep.genre === 'horror' ? 'folklore' : 'dogblood');
 
     ep.scenes = ep.scenes.map((s, idx) => {
-      const first = s.swapOrder ? s.grammar.answer : s.vocab.answer;
-      const second = s.swapOrder ? s.vocab.answer : s.grammar.answer;
-      const built = `${s.before || ''}${first || ''}${s.mid || ''}${second || ''}${s.after || ''}`;
       const ensureDistractors = (ans, arr, defaults) => {
         const uniq = [];
         for (const item of [...(Array.isArray(arr) ? arr : []), ...defaults]) {
@@ -376,7 +374,17 @@ ${gLines}
         }
         return uniq;
       };
-      return {
+      let built = '';
+      if (s.vocab2 && Array.isArray(s.segments) && s.segments.length === 4) {
+        const order = (Array.isArray(s.slotOrder) && s.slotOrder.length === 3) ? s.slotOrder : ['vocab', 'vocab2', 'grammar'];
+        const getA = (t) => (t === 'vocab' ? s.vocab.answer : t === 'vocab2' ? s.vocab2.answer : s.grammar.answer) || '';
+        built = `${s.segments[0] || ''}${getA(order[0])}${s.segments[1] || ''}${getA(order[1])}${s.segments[2] || ''}${getA(order[2])}${s.segments[3] || ''}`;
+      } else {
+        const first = s.swapOrder ? s.grammar.answer : s.vocab.answer;
+        const second = s.swapOrder ? s.vocab.answer : s.grammar.answer;
+        built = `${s.before || ''}${first || ''}${s.mid || ''}${second || ''}${s.after || ''}`;
+      }
+      const out = {
         ...s,
         fullPlain: built,
         fullRuby: s.fullRuby || built,
@@ -392,6 +400,14 @@ ${gLines}
           distractors: ensureDistractors(s.grammar.answer, s.grammar.distractors, ['ばかりに', 'どころか', 'くせに', 'にもかかわらず'])
         }
       };
+      if (s.vocab2) {
+        out.vocab2 = {
+          ...s.vocab2,
+          id: s.vocab2.id || `${ep.id}_v2_${idx}`,
+          distractors: ensureDistractors(s.vocab2.answer, s.vocab2.distractors, ['運命', '決意', '証拠', '約束'])
+        };
+      }
+      return out;
     });
 
     if (!Array.isArray(ep.recap) || ep.recap.length === 0) {

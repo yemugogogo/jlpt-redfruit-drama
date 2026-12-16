@@ -5,6 +5,7 @@
   const Speech = window.AkamiSpeech;
   const CSV = window.AkamiCSV;
   const Kana = window.AkamiKana;
+  const PackLoader = window.AkamiPackLoader;
   const DramaEngine = window.AkamiDramaEngine;
 
   let state = Store.loadState();
@@ -13,7 +14,9 @@
   let dramaSearch = '';
   let blitzFilter = 'N1-N3';
   let dramaMode = 'flagship'; // 'flagship' | 'director'
-  let directorCategory = 'dogblood'; // 'dogblood' | 'folklore' | 'custom'
+  let selectedPackTag = 'ALL'; // 'ALL' | 'magic_world' | 'narnia' | 'duke_romance' | 'ancient_myth'
+  let loadingPackId = '';
+  let directorCategory = 'dogblood'; // 'dogblood' | 'folklore' | 'magic_world' | 'narnia' | 'custom'
   let directorBlueprintId = 'bp_villainess';
   let directorCustomTitle = '';
   let directorCustomSynopsis = '';
@@ -30,11 +33,11 @@
   let grammarLevelFilter = 'N1-N3';
 
   // 進行中的劇場狀態
-  let dramaRun = null; // { ep, sceneIdx, step: 0|1|2, hintLevel: 0..3, mistakes: 0, slotOrder: ['vocab','grammar'], filled: {}, recapMode: false, recapIdx: 0, recapScore: 0, sceneStart: ts }
+  let dramaRun = null;
   // 進行中的閃擊狀態
-  let blitzRun = null; // { modeSeconds, filter, timeLeft, timerId, score, combo, total, current, answered, startedAt }
+  let blitzRun = null;
   // 進行中的構文鍊金台狀態
-  let forgeRun = null; // { queue, retryQueue, idx, step, hintLevel, mistakes, totalOriginal, inRetry, done, score, currentStart }
+  let forgeRun = null;
   let importedCache = [];
   // 懸浮隨手記抽屜狀態
   let memoOpen = false;
@@ -46,6 +49,26 @@
 
   function getGrammarBank() {
     return window.AKAMI_GRAMMAR_BANK || [];
+  }
+
+  function getSceneSlotOrder(s) {
+    if (s && s.vocab2) {
+      return (Array.isArray(s.slotOrder) && s.slotOrder.length === 3) ? s.slotOrder : ['vocab', 'vocab2', 'grammar'];
+    }
+    return s && s.swapOrder ? ['grammar', 'vocab'] : ['vocab', 'grammar'];
+  }
+
+  function getSceneSegments(s) {
+    if (s && s.vocab2 && Array.isArray(s.segments) && s.segments.length === 4) {
+      return s.segments;
+    }
+    return [s?.before || '', s?.mid || '', s?.after || ''];
+  }
+
+  function getSceneTarget(s, track) {
+    if (track === 'vocab') return s.vocab;
+    if (track === 'vocab2') return s.vocab2;
+    return s.grammar;
   }
 
   async function runOneClickFullLoad() {
@@ -64,7 +87,7 @@
       Store.saveState(state);
       directorMatchedCache = null;
       oneClickLoading = null;
-      showToast(`🎉 一鍵載入完成！共 ${result.total.toLocaleString()} 單字 ＋ ${getGrammarBank().length} 文法！已解鎖「萬詞原句閃擊」與「故事優先編劇室」自動配詞！`);
+      showToast(`🎉 一鍵載入完成！共 ${result.total.toLocaleString()} 單字 ＋ ${getGrammarBank().length} 文法！已解鎖「萬詞原句閃擊」與「西幻長卷導演室」自動配詞！`);
       render();
     } catch (err) {
       oneClickLoading = null;
@@ -74,7 +97,16 @@
   }
 
   function getAllEpisodes() {
-    return [...(window.AKAMI_EPISODES || []), ...(state.customEpisodes || [])];
+    const packEps = PackLoader ? PackLoader.getLoadedEpisodes() : [];
+    const seen = new Set();
+    const out = [];
+    for (const ep of [...(window.AKAMI_EPISODES || []), ...packEps, ...(state.customEpisodes || [])]) {
+      if (ep && ep.id && !seen.has(ep.id)) {
+        seen.add(ep.id);
+        out.push(ep);
+      }
+    }
+    return out;
   }
 
   function escapeHtml(str) {
@@ -100,16 +132,17 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
   }
 
   function ensureCard(track, item) {
-    const key = `${track === 'vocab' ? 'v' : 'g'}:${item.id}`;
+    const normTrack = (track === 'vocab' || track === 'vocab2') ? 'vocab' : 'grammar';
+    const key = `${normTrack === 'vocab' ? 'v' : 'g'}:${item.id}`;
     if (!state.cards[key]) {
-      state.cards[key] = FSRS.createCard(item.id, track, {
+      state.cards[key] = FSRS.createCard(item.id, normTrack, {
         level: item.level,
         isKeigo: item.isKeigo,
-        label: track === 'vocab' ? `${item.word}（${item.reading}）` : item.pattern,
+        label: normTrack === 'vocab' ? `${item.word}（${item.reading}）` : item.pattern,
         meaning: item.meaning
       });
     }
@@ -129,8 +162,9 @@
     const grammarMap = new Map();
     allEps.forEach((ep) => {
       ep.scenes.forEach((s) => {
-        vocabMap.set(s.vocab.id, s.vocab);
-        grammarMap.set(s.grammar.id, s.grammar);
+        if (s.vocab) vocabMap.set(s.vocab.id, s.vocab);
+        if (s.vocab2) vocabMap.set(s.vocab2.id, s.vocab2);
+        if (s.grammar) grammarMap.set(s.grammar.id, s.grammar);
       });
     });
     // 納入完整 523 個 JLPT N1–N5 文法庫
@@ -452,19 +486,21 @@
 
         <section class="panel" style="margin-bottom:12px">
           <div class="ep-badges" style="margin-bottom:6px">
-            <span class="badge badge-keigo">🏰 西幻長卷・故事優先引擎 v6.0</span>
-            <span class="badge badge-level">西幻世界觀 × 20幕言情小說細膩篇幅</span>
+            <span class="badge badge-keigo">🏰 西幻長卷・3槽雙單字引擎 v7.0</span>
+            <span class="badge badge-level">每幕 2 個 N1–N3 單字 ＋ 1 個文法 × 20 幕長卷</span>
           </div>
-          <h2 style="margin:0 0 6px;font-size:17px">客製你的專屬西幻長卷：公爵火葬場／惡役千金 × 古神民俗禁忌恐怖</h2>
+          <h2 style="margin:0 0 6px;font-size:17px">客製你的專屬西幻長卷：魔法世界／納尼亞奇幻 × 公爵火葬場 × 古神恐怖</h2>
           <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.6">
-            挑選你最愛的西幻題材（或貼上自訂故事大綱），系統會優先從你<strong>「還沒入戲過的全新單字與文法」</strong>裡語意挑出候選池，以言情小說般的 20 幕細膩拉扯篇幅串成追不完的西幻長卷！
+            挑選你最愛的西幻題材（或貼上自訂故事大綱），系統會優先從你<strong>「還沒入戲過的全新 N1–N3 單字與文法」</strong>裡挑出 2 倍詞量（每幕 2 詞＋1 文法），以 20 幕細膩拉扯篇幅串成追不完的西幻長卷！
           </p>
 
           <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">1. 選擇西幻主打題材專區</div>
           <div class="filter-row" style="margin-bottom:8px">
-            <button class="chip ${directorCategory === 'dogblood' ? 'active' : ''}" data-dcat="dogblood">💘 西幻狗血戀愛・惡役千金／公爵火葬場 (${blueprints.filter((b) => b.category === 'dogblood').length})</button>
-            <button class="chip ${directorCategory === 'folklore' ? 'active' : ''}" data-dcat="folklore">👻 西幻古神神話・禁忌民俗恐怖 (${blueprints.filter((b) => b.category === 'folklore').length})</button>
-            <button class="chip keigo-chip ${directorCategory === 'custom' ? 'active' : ''}" data-dcat="custom">✍️ 貼上自訂西幻故事大綱</button>
+            <button class="chip ${directorCategory === 'magic_world' ? 'active' : ''}" data-dcat="magic_world">🪄 魔法世界・魔導學院 (${blueprints.filter((b) => b.category === 'magic_world').length})</button>
+            <button class="chip ${directorCategory === 'narnia' ? 'active' : ''}" data-dcat="narnia">🦁 納尼亞奇幻・冰雪魔境 (${blueprints.filter((b) => b.category === 'narnia').length})</button>
+            <button class="chip ${directorCategory === 'dogblood' ? 'active' : ''}" data-dcat="dogblood">💘 西幻惡役／公爵火葬場 (${blueprints.filter((b) => b.category === 'dogblood').length})</button>
+            <button class="chip ${directorCategory === 'folklore' ? 'active' : ''}" data-dcat="folklore">👻 西幻古神神話恐怖 (${blueprints.filter((b) => b.category === 'folklore').length})</button>
+            <button class="chip keigo-chip ${directorCategory === 'custom' ? 'active' : ''}" data-dcat="custom">✍️ 貼上自訂西幻大綱</button>
           </div>
 
           ${directorCategory !== 'custom' ? `
@@ -756,9 +792,63 @@
       return;
     }
 
-    // 西幻長卷＆爆款劇院列表（含即時關鍵字搜尋 + 西幻20幕言情長卷 / 狗血火葬場 / 古神民俗專區）
+    // GitHub 依題材 Tag 分批載入劇包書架（按需下載、IndexedDB 離線快取、每幕 2 個 N1–N3 單字＋1 個文法）
+    const manifest = PackLoader ? PackLoader.getManifest() : { tags: [], packs: [] };
+    const loadedPackIds = PackLoader ? PackLoader.getLoadedPackIds() : [];
+    const visiblePacks = (manifest.packs || []).filter((p) => selectedPackTag === 'ALL' || p.tag === selectedPackTag);
+    const tagPackShelf = PackLoader ? `
+      <section class="panel pack-shelf" id="github-pack-shelf">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <div>
+            <span class="badge badge-keigo">☁️ GitHub 分批按需載入 · 3 槽雙單字升級</span>
+            <strong style="font-size:15px;margin-left:6px">先選題材 Tag，再從 GitHub 載入「每幕 2 個 N1–N3 單字＋1 個文法」長卷劇包</strong>
+          </div>
+          <span style="font-size:12px;color:var(--muted)">已載入 <strong>${loadedPackIds.length} / ${(manifest.packs || []).length}</strong> 個劇包（自動離線快取，進度絕不遺失）</span>
+        </div>
+        <div class="filter-row" style="margin-bottom:4px">
+          <button class="chip ${selectedPackTag === 'ALL' ? 'active' : ''}" data-ptag="ALL">✨ 全部題材 (${(manifest.packs || []).length})</button>
+          ${(manifest.tags || []).map((t) => `
+            <button class="chip ${selectedPackTag === t.id ? 'active' : ''}" data-ptag="${t.id}">${t.icon} ${escapeHtml(t.label)}</button>
+          `).join('')}
+        </div>
+        <div class="pack-grid">
+          ${visiblePacks.map((pk) => {
+            const isLoaded = PackLoader.isPackLoaded(pk.id);
+            const isLoading = loadingPackId === pk.id;
+            return `
+              <div class="pack-card ${isLoaded ? 'loaded' : ''}" data-pack-card="${pk.id}">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                  <span class="badge badge-keigo">${escapeHtml(pk.badge)}</span>
+                  <span class="badge badge-level">${escapeHtml(pk.levels)}</span>
+                  ${isLoaded ? '<span class="badge badge-done">✅ 已載入本機</span>' : ''}
+                </div>
+                <strong style="font-size:14.5px">${escapeHtml(pk.title)}</strong>
+                <div style="font-size:12px;color:var(--muted);line-height:1.5">${escapeHtml(pk.subtitle)}</div>
+                <div style="font-size:11.5px;color:var(--muted)">
+                  📖 ${pk.scenesCount} 幕長卷 ｜ 🔴🟡 <strong>${pk.vocabCount} 個 N1–N3 單字</strong> × 🟢 <strong>${pk.grammarCount} 個全新文法</strong>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:4px">
+                  ${isLoaded ? `
+                    <button class="primary-btn" style="padding:8px 12px;font-size:12.5px;flex:1" data-play-pack="${pk.id}">▶ 立即開追這卷</button>
+                    <button class="icon-btn" style="font-size:11.5px" data-unload-pack="${pk.id}" title="僅清除劇包下載快取，保留你的學習進度與 FSRS 卡">🗑️ 移除快取</button>
+                  ` : `
+                    <button class="primary-btn" style="padding:8px 12px;font-size:12.5px;flex:1" data-load-pack="${pk.id}" ${isLoading ? 'disabled' : ''}>
+                      ${isLoading ? '⏳ 正從 GitHub 下載中...' : '☁️ 從 GitHub 載入此劇包'}
+                    </button>
+                  `}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    ` : '';
+
+    // 西幻長卷＆爆款劇院列表（含即時關鍵字搜尋 + 3槽雙單字 / 魔法世界 / 納尼亞 / 西幻長卷專區）
     const novelCount = allEps.filter((e) => e.isNovelLength).length;
+    const threeSlotCount = allEps.filter((e) => e.is3Slot || (e.scenes && e.scenes.some((s) => s.vocab2))).length;
     const filters = [
+      ...(threeSlotCount > 0 ? [{ id: 'SLOT3', label: `⚡ 3槽(2詞+1文法) (${threeSlotCount})`, keigo: true }] : []),
       { id: 'NOVEL', label: `📖 西幻20幕言情長卷 (${novelCount})`, keigo: true },
       { id: 'LONGFORM', label: `📚 西幻長篇連載10–20幕 (${longCount})`, keigo: true },
       { id: 'DOGBLOOD', label: `💘 西幻狗血火葬場／惡役 (${dogbloodCount})`, keigo: true },
@@ -780,10 +870,11 @@
 
     const eps = allEps.filter((ep) => {
       if (q) {
-        const hay = `${ep.number} ${ep.title} ${ep.hook} ${ep.seriesTag || ''} ${ep.genreLabel}`.toLowerCase();
+        const hay = `${ep.number} ${ep.title} ${ep.hook} ${ep.seriesTag || ''} ${ep.genreLabel} ${ep._packTag || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (dramaFilter === 'ALL') return true;
+      if (dramaFilter === 'SLOT3') return Boolean(ep.is3Slot || (ep.scenes && ep.scenes.some((s) => s.vocab2)));
       if (dramaFilter === 'NOVEL') return Boolean(ep.isNovelLength);
       if (dramaFilter === 'LONGFORM') return Boolean(ep.isLongForm);
       if (dramaFilter === 'DOGBLOOD') return ep.subGenre === 'dogblood' || ep.genre === 'romance' || ep.genre === 'revenge';
@@ -794,15 +885,16 @@
       if (dramaFilter === 'KEIGO') return ep.hasKeigo;
       return ep.level === dramaFilter;
     }).sort((a, b) => {
-      const score = (e) => (e.isNovelLength ? 8 : 0) + (e.isLongForm ? 4 : 0) + (e.isViralAdapted ? 2 : 0);
+      const score = (e) => ((e.is3Slot || (e.scenes && e.scenes.some((s) => s.vocab2))) ? 16 : 0) + (e.isNovelLength ? 8 : 0) + (e.isLongForm ? 4 : 0) + (e.isViralAdapted ? 2 : 0);
       return score(b) - score(a);
     });
 
     container.innerHTML = `
       ${heroBanner}
       ${modeSwitcher}
+      ${tagPackShelf}
       <div style="display:flex;gap:8px;margin-bottom:8px">
-        <input type="text" id="drama-search-in" class="code-box" style="min-height:38px;height:38px;resize:none;flex:1" value="${escapeHtml(dramaSearch)}" placeholder="🔍 快速找劇（例如：冰龍公爵、惡役千金、乖乖女、古林神話、魔導車站、魔王...）" />
+        <input type="text" id="drama-search-in" class="code-box" style="min-height:38px;height:38px;resize:none;flex:1" value="${escapeHtml(dramaSearch)}" placeholder="🔍 快速找劇（例如：魔法學院、納尼亞、永冬、冰龍公爵、惡役千金、乖乖女...）" />
         ${dramaSearch ? '<button class="icon-btn" id="btn-clear-dsearch">清除</button>' : ''}
       </div>
       <div class="filter-row">
@@ -817,10 +909,12 @@
             const prog = state.episodeProgress[ep.id] || { sceneIndex: 0, completed: false };
             const hasNewExpandedScenes = Boolean(prog.completed && prog.sceneIndex > 0 && prog.sceneIndex < ep.scenes.length);
             const pct = prog.completed ? 100 : Math.min(100, Math.round((prog.sceneIndex / ep.scenes.length) * 100));
+            const epIs3Slot = Boolean(ep.is3Slot || (ep.scenes && ep.scenes.some((s) => s.vocab2)));
             return `
               <article class="ep-card" data-genre="${ep.genre}" data-ep="${ep.id}">
                 <div class="ep-badges">
                   <span class="badge badge-level">${ep.number} · ${ep.level}</span>
+                  ${epIs3Slot ? '<span class="badge badge-keigo">⚡ 3槽(2詞+1文法)</span>' : ''}
                   ${ep.isNovelLength ? `<span class="badge badge-done">📖 ${ep.scenes.length}幕西幻長卷</span>` : (ep.isLongForm ? `<span class="badge badge-done">📚 ${ep.scenes.length}幕長篇</span>` : '')}
                   ${ep.isViralAdapted ? `<span class="badge badge-keigo">${escapeHtml(ep.seriesTag || '🔥 西幻改編')}</span>` : ''}
                   ${ep.isPersonalNote ? '<span class="badge badge-keigo">📓 歷年筆記</span>' : ''}
@@ -833,7 +927,7 @@
                 <p class="ep-hook">${escapeHtml(ep.hook)}</p>
                 <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
                 <div class="ep-meta">
-                  <span>⏱ ${ep.duration}（${ep.scenes.length} 幕＋閃回）</span>
+                  <span>⏱ ${ep.duration}（${ep.scenes.length} 幕${epIs3Slot ? '·雙詞3槽' : ''}＋閃回）</span>
                   <strong style="color:var(--scarlet)">${hasNewExpandedScenes ? '重溫＋體驗新擴寫幕 →' : prog.completed ? '重溫名場面 →' : prog.sceneIndex > 0 ? `續追第 ${prog.sceneIndex + 1} 幕 →` : '立即開追 →'}</strong>
                 </div>
               </article>
@@ -844,6 +938,49 @@
     `;
 
     bindDramaModeCommon(container);
+    container.querySelectorAll('[data-ptag]').forEach((btn) => {
+      btn.onclick = () => {
+        selectedPackTag = btn.dataset.ptag;
+        renderDramaTab(container);
+      };
+    });
+    container.querySelectorAll('[data-load-pack]').forEach((btn) => {
+      btn.onclick = async () => {
+        const pid = btn.dataset.loadPack;
+        if (loadingPackId) return;
+        loadingPackId = pid;
+        renderDramaTab(container);
+        try {
+          const loaded = await PackLoader.loadPack(pid);
+          loadingPackId = '';
+          directorMatchedCache = null;
+          const firstEp = loaded.episodes && loaded.episodes[0];
+          showToast(`🎉 已從 GitHub 載入 ${loaded.title}（${firstEp ? firstEp.scenes.length : 20} 幕・3 槽雙單字）！`);
+          dramaFilter = 'SLOT3';
+          render();
+        } catch (err) {
+          loadingPackId = '';
+          showToast(`從 GitHub 載入失敗：${err.message}`);
+          renderDramaTab(container);
+        }
+      };
+    });
+    container.querySelectorAll('[data-play-pack]').forEach((btn) => {
+      btn.onclick = () => {
+        const pid = btn.dataset.playPack;
+        const ep = getAllEpisodes().find((e) => e._packId === pid);
+        if (ep) startEpisode(ep.id);
+      };
+    });
+    container.querySelectorAll('[data-unload-pack]').forEach((btn) => {
+      btn.onclick = async () => {
+        const pid = btn.dataset.unloadPack;
+        await PackLoader.unloadPack(pid);
+        directorMatchedCache = null;
+        showToast('🗑️ 已移除劇包本機快取（你的學習進度與 FSRS 卡片完整保留！）');
+        render();
+      };
+    });
     const dSearch = $('#drama-search-in');
     if (dSearch) {
       dSearch.oninput = (e) => {
@@ -903,11 +1040,18 @@
   function createSceneState(ep, sceneIdx) {
     peekKanjiThisScene = false;
     const scene = ep.scenes[sceneIdx];
-    const slotOrder = scene.swapOrder ? ['grammar', 'vocab'] : ['vocab', 'grammar'];
+    const slotOrder = getSceneSlotOrder(scene);
+    const choicesCache = {
+      vocab: shuffle([scene.vocab.answer, ...scene.vocab.distractors]),
+      grammar: shuffle([scene.grammar.answer, ...scene.grammar.distractors])
+    };
+    if (scene.vocab2) {
+      choicesCache.vocab2 = shuffle([scene.vocab2.answer, ...scene.vocab2.distractors]);
+    }
     return {
       ep,
       sceneIdx,
-      step: 0, // 0: 填第1槽, 1: 填第2槽, 2: 完成解析
+      step: 0, // 0..slotOrder.length-1 填槽, slotOrder.length 完成解析
       hintLevel: 0,
       mistakes: 0,
       slotOrder,
@@ -920,10 +1064,7 @@
       recapSelected: null,
       finished: false,
       sceneStart: Date.now(),
-      choicesCache: {
-        vocab: shuffle([scene.vocab.answer, ...scene.vocab.distractors]),
-        grammar: shuffle([scene.grammar.answer, ...scene.grammar.distractors])
-      }
+      choicesCache
     };
   }
 
@@ -960,7 +1101,7 @@
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               ${nextId ? `<button class="primary-btn" id="btn-next-ep">▶ 續追下一話：${escapeHtml(nextLabel)}</button>` : ''}
-              <button class="secondary-btn" id="btn-write-sequel" style="flex:1;min-width:200px">✍️ 用長篇導演室無縫續寫下一卷</button>
+              <button class="secondary-btn" id="btn-write-sequel" style="flex:1;min-width:200px">✍️ 用西幻導演室無縫續寫下一卷</button>
               <button class="secondary-btn" id="btn-replay-ep" style="flex:1">↺ 再刷一次本話</button>
               <button class="secondary-btn" id="btn-back-list" style="flex:1">← 返回片單</button>
             </div>
@@ -972,13 +1113,13 @@
         dramaRun = null;
         dramaMode = 'director';
         directorContinueEpId = ep.id;
-        directorCategory = ep.genre === 'horror' ? 'folklore' : 'dogblood';
+        directorCategory = ep._packTag === 'magic_world' ? 'magic_world' : ep._packTag === 'narnia' ? 'narnia' : (ep.genre === 'horror' ? 'folklore' : 'dogblood');
         directorGenre = ep.genre || 'romance';
         directorLevel = ep.level || 'N2';
         directorSceneCount = ep.isNovelLength ? 20 : 10;
         directorMatchedCache = null;
         render();
-        showToast(`🎬 已自動帶入上一卷斷章，直接點生成即可無縫續追 ${directorSceneCount} 幕下一卷！`);
+        showToast(`🎬 已自動帶入上一卷斷章，直接點生成即可無縫續追 ${directorSceneCount} 幕 3 槽下一卷！`);
       };
       $('#btn-replay-ep').onclick = () => startEpisode(ep.id, true);
       $('#btn-back-list').onclick = () => { dramaRun = null; render(); };
@@ -1061,32 +1202,41 @@
       return;
     }
 
-    // 單幕演出與雙槽解碼
+    // 單幕演出與 2 槽 / 3 槽（2 單字＋1 文法）解碼
     const scene = ep.scenes[run.sceneIdx];
-    const currentTrack = run.step < 2 ? run.slotOrder[run.step] : null;
-    const firstTrack = run.slotOrder[0];
-    const secondTrack = run.slotOrder[1];
+    const totalSlots = run.slotOrder.length;
+    const is3Slot = totalSlots === 3;
+    const isDone = run.step >= totalSlots;
+    const currentTrack = !isDone ? run.slotOrder[run.step] : null;
     const useKana = Boolean(state.kanaOnly && !peekKanjiThisScene && Kana);
     const kanaParts = useKana ? Kana.extractSceneKanaParts(scene) : null;
+    const rawSegs = getSceneSegments(scene);
+    const dispSegs = useKana ? kanaParts.segments : rawSegs;
 
     function renderSlot(track) {
       const isFilled = Boolean(run.filled[track]);
       const isActive = currentTrack === track;
-      const label = track === 'vocab' ? '① 單字／活用' : (scene.grammar.isKeigo ? '② 敬語／文法' : '② 文法骨幹');
+      const label = track === 'vocab'
+        ? (is3Slot ? '① 單字 1' : '① 單字／活用')
+        : track === 'vocab2'
+          ? '② 單字 2'
+          : (scene.grammar.isKeigo ? (is3Slot ? '③ 敬語／文法' : '② 敬語／文法') : (is3Slot ? '③ 文法骨幹' : '② 文法骨幹'));
+      const slotCls = track === 'vocab' ? 'vocab' : track === 'vocab2' ? 'vocab2' : 'grammar';
       const cls = isFilled
-        ? (track === 'vocab' ? 'filled-vocab' : 'filled-grammar')
-        : (track === 'vocab' ? 'slot-vocab' : 'slot-grammar') + (isActive ? ' active-slot' : '');
+        ? `filled-${slotCls}`
+        : `slot-${slotCls}` + (isActive ? ' active-slot' : '');
       const filledText = isFilled
-        ? (useKana ? (track === firstTrack ? kanaParts.first : kanaParts.second) : run.filled[track])
+        ? (useKana ? (kanaParts.answers[track] || Kana.toPureKana(run.filled[track], scene)) : run.filled[track])
         : label;
       return `<span class="slot-pill ${cls}">${escapeHtml(filledText)}</span>`;
     }
 
     const hintTexts = [];
-    if (currentTrack === 'vocab') {
-      if (run.hintLevel >= 1) hintTexts.push(`讀音／詞性：<strong>${escapeHtml(scene.vocab.reading)}</strong>（${escapeHtml(scene.vocab.pos)}）`);
-      if (run.hintLevel >= 2) hintTexts.push(`活用提示：${escapeHtml(scene.vocab.conjHint)}`);
-      if (run.hintLevel >= 3) hintTexts.push(`中文意思：<strong>${escapeHtml(scene.vocab.meaning)}</strong>`);
+    if (currentTrack === 'vocab' || currentTrack === 'vocab2') {
+      const vObj = getSceneTarget(scene, currentTrack);
+      if (run.hintLevel >= 1) hintTexts.push(`讀音／詞性：<strong>${escapeHtml(vObj.reading)}</strong>（${escapeHtml(vObj.pos)}）`);
+      if (run.hintLevel >= 2) hintTexts.push(`活用提示：${escapeHtml(vObj.conjHint)}`);
+      if (run.hintLevel >= 3) hintTexts.push(`中文意思：<strong>${escapeHtml(vObj.meaning)}</strong>`);
     } else if (currentTrack === 'grammar') {
       if (run.hintLevel >= 1) hintTexts.push(`文法家族：<strong>${escapeHtml(scene.grammar.family)}</strong>（${scene.grammar.level}${scene.grammar.isKeigo ? '・敬語' : ''}）`);
       if (run.hintLevel >= 2) hintTexts.push(`接續公式：<code>${escapeHtml(scene.grammar.connection)}</code>`);
@@ -1094,11 +1244,26 @@
     }
 
     const choices = currentTrack ? run.choicesCache[currentTrack] : [];
-    const dialogueHtml = run.step === 2
-      ? (useKana ? `<span style="letter-spacing:0.04em">${escapeHtml(kanaParts.full)}</span>` : scene.fullRuby)
-      : (useKana
-        ? `<span style="letter-spacing:0.04em">${escapeHtml(kanaParts.before)}${renderSlot(firstTrack)}${escapeHtml(kanaParts.mid)}${renderSlot(secondTrack)}${escapeHtml(kanaParts.after)}</span>`
-        : `${escapeHtml(scene.before)}${renderSlot(firstTrack)}${escapeHtml(scene.mid)}${renderSlot(secondTrack)}${escapeHtml(scene.after)}`);
+    let dialogueInner = '';
+    if (isDone) {
+      dialogueInner = useKana ? `<span style="letter-spacing:0.04em">${escapeHtml(kanaParts.full)}</span>` : scene.fullRuby;
+    } else {
+      let built = '';
+      for (let i = 0; i < totalSlots; i++) {
+        built += escapeHtml(dispSegs[i] || '') + renderSlot(run.slotOrder[i]);
+      }
+      built += escapeHtml(dispSegs[totalSlots] || '');
+      dialogueInner = useKana ? `<span style="letter-spacing:0.04em">${built}</span>` : built;
+    }
+
+    const activeTarget = currentTrack ? getSceneTarget(scene, currentTrack) : null;
+    const beatPromptHtml = currentTrack === 'vocab'
+      ? `<span style="color:var(--scarlet)">●</span> 第 ${run.step + 1}/${totalSlots} 拍：填入單字①（${escapeHtml(activeTarget.meaning)}）`
+      : currentTrack === 'vocab2'
+        ? `<span style="color:var(--gold)">●</span> 第 ${run.step + 1}/${totalSlots} 拍：填入單字②（${escapeHtml(activeTarget.meaning)}）`
+        : currentTrack === 'grammar'
+          ? `<span style="color:var(--teal)">●</span> 第 ${run.step + 1}/${totalSlots} 拍：填入${scene.grammar.isKeigo ? '敬語' : '文法'}句型（${escapeHtml(scene.grammar.family)}）`
+          : '';
 
     container.innerHTML = `
       <div class="theater-wrap">
@@ -1107,8 +1272,9 @@
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
             <span class="badge badge-level">${ep.number} · ${ep.level}</span>
             <span class="badge badge-genre">第 ${run.sceneIdx + 1}/${ep.scenes.length} 幕</span>
+            ${is3Slot ? '<span class="badge badge-keigo">⚡ 3槽(2詞+1文法)</span>' : ''}
             ${state.kanaOnly ? `<span class="badge badge-keigo">${useKana ? 'あ 純假名訓練中（無漢字）' : '👁️ 暫看原漢字'}</span>` : ''}
-            ${ep.isViralAdapted ? `<span class="badge badge-keigo">${escapeHtml(ep.seriesTag || '🔥 爆款改編')}</span>` : ''}
+            ${ep.isViralAdapted ? `<span class="badge badge-keigo">${escapeHtml(ep.seriesTag || '🔥 西幻改編')}</span>` : ''}
           </div>
         </div>
 
@@ -1127,22 +1293,18 @@
             </div>
             <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
               ${state.kanaOnly ? `<button class="icon-btn" id="btn-peek-kanji" style="font-size:12px">${peekKanjiThisScene ? 'あ 回純假名' : '👁️ 偷看漢字'}</button>` : ''}
-              ${run.step === 2 ? `<button class="icon-btn" id="btn-speak-scene">🔊 朗讀台詞</button>` : ''}
+              ${isDone ? `<button class="icon-btn" id="btn-speak-scene">🔊 朗讀台詞</button>` : ''}
             </div>
           </div>
 
           <div class="dialogue-box">
-            <div class="jp-line">${dialogueHtml}</div>
+            <div class="jp-line">${dialogueInner}</div>
             <div class="zh-sub">台詞情境：${escapeHtml(scene.zh)}</div>
           </div>
 
-          ${run.step < 2 ? `
+          ${!isDone ? `
             <div class="beat-header">
-              <div class="beat-title">
-                ${currentTrack === 'vocab'
-                  ? `<span style="color:var(--scarlet)">●</span> 第 ${run.step + 1} 拍：填入單字／活用（${escapeHtml(scene.vocab.meaning)}）`
-                  : `<span style="color:var(--teal)">●</span> 第 ${run.step + 1} 拍：填入${scene.grammar.isKeigo ? '敬語' : '文法'}句型（${escapeHtml(scene.grammar.family)}）`}
-              </div>
+              <div class="beat-title">${beatPromptHtml}</div>
               <button class="icon-btn" id="btn-hint" ${run.hintLevel >= 3 ? 'disabled' : ''}>
                 💡 提示 (${run.hintLevel}/3)
               </button>
@@ -1166,16 +1328,24 @@
           ` : `
             <div class="breakdown-card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                <strong style="color:var(--ok)">✨ 演出成功！雙軌記憶已同步強化</strong>
+                <strong style="color:var(--ok)">✨ 演出成功！${is3Slot ? '3 槽（2 單字＋1 文法）' : '雙軌'}記憶已同步強化</strong>
                 <span style="font-size:12px;color:var(--muted)">FSRS 已更新下次複習間隔</span>
               </div>
-              <div class="breakdown-grid">
+              <div class="breakdown-grid ${is3Slot ? 'cols-3' : ''}">
                 <div class="track-pill">
-                  <span style="color:var(--scarlet);font-weight:800">單字軌道 · ${scene.vocab.level}${scene.vocab.isKeigo ? ' · 敬語' : ''}</span>
+                  <span style="color:var(--scarlet);font-weight:800">單字① · ${scene.vocab.level}${scene.vocab.isKeigo ? ' · 敬語' : ''}</span>
                   <strong>${useKana ? escapeHtml(scene.vocab.reading) : `${escapeHtml(scene.vocab.word)}（${escapeHtml(scene.vocab.reading)}）`}</strong>
                   <div>${escapeHtml(scene.vocab.meaning)}｜${escapeHtml(scene.vocab.pos)}</div>
                   <div style="color:var(--muted);margin-top:4px">${escapeHtml(useKana ? Kana.toPureKana(scene.vocab.conjHint, scene) : scene.vocab.conjHint)}</div>
                 </div>
+                ${is3Slot && scene.vocab2 ? `
+                  <div class="track-pill">
+                    <span style="color:var(--gold);font-weight:800">單字② · ${scene.vocab2.level}${scene.vocab2.isKeigo ? ' · 敬語' : ''}</span>
+                    <strong>${useKana ? escapeHtml(scene.vocab2.reading) : `${escapeHtml(scene.vocab2.word)}（${escapeHtml(scene.vocab2.reading)}）`}</strong>
+                    <div>${escapeHtml(scene.vocab2.meaning)}｜${escapeHtml(scene.vocab2.pos)}</div>
+                    <div style="color:var(--muted);margin-top:4px">${escapeHtml(useKana ? Kana.toPureKana(scene.vocab2.conjHint, scene) : scene.vocab2.conjHint)}</div>
+                  </div>
+                ` : ''}
                 <div class="track-pill">
                   <span style="color:var(--teal);font-weight:800">文法軌道 · ${scene.grammar.level}${scene.grammar.isKeigo ? ' · 敬語' : ''}</span>
                   <strong>${escapeHtml(useKana ? Kana.toPureKana(scene.grammar.pattern, scene) : scene.grammar.pattern)}</strong>
@@ -1237,7 +1407,7 @@
     const run = dramaRun;
     const scene = run.ep.scenes[run.sceneIdx];
     const track = run.slotOrder[run.step];
-    const target = track === 'vocab' ? scene.vocab : scene.grammar;
+    const target = getSceneTarget(scene, track);
 
     if (picked === target.answer) {
       run.filled[track] = picked;
@@ -1249,9 +1419,9 @@
       run.hintLevel = 0;
       run.mistakes = 0;
 
-      if (run.step >= 2) {
+      if (run.step >= run.slotOrder.length) {
         const elapsedSec = Math.max(4, Math.min(90, Math.round((Date.now() - run.sceneStart) / 1000)));
-        Store.bumpDaily(state, { reviews: 2, seconds: elapsedSec });
+        Store.bumpDaily(state, { reviews: run.slotOrder.length, seconds: elapsedSec });
         const prev = state.episodeProgress[run.ep.id] || { sceneIndex: 0, completed: false };
         state.episodeProgress[run.ep.id] = {
           ...prev,
@@ -1665,13 +1835,18 @@
     } else {
       const s = q.scene;
       const isGram = q.type === 'grammar';
-      const firstIsGram = Boolean(s.swapOrder);
-      const firstPart = firstIsGram
-        ? (isGram ? `<span class="slot-pill slot-grammar active-slot">？文法</span>` : `<span class="slot-pill filled-grammar">${escapeHtml(s.grammar.answer)}</span>`)
-        : (!isGram ? `<span class="slot-pill slot-vocab active-slot">？單字</span>` : `<span class="slot-pill filled-vocab">${escapeHtml(s.vocab.answer)}</span>`);
-      const secondPart = firstIsGram
-        ? (!isGram ? `<span class="slot-pill slot-vocab active-slot">？單字</span>` : `<span class="slot-pill filled-vocab">${escapeHtml(s.vocab.answer)}</span>`)
-        : (isGram ? `<span class="slot-pill slot-grammar active-slot">？文法</span>` : `<span class="slot-pill filled-grammar">${escapeHtml(s.grammar.answer)}</span>`);
+      const order = getSceneSlotOrder(s);
+      const segs = getSceneSegments(s);
+      const renderBlitzPart = (t) => {
+        const tgt = getSceneTarget(s, t);
+        const isAsk = (isGram && t === 'grammar') || (!isGram && t === (q.track || 'vocab'));
+        const cls = t === 'vocab' ? 'vocab' : t === 'vocab2' ? 'vocab2' : 'grammar';
+        if (isAsk) return `<span class="slot-pill slot-${cls} active-slot">${t === 'grammar' ? '？文法' : '？單字'}</span>`;
+        return `<span class="slot-pill filled-${cls}">${escapeHtml(tgt?.answer || '')}</span>`;
+      };
+      let blitzLine = '';
+      for (let i = 0; i < order.length; i++) blitzLine += escapeHtml(segs[i] || '') + renderBlitzPart(order[i]);
+      blitzLine += escapeHtml(segs[order.length] || '');
 
       bodyHtml = `
         <div class="ep-badges" style="margin-bottom:10px">
@@ -1680,7 +1855,7 @@
           <span class="badge badge-genre">${q.ep.genreLabel}</span>
         </div>
         <div class="dialogue-box">
-          <div class="jp-line">${blitzRun.answered ? s.fullRuby : `${escapeHtml(s.before)}${firstPart}${escapeHtml(s.mid)}${secondPart}${escapeHtml(s.after)}`}</div>
+          <div class="jp-line">${blitzRun.answered ? s.fullRuby : blitzLine}</div>
           <div class="zh-sub">${escapeHtml(s.zh)}</div>
         </div>
         <div class="choices-grid">
@@ -1883,6 +2058,9 @@
       vocab: shuffle([item.scene.vocab.answer, ...item.scene.vocab.distractors]),
       grammar: shuffle([item.scene.grammar.answer, ...item.scene.grammar.distractors])
     };
+    if (item.scene.vocab2) {
+      forgeRun.optsCache.vocab2 = shuffle([item.scene.vocab2.answer, ...item.scene.vocab2.distractors]);
+    }
     forgeRun.step = 0;
     forgeRun.filled = {};
     forgeRun.hadMistakeThisItem = false;
@@ -1936,27 +2114,34 @@
 
     const item = forgeRun.queue[forgeRun.idx];
     const s = item.scene;
-    const order = s.swapOrder ? ['grammar', 'vocab'] : ['vocab', 'grammar'];
-    const curTrack = forgeRun.step < 2 ? order[forgeRun.step] : null;
+    const order = getSceneSlotOrder(s);
+    const totalSlots = order.length;
+    const isDone = forgeRun.step >= totalSlots;
+    const curTrack = !isDone ? order[forgeRun.step] : null;
     const opts = curTrack ? forgeRun.optsCache[curTrack] : [];
     const useKana = Boolean(state.kanaOnly && Kana);
     const kp = useKana ? Kana.extractSceneKanaParts(s) : null;
+    const dispSegs = useKana ? kp.segments : getSceneSegments(s);
 
     const slotHtml = (t) => {
       const done = Boolean(forgeRun.filled[t]);
       const act = curTrack === t;
-      const cls = done ? (t === 'vocab' ? 'filled-vocab' : 'filled-grammar') : (t === 'vocab' ? 'slot-vocab' : 'slot-grammar') + (act ? ' active-slot' : '');
+      const slotCls = t === 'vocab' ? 'vocab' : t === 'vocab2' ? 'vocab2' : 'grammar';
+      const cls = done ? `filled-${slotCls}` : `slot-${slotCls}` + (act ? ' active-slot' : '');
       const text = done
-        ? (useKana ? (t === order[0] ? kp.first : kp.second) : forgeRun.filled[t])
-        : (t === 'vocab' ? '單字＋活用' : '文法／敬語');
+        ? (useKana ? (kp.answers[t] || Kana.toPureKana(forgeRun.filled[t], s)) : forgeRun.filled[t])
+        : (t === 'vocab' ? '單字①' : t === 'vocab2' ? '單字②' : '文法／敬語');
       return `<span class="slot-pill ${cls}">${escapeHtml(text)}</span>`;
     };
 
-    const forgeLine = forgeRun.step === 2
-      ? (useKana ? escapeHtml(kp.full) : s.fullRuby)
-      : (useKana
-        ? `${escapeHtml(kp.before)}${slotHtml(order[0])}${escapeHtml(kp.mid)}${slotHtml(order[1])}${escapeHtml(kp.after)}`
-        : `${escapeHtml(s.before)}${slotHtml(order[0])}${escapeHtml(s.mid)}${slotHtml(order[1])}${escapeHtml(s.after)}`);
+    let forgeLine = '';
+    if (isDone) {
+      forgeLine = useKana ? escapeHtml(kp.full) : s.fullRuby;
+    } else {
+      for (let i = 0; i < totalSlots; i++) forgeLine += escapeHtml(dispSegs[i] || '') + slotHtml(order[i]);
+      forgeLine += escapeHtml(dispSegs[totalSlots] || '');
+    }
+    const curTarget = curTrack ? getSceneTarget(s, curTrack) : null;
 
     container.innerHTML = `
       <div class="mode-card">
@@ -1974,12 +2159,12 @@
           <div class="zh-sub">目標句意：${escapeHtml(s.zh)}</div>
         </div>
 
-        ${forgeRun.step < 2 ? `
+        ${!isDone ? `
           <div class="beat-header">
             <div class="beat-title">
-              ${curTrack === 'vocab'
-                ? `🔨 拍 ${forgeRun.step + 1}：選出【${escapeHtml(s.vocab.meaning)}】的正確詞形（${escapeHtml(s.vocab.pos)}）`
-                : `🔨 拍 ${forgeRun.step + 1}：選出【${escapeHtml(s.grammar.family)}】對應句型`}
+              ${(curTrack === 'vocab' || curTrack === 'vocab2')
+                ? `🔨 拍 ${forgeRun.step + 1}/${totalSlots}：選出【${escapeHtml(curTarget.meaning)}】的正確詞形（${escapeHtml(curTarget.pos)}）`
+                : `🔨 拍 ${forgeRun.step + 1}/${totalSlots}：選出【${escapeHtml(s.grammar.family)}】對應句型`}
             </div>
           </div>
           <div class="choices-grid">
@@ -1990,6 +2175,7 @@
             <strong style="color:var(--ok)">✨ 構文合成完畢！</strong>
             <div style="font-size:13px;margin-top:6px">
               <strong>${escapeHtml(s.vocab.word)}（${escapeHtml(s.vocab.reading)}）</strong>：${escapeHtml(s.vocab.conjHint)}<br>
+              ${s.vocab2 ? `<strong>${escapeHtml(s.vocab2.word)}（${escapeHtml(s.vocab2.reading)}）</strong>：${escapeHtml(s.vocab2.conjHint)}<br>` : ''}
               <strong>${escapeHtml(s.grammar.pattern)}</strong>：${escapeHtml(s.grammar.connection)} — ${escapeHtml(s.grammar.nuance)}
             </div>
             <div style="display:flex;gap:8px;margin-top:12px">
@@ -2008,13 +2194,13 @@
     container.querySelectorAll('[data-fopt]').forEach((btn) => {
       btn.onclick = () => {
         const picked = btn.dataset.fopt;
-        const target = curTrack === 'vocab' ? s.vocab : s.grammar;
+        const target = getSceneTarget(s, curTrack);
         if (picked === target.answer) {
           forgeRun.filled[curTrack] = picked;
           recordFSRS(curTrack, target, forgeRun.hadMistakeThisItem ? 2 : 4);
           forgeRun.step += 1;
-          if (forgeRun.step === 2) {
-            Store.bumpDaily(state, { reviews: 2, seconds: 16 });
+          if (forgeRun.step >= totalSlots) {
+            Store.bumpDaily(state, { reviews: totalSlots, seconds: 16 });
             Store.saveState(state);
             if (!forgeRun.hadMistakeThisItem && !forgeRun.inRetry) forgeRun.perfectCount += 1;
             if (forgeRun.hadMistakeThisItem && !forgeRun.inRetry) forgeRun.retryQueue.push(item);
@@ -2780,6 +2966,12 @@
     render();
     renderMemoWidget();
     try {
+      if (PackLoader && PackLoader.init) {
+        PackLoader.init().then(() => {
+          directorMatchedCache = null;
+          render();
+        }).catch(() => {});
+      }
       Promise.race([
         Store.getImportedVocab('ALL', 0),
         new Promise((r) => setTimeout(() => r([]), 2000))

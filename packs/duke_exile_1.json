@@ -1,0 +1,1442 @@
+{
+  "id": "pack_duke_exile_1",
+  "tag": "duke_romance",
+  "version": "7.0.0",
+  "episodes": [
+    {
+      "id": "ep-pack-duke-exile-1",
+      "number": "EP.28",
+      "level": "N1",
+      "hasKeigo": true,
+      "isViralAdapted": true,
+      "isLongForm": true,
+      "isNovelLength": true,
+      "is3Slot": true,
+      "subGenre": "dogblood",
+      "seriesTag": "💘 西幻惡役3槽長卷・龍騎士火葬場",
+      "genre": "romance",
+      "genreLabel": "💘 西幻惡役・3槽(2詞+1文法)",
+      "duration": "16 分鐘",
+      "title": "《被流放的惡役王妃（上卷）》王儲當眾退婚流放那夜，我與北境龍騎士簽下十年復仇血契！",
+      "hook": "高燃惡役千金×黑龍大公×渣男王儲火葬場 20 幕長卷（3 槽升級：40 個 N1–N3 單字 × 20 個全新未入戲文法）！當眾撕婚約、北境血契、毒酒反殺到廢墟火葬場一路爽到底！",
+      "cliffhanger": "漫天星雪中，黑龍大公單膝跪地親吻她的指尖戴上龍后冠冕，而遠方深淵背後，真正的帝國幕後黑手正悄然張開暗金瞳孔……",
+      "scenes": [
+        {
+          "speaker": "エレノア",
+          "role": "當眾遭王儲毀婚的公爵千金",
+          "avatar": "👑",
+          "stage": "【第1幕・水晶大廳的當眾毀婚】王宮水晶シャンデリア下，王儲ジュリアン當著滿朝貴族的面摟著偽聖女，冷酷撕毀與エレノア的七年婚約，反咬她是妒忌聖女的惡役千金！",
+          "segments": [
+            "王国の",
+            "を私に押し付けてきた",
+            "、偽りの",
+            "に騙されて婚約を破棄なさるのですね。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>王国<rt>おうこく</rt></ruby>の<ruby>重責<rt>じゅうせき</rt></ruby>を<ruby>私<rt>わたし</rt></ruby>に<ruby>押<rt>お</rt></ruby>し<ruby>付<rt>つ</rt></ruby>けてきたくせに、<ruby>偽<rt>いつわ</rt></ruby>りの<ruby>涙<rt>なみだ</rt></ruby>に<ruby>騙<rt>だま</rt></ruby>されて<ruby>婚約<rt>こんやく</rt></ruby>を<ruby>破棄<rt>はき</rt></ruby>なさるのですね。",
+          "fullPlain": "王国の重責を私に押し付けてきたくせに、偽りの涙に騙されて婚約を破棄なさるのですね。",
+          "zh": "明明一向把王國的重責大任全推給我扛，卻被虛偽的眼淚矇騙而當眾撕毀婚約呢。",
+          "ng": "第1拍「重責大任（じゅうせき）」；第2拍 N3 鄙視控訴「明明～卻（くせに）」；第3拍「眼淚（なみだ）」！",
+          "vocab": {
+            "id": "v_dk1_01_juuseki",
+            "word": "重責",
+            "reading": "じゅうせき",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "重責大任",
+            "conjHint": "讀作 じゅうせき",
+            "answer": "重責",
+            "distractors": [
+              "功績",
+              "実績",
+              "蓄積"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_01_namida",
+            "word": "涙",
+            "reading": "なみだ",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "眼淚",
+            "conjHint": "偽りの涙＝鱷魚眼淚",
+            "answer": "涙",
+            "distractors": [
+              "汗",
+              "霧",
+              "雫"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_kuseni",
+            "pattern": "〜くせに",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "鄙視批評",
+            "meaning": "明明～卻～（強烈諷刺）",
+            "connection": "普通形＋くせに",
+            "answer": "くせに",
+            "distractors": [
+              "おかげで",
+              "せいで",
+              "ついでに"
+            ],
+            "nuance": "搭配敬語「破棄なさる」，表面優雅實則字字帶刀！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "昂首拒跪的孤傲公爵千金",
+          "avatar": "🌹",
+          "stage": "【第2幕・折斷翡翠訂婚戒】偽聖女假惺惺要她下跪懺悔。エレノア沒有掉一滴眼淚，當眾摘下王室翡翠リング丟落大理石地面，發出清脆決絕的回響！",
+          "segments": [
+            "身に覚えのない",
+            "を認めて、誇り高き公爵家の",
+            "を汚す",
+            "。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>身<rt>み</rt></ruby>に<ruby>覚<rt>おぼ</rt></ruby>えのない<ruby>罪状<rt>ざいじょう</rt></ruby>を<ruby>認<rt>みと</rt></ruby>めて、<ruby>誇<rt>ほこ</rt></ruby>り<ruby>高<rt>たか</rt></ruby>き<ruby>公爵家<rt>こうしゃくけ</rt></ruby>の<ruby>名誉<rt>めいよ</rt></ruby>を<ruby>汚<rt>けが</rt></ruby>すわけにはいかない。",
+          "fullPlain": "身に覚えのない罪状を認めて、誇り高き公爵家の名誉を汚すわけにはいかない。",
+          "zh": "我於情於理都絕不能承認莫須有的罪狀，去玷汙高傲公爵家族的名譽。",
+          "ng": "第1拍「罪狀（ざいじょう）」；第2拍「名譽（めいよ）」；第3拍 N3「於情於理不能～（わけにはいかない）」！",
+          "vocab": {
+            "id": "v_dk1_02_zaijou",
+            "word": "罪状",
+            "reading": "ざいじょう",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "罪狀、罪名",
+            "conjHint": "讀作 ざいじょう",
+            "answer": "罪状",
+            "distractors": [
+              "現状",
+              "症状",
+              "形状"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_02_meiyo",
+            "word": "名誉",
+            "reading": "めいよ",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "名譽、尊嚴榮光",
+            "conjHint": "名誉を汚す＝玷汙名譽",
+            "answer": "名誉",
+            "distractors": [
+              "栄誉",
+              "信用",
+              "賞与"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_wake_niwa_ikanai",
+            "pattern": "〜わけにはいかない",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "道義底線",
+            "meaning": "於情於理不能～、絕不可以～",
+            "connection": "動詞辞書形＋わけにはいかない",
+            "answer": "わけにはいかない",
+            "distractors": [
+              "わけではない",
+              "わけがない",
+              "わけだ"
+            ],
+            "nuance": "守住貴族千金最後底線與尊嚴的硬氣台詞！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "遭流放北境黑龍荒原的棄妃",
+          "avatar": "❄️",
+          "stage": "【第3幕・暴雪馬車與北境流放令】王儲惱羞成怒，當夜簽署敕令將她逐出王都，流放至魔獸橫行的北境黑龍荒原！冷風灌入破舊馬車，她只緊握袖中一枚古銀護符。",
+          "segments": [
+            "王家の理不尽な",
+            "により、真冬の北境への",
+            "",
+            "た。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>王家<rt>おうけ</rt></ruby>の<ruby>理不尽<rt>りふじん</rt></ruby>な<ruby>処罰<rt>しょばつ</rt></ruby>により、<ruby>真冬<rt>まふゆ</rt></ruby>の<ruby>北境<rt>ほっきょう</rt></ruby>への<ruby>移住<rt>いじゅう</rt></ruby>を<ruby>余儀<rt>よぎ</rt></ruby>なくされた。",
+          "fullPlain": "王家の理不尽な処罰により、真冬の北境への移住を余儀なくされた。",
+          "zh": "因王室蠻橫無理的懲罰，我被迫不得不遷徙流放至隆冬酷寒的北境荒原。",
+          "ng": "第1拍「懲罰處分（しょばつ）」；第2拍「遷徙移居（いじゅう）」；第3拍 N1「被迫不得不（を余儀なくされ）」！",
+          "vocab": {
+            "id": "v_dk1_03_shobatsu",
+            "word": "処罰",
+            "reading": "しょばつ",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "處罰、懲處",
+            "conjHint": "讀作 しょばつ",
+            "answer": "処罰",
+            "distractors": [
+              "刑罰",
+              "討伐",
+              "出発"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_03_ijuu",
+            "word": "移住",
+            "reading": "いじゅう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "移居、遷徙",
+            "conjHint": "讀作 いじゅう",
+            "answer": "移住",
+            "distractors": [
+              "居住",
+              "定住",
+              "永住"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_wo_yoginakusareru",
+            "pattern": "〜を余儀なくされる",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "客觀逼迫",
+            "meaning": "被迫不得不～",
+            "connection": "名詞＋を余儀なくされる",
+            "answer": "を余儀なくされ",
+            "distractors": [
+              "をものともせず",
+              "を皮切りに",
+              "をよそに"
+            ],
+            "nuance": "N1 必背硬派書面語，精準刻畫毫無選擇餘地的流放處境！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "初見傳說冷血龍騎士大公的千金",
+          "avatar": "🐉",
+          "stage": "【第4幕・黑曜古堡的龍騎士大公】傳聞北境大公ヴァルカン是斬魔無數的冷血修羅。可當黑曜堡門打開，這位額角帶疤的高大黑髮男人竟親手替凍僵的她披上溫熱貂皮マント。",
+          "segments": [
+            "冷酷な竜騎士",
+            "、彼の",
+            "には不思議な",
+            "が宿っていた。"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>冷酷<rt>れいこく</rt></ruby>な<ruby>竜騎士<rt>りゅうきし</rt></ruby>にしては、<ruby>彼<rt>かれ</rt></ruby>の<ruby>眼差<rt>まなざ</rt></ruby>しには<ruby>不思議<rt>ふしぎ</rt></ruby>な<ruby>温<rt>ぬく</rt></ruby>もりが<ruby>宿<rt>やど</rt></ruby>っていた。",
+          "fullPlain": "冷酷な竜騎士にしては、彼の眼差しには不思議な温もりが宿っていた。",
+          "zh": "以傳聞中冷酷無情的龍騎士而言，他的眼神裡竟出乎意料地帶著一絲不可思議的溫暖。",
+          "ng": "第1拍 N2 出乎意料「以～而言（にしては）」；第2拍「眼神凝視（まなざし）」；第3拍「溫暖暖意（ぬくもり）」！",
+          "vocab": {
+            "id": "v_dk1_04_manazashi",
+            "word": "眼差し",
+            "reading": "まなざし",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "眼神、注視的目光",
+            "conjHint": "讀作 まなざし",
+            "answer": "眼差し",
+            "distractors": [
+              "見通し",
+              "兆し",
+              "日差し"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_04_nukumori",
+            "word": "温もり",
+            "reading": "ぬくもり",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "溫暖、餘溫",
+            "conjHint": "不思議な温もり＝不可思議的暖意",
+            "answer": "温もり",
+            "distractors": [
+              "誇り",
+              "祈り",
+              "曇り"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_ni_shite_wa",
+            "pattern": "〜にしては",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "出乎意料",
+            "meaning": "以（某身分／條件）而言出乎意料地～",
+            "connection": "名詞＋にしては",
+            "answer": "にしては",
+            "distractors": [
+              "にしたら",
+              "にせよ",
+              "につき"
+            ],
+            "nuance": "冷面黑龍大公反差溫柔的初遇心動名句！"
+          }
+        },
+        {
+          "speaker": "ヴァルカン大公",
+          "role": "身負古龍血脈的北境黑龍大公",
+          "avatar": "🗡️",
+          "stage": "【第5幕・壁爐旁的十年復仇血契】火光映著大公深邃的輪廓。他遞來一卷黑金契約羊皮紙——只要她願以契約王妃之名解讀古龍魔紋，整個北境龍騎軍都願替她討回公道！",
+          "segments": [
+            "王家への",
+            "を果たす",
+            "、この北境の",
+            "と我が命さえ君に貸し与えよう。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>王家<rt>おうけ</rt></ruby>への<ruby>復讐<rt>ふくしゅう</rt></ruby>を<ruby>果<rt>は</rt></ruby>たすとあれば、この<ruby>北境<rt>ほっきょう</rt></ruby>の<ruby>覇権<rt>はけん</rt></ruby>と<ruby>我<rt>わ</rt></ruby>が<ruby>命<rt>いのち</rt></ruby>さえ<ruby>君<rt>きみ</rt></ruby>に<ruby>貸<rt>か</rt></ruby>し<ruby>与<rt>あた</rt></ruby>えよう。",
+          "fullPlain": "王家への復讐を果たすとあれば、この北境の覇権と我が命さえ君に貸し与えよう。",
+          "zh": "只要是為了完成對王室的復仇，這片北境的霸權乃至我這條性命都願意借予妳。",
+          "ng": "第1拍「復仇（ふくしゅう）」；第2拍 N1 豪氣條件「只要是為了～（とあれば）」；第3拍「霸權（はけん）」！",
+          "vocab": {
+            "id": "v_dk1_05_fukushuu",
+            "word": "復讐",
+            "reading": "ふくしゅう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "復仇、報復",
+            "conjHint": "復讐を果たす＝大仇得報",
+            "answer": "復讐",
+            "distractors": [
+              "復習",
+              "報酬",
+              "吸収"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_05_haken",
+            "word": "覇権",
+            "reading": "はけん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "霸權、統治權威",
+            "conjHint": "讀作 はけん",
+            "answer": "覇権",
+            "distractors": [
+              "派遣",
+              "人権",
+              "主権"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_to_areba",
+            "pattern": "〜とあれば",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "不惜代價",
+            "meaning": "只要是為了～（什麼都願意做）",
+            "connection": "動詞辞書形／名詞＋とあれば",
+            "answer": "とあれば",
+            "distractors": [
+              "とあって",
+              "とはいえ",
+              "とばかりに"
+            ],
+            "nuance": "「君のためとあれば」堪稱言情霸主最殺的 N1 告白神句型！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "破譯古龍魔紋的契約王妃",
+          "avatar": "📜",
+          "stage": "【第6幕・古龍藏書閣的驚天真相】翻開北境古籍那夜，エレノア指尖微顫——原來王都結界之所以七年不崩，全是王儲暗中抽乾了她公爵血脈的聖印魔力，卻把功勞全安在偽聖女頭上！",
+          "segments": [
+            "王都を離れ",
+            "、七年間も自分の",
+            "を王室に",
+            "されていたと悟ったの。"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>王都<rt>おうと</rt></ruby>を<ruby>離<rt>はな</rt></ruby>れてはじめて、<ruby>七年間<rt>しちねんかん</rt></ruby>も<ruby>自分<rt>じぶん</rt></ruby>の<ruby>魔力<rt>まりょく</rt></ruby>を<ruby>王室<rt>おうしつ</rt></ruby>に<ruby>搾取<rt>さくしゅ</rt></ruby>されていたと<ruby>悟<rt>さと</rt></ruby>ったの。",
+          "fullPlain": "王都を離れてはじめて、七年間も自分の魔力を王室に搾取されていたと悟ったの。",
+          "zh": "直到離開王都，我才終於第一次醒悟，這七年間自己的魔力一直遭到王室無情榨取。",
+          "ng": "第1拍 N3「直到～才終於明白（てはじめて）」；第2拍「魔力（まりょく）」；第3拍「榨取剝削（さくしゅ）」！",
+          "vocab": {
+            "id": "v_dk1_06_maryoku",
+            "word": "魔力",
+            "reading": "まりょく",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "魔力",
+            "conjHint": "讀作 まりょく",
+            "answer": "魔力",
+            "distractors": [
+              "気力",
+              "体力",
+              "武力"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_06_sakushu",
+            "word": "搾取",
+            "reading": "さくしゅ",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "榨取、剝削",
+            "conjHint": "搾取される＝遭榨取",
+            "answer": "搾取",
+            "distractors": [
+              "採取",
+              "奪取",
+              "摂取"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_toshitemo_n3_koto",
+            "pattern": "〜てはじめて",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "初次體悟",
+            "meaning": "直到～才終於第一次領悟／感受到",
+            "connection": "動詞て形＋はじめて",
+            "answer": "てはじめて",
+            "distractors": [
+              "てからでないと",
+              "てしょうがない",
+              "てばかり"
+            ],
+            "nuance": "看清渣男王儲七年吸血真相的徹底清醒時刻！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "守護北境村落的覺醒聖光王妃",
+          "avatar": "✨",
+          "stage": "【第7幕・冰霜魔龍襲村！真正聖光降臨】暴風雪夜，三頭野生冰霜ワイバーン突襲北境邊村！眼看村童危在旦夕，エレノア毫不猶豫踏出城牆，以自身血脈展開金色聖光壁障！",
+          "segments": [
+            "村人たちの",
+            "を守るためなら、禁じられた古代の",
+            "を解放せ",
+            "！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>村人<rt>むらびと</rt></ruby>たちの<ruby>生命<rt>せいめい</rt></ruby>を<ruby>守<rt>まも</rt></ruby>るためなら、<ruby>禁<rt>きん</rt></ruby>じられた<ruby>古代<rt>こだい</rt></ruby>の<ruby>聖印<rt>せいいん</rt></ruby>を<ruby>解放<rt>かいほう</rt></ruby>せざるを<ruby>得<rt>え</rt></ruby>ない！",
+          "fullPlain": "村人たちの生命を守るためなら、禁じられた古代の聖印を解放せざるを得ない！",
+          "zh": "為了守護村民們的性命，我不得不徹底解放被封印的古代聖印！",
+          "ng": "第1拍「性命生命（せいめい）」；第2拍「聖印（せいいん）」；第3拍 N2「不得不～（ざるを得ない）」！",
+          "vocab": {
+            "id": "v_dk1_07_seimei",
+            "word": "生命",
+            "reading": "せいめい",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "生命、性命",
+            "conjHint": "讀作 せいめい",
+            "answer": "生命",
+            "distractors": [
+              "使命",
+              "運命",
+              "寿命"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_07_seiin",
+            "word": "聖印",
+            "reading": "せいいん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "神聖烙印、聖印",
+            "conjHint": "讀作 せいいん",
+            "answer": "聖印",
+            "distractors": [
+              "封印",
+              "刻印",
+              "調印"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_zaruwoenai",
+            "pattern": "〜ざるを得ない",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "無奈必須",
+            "meaning": "不得不～、迫於情勢只好～",
+            "connection": "動詞ない幹（する→せ）＋ざるを得ない",
+            "answer": "ざるを得ない",
+            "distractors": [
+              "かねない",
+              "かねる",
+              "がたい"
+            ],
+            "nuance": "注意「する → せざるを得ない」這個超愛考的特殊接續！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "被黑龍大公護在身後的王妃",
+          "avatar": "🖤",
+          "stage": "【第8幕・黑龍從天而降的霸道護短】聖光擊退魔獸後，エレノア脫力微晃。下一瞬黑翼遮天，ヴァルカン駕著漆黑魔龍俯衝落地，長劍直指殘餘魔物，將她牢牢圈進懷裡！",
+          "segments": [
+            "大公は「俺の王妃に指一本触れるな」",
+            "、激しい",
+            "を放って魔獣の群れを",
+            "した！"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>大公<rt>たいこう</rt></ruby>は「<ruby>俺<rt>おれ</rt></ruby>の<ruby>王妃<rt>おうひ</rt></ruby>に<ruby>指一本<rt>ゆびいっぽん</rt></ruby><ruby>触<rt>ふ</rt></ruby>れるな」とばかりに、<ruby>激<rt>はげ</rt></ruby>しい<ruby>威圧<rt>いあつ</rt></ruby>を<ruby>放<rt>はな</rt></ruby>って<ruby>魔獣<rt>まじゅう</rt></ruby>の<ruby>群<rt>む</rt></ruby>れを<ruby>撃退<rt>げきたい</rt></ruby>した！",
+          "fullPlain": "大公は「俺の王妃に指一本触れるな」とばかりに、激しい威圧を放って魔獣の群れを撃退した！",
+          "zh": "大公彷彿在宣示「誰敢碰我王妃一根寒毛」似的，釋放驚人威壓一舉擊退魔獸群！",
+          "ng": "第1拍 N1 畫面感神句「彷彿在說～似的（とばかりに）」；第2拍「威壓（いあつ）」；第3拍「擊退（げきたい）」！",
+          "vocab": {
+            "id": "v_dk1_08_iatsu",
+            "word": "威圧",
+            "reading": "いあつ",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "威壓、威懾壓迫",
+            "conjHint": "威圧を放つ＝釋放威壓",
+            "answer": "威圧",
+            "distractors": [
+              "抑圧",
+              "重圧",
+              "血圧"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_08_gekitai",
+            "word": "撃退",
+            "reading": "げきたい",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "擊退、打退",
+            "conjHint": "讀作 げきたい",
+            "answer": "撃退",
+            "distractors": [
+              "撤退",
+              "後退",
+              "辞退"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_to_bakari_ni",
+            "pattern": "〜とばかりに",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "神情傳意",
+            "meaning": "彷彿在說「～」似的（不用開口就氣勢滿點）",
+            "connection": "引用句＋とばかりに",
+            "answer": "とばかりに",
+            "distractors": [
+              "とあって",
+              "とあれば",
+              "とはいえ"
+            ],
+            "nuance": "言情與奇幻小說最愛用來寫「一個眼神就護妻」的 N1 句型！"
+          }
+        },
+        {
+          "speaker": "ヴァルカン大公",
+          "role": "卸下冷峻鎧甲吐露真心的龍騎士",
+          "avatar": "🔥",
+          "stage": "【第9幕・壁爐火光下的龍鱗癒傷】深夜書房，エレノア輕拭他肩頭替她擋下冰刺的傷口。聖光暖流讓百年龍咒奇蹟般平息，一向不近女色的北境大公嗓音低啞地握住她纖腕。",
+          "segments": [
+            "長年、誰も信じずに",
+            "に生きてきた",
+            "、君の純粋な",
+            "がこれほど胸に沁みるのだ。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>長年<rt>ながねん</rt></ruby>、<ruby>誰<rt>だれ</rt></ruby>も<ruby>信<rt>しん</rt></ruby>じずに<ruby>孤独<rt>こどく</rt></ruby>に<ruby>生<rt>い</rt></ruby>きてきただけに、<ruby>君<rt>きみ</rt></ruby>の<ruby>純粋<rt>じゅんすい</rt></ruby>な<ruby>献身<rt>けんしん</rt></ruby>がこれほど<ruby>胸<rt>むね</rt></ruby>に<ruby>沁<rt>し</rt></ruby>みるのだ。",
+          "fullPlain": "長年、誰も信じずに孤独に生きてきただけに、君の純粋な献身がこれほど胸に沁みるのだ。",
+          "zh": "正因為長年不信任任何人、始終孤獨活著，妳這份純粹的奉獻才格外深深滲進我心底。",
+          "ng": "第1拍「孤獨（こどく）」；第2拍 N2 程度加乘「正因為～所以更加（だけに）」；第3拍「奉獻真心（けんしん）」！",
+          "vocab": {
+            "id": "v_dk1_09_kodoku",
+            "word": "孤独",
+            "reading": "こどく",
+            "pos": "名詞・な形（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "孤獨、孤寂",
+            "conjHint": "讀作 こどく",
+            "answer": "孤独",
+            "distractors": [
+              "単独",
+              "独立",
+              "独占"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_09_kenshin",
+            "word": "献身",
+            "reading": "けんしん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "奉獻、全心付出",
+            "conjHint": "讀作 けんしん",
+            "answer": "献身",
+            "distractors": [
+              "変身",
+              "全身",
+              "分身"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_dake_ni",
+            "pattern": "〜だけに",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "程度加乘",
+            "meaning": "正因為～所以格外／更加～",
+            "connection": "普通形＋だけに",
+            "answer": "だけに",
+            "distractors": [
+              "だけあって",
+              "ばかりに",
+              "くせに"
+            ],
+            "nuance": "「長年孤獨だけに、份外動心」——高嶺之花大公徹底淪陷！"
+          }
+        },
+        {
+          "speaker": "王宮大臣",
+          "role": "慌張呈報災情的王都宰相",
+          "avatar": "😰",
+          "stage": "【第10幕・王都結界崩潰！偽聖女露餡】與此同時，失去了エレノア聖印維持的王都防禦結界開始龜裂！偽聖女怎麼祈禱都毫無反應，魔霧湧入街區，貴族們終於慌成一團！",
+          "segments": [
+            "エレノア様が去ってから王都の結界は",
+            "を続け、民衆の",
+            "は高まる",
+            "でございます！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "エレノア<ruby>様<rt>さま</rt></ruby>が<ruby>去<rt>さ</rt></ruby>ってから<ruby>王都<rt>おうと</rt></ruby>の<ruby>結界<rt>けっかい</rt></ruby>は<ruby>崩壊<rt>ほうかい</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>け、<ruby>民衆<rt>みんしゅう</rt></ruby>の<ruby>不信<rt>ふしん</rt></ruby>は<ruby>高<rt>たか</rt></ruby>まる<ruby>一方<rt>いっぽう</rt></ruby>でございます！",
+          "fullPlain": "エレノア様が去ってから王都の結界は崩壊を続け、民衆の不信は高まる一方でございます！",
+          "zh": "自從艾蕾諾亞大人離開後，王都結界持續崩解，民眾的不信任感正越來越強烈！",
+          "ng": "第1拍「崩潰崩解（ほうかい）」；第2拍「不信任（ふしん）」；第3拍 N3 單向惡化「越來越～（一方）」！",
+          "vocab": {
+            "id": "v_dk1_10_houkai",
+            "word": "崩壊",
+            "reading": "ほうかい",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "崩潰、瓦解",
+            "conjHint": "讀作 ほうかい",
+            "answer": "崩壊",
+            "distractors": [
+              "破壊",
+              "決壊",
+              "倒壊"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_10_fushin",
+            "word": "不信",
+            "reading": "ふしん",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "不信任、猜疑",
+            "conjHint": "民衆の不信＝民心動搖不信任",
+            "answer": "不信",
+            "distractors": [
+              "不審",
+              "不振",
+              "自信"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_ippou_da",
+            "pattern": "〜一方だ（いっぽうだ）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "單向加劇",
+            "meaning": "越來越～、一味朝某方向惡化",
+            "connection": "動詞辞書形＋一方だ（敬語：一方でございます）",
+            "answer": "一方",
+            "distractors": [
+              "ばかり",
+              "わけ",
+              "はず"
+            ],
+            "nuance": "搭配敬語「〜でございます」，火葬場倒數正式敲響！"
+          }
+        },
+        {
+          "speaker": "ジュリアン王儲",
+          "role": "翻出密錄後痛徹心扉的渣男王儲",
+          "avatar": "💔",
+          "stage": "【第11幕・密室血書！王儲火葬場開啟】王儲闖入神殿密室，親眼看見七年來維持王都的聖杯裡全是エレノア暗中滴入的血淚！他雙膝一軟癱倒在地，悔恨得幾乎窒息！",
+          "segments": [
+            "偽聖女の甘い言葉に",
+            "された",
+            "、真に俺を支えてくれた",
+            "を自ら追放してしまった！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>偽聖女<rt>にせせいじょ</rt></ruby>の<ruby>甘<rt>あま</rt></ruby>い<ruby>言葉<rt>ことば</rt></ruby>に<ruby>翻弄<rt>ほんろう</rt></ruby>されたばかりに、<ruby>真<rt>しん</rt></ruby>に<ruby>俺<rt>おれ</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>えてくれた<ruby>伴侶<rt>はんりょ</rt></ruby>を<ruby>自<rt>みずか</rt></ruby>ら<ruby>追放<rt>ついほう</rt></ruby>してしまった！",
+          "fullPlain": "偽聖女の甘い言葉に翻弄されたばかりに、真に俺を支えてくれた伴侶を自ら追放してしまった！",
+          "zh": "只因為被偽聖女的甜言蜜語耍得團團轉，我竟親手放逐了真正支撐著我的伴侶！",
+          "ng": "第1拍「捉弄擺布（ほんろう）」；第2拍 N2 追悔莫及「只因為～害得（ばかりに）」；第3拍「伴侶（はんりょ）」！",
+          "vocab": {
+            "id": "v_dk1_11_honrou",
+            "word": "翻弄",
+            "reading": "ほんろう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "擺布、耍得團團轉",
+            "conjHint": "翻弄される＝遭人玩弄於股掌",
+            "answer": "翻弄",
+            "distractors": [
+              "侮辱",
+              "懐柔",
+              "籠絡"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_11_hanryo",
+            "word": "伴侶",
+            "reading": "はんりょ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "伴侶、人生配偶",
+            "conjHint": "讀作 はんりょ",
+            "answer": "伴侶",
+            "distractors": [
+              "配慮",
+              "遠慮",
+              "憂慮"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_bakarimi",
+            "pattern": "〜ばかりに",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "追悔歸因",
+            "meaning": "只因為～（導致後悔莫及的悲劇）",
+            "connection": "普通形＋ばかりに",
+            "answer": "ばかりに",
+            "distractors": [
+              "だけに",
+              "おかげで",
+              "わりに"
+            ],
+            "nuance": "「追妻火葬場」必備的 N2 靈魂句型——千金難買早知道！"
+          }
+        },
+        {
+          "speaker": "ジュリアン王儲",
+          "role": "星夜策馬狂奔北境的狼狽王儲",
+          "avatar": "🐎",
+          "stage": "【第12幕・暴雪奔襲北境求複合】王儲不顧朝臣阻攔，連夜策馬狂奔三百里趕赴北境，卻在黑曜城門外被十萬北境鐵騎長槍攔住，狼狽得連斗篷都沾滿雪泥！",
+          "segments": [
+            "三日三晩も雪道を",
+            "した",
+            "、城門の前で",
+            "の槍を向けられるとは……！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>三日三晩<rt>みっかみばん</rt></ruby>も<ruby>雪道<rt>ゆきみち</rt></ruby>を<ruby>奔走<rt>ほんそう</rt></ruby>したあげく、<ruby>城門<rt>じょうもん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>無情<rt>むじょう</rt></ruby>の<ruby>槍<rt>やり</rt></ruby>を<ruby>向<rt>む</rt></ruby>けられるとは……！",
+          "fullPlain": "三日三晩も雪道を奔走したあげく、城門の前で無情の槍を向けられるとは……！",
+          "zh": "在風雪泥路中奔波了三天三夜，結果竟然落得在城門前被無情長槍指著的下場……！",
+          "ng": "第1拍「奔波奔走（ほんそう）」；第2拍 N2 慘淡結局「歷經～結果竟然（あげく）」；第3拍「無情（むじょう）」！",
+          "vocab": {
+            "id": "v_dk1_12_honsou",
+            "word": "奔走",
+            "reading": "ほんそう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "四處奔走、拼命趕路",
+            "conjHint": "讀作 ほんそう",
+            "answer": "奔走",
+            "distractors": [
+              "暴走",
+              "逃走",
+              "迷走"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_12_mujou",
+            "word": "無情",
+            "reading": "むじょう",
+            "pos": "名詞・な形（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "無情、冷酷無情",
+            "conjHint": "讀作 むじょう",
+            "answer": "無情",
+            "distractors": [
+              "同情",
+              "感情",
+              "表情"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_ageku",
+            "pattern": "〜あげく（に）",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "慘淡收場",
+            "meaning": "歷經長久～最後結果竟然（負面收尾）",
+            "connection": "動詞た形／名詞の＋あげく",
+            "answer": "あげく",
+            "distractors": [
+              "末に",
+              "ついでに",
+              "かわりに"
+            ],
+            "nuance": "對比 EP.26 正向「末に」，「あげく」專寫渣男自食惡果！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "立於黑曜城樓俯視前未婚夫的女王",
+          "avatar": "❄️",
+          "stage": "【第13幕・城樓對峙！別拿我當召之即來的棋子】ジュリアン在風雪中仰望城樓，竟仍帶著幾分高傲喊道：「我准許妳重回王宮當王儲妃！」エレノア俯視著他，冷笑出聲。",
+          "segments": [
+            "思い通りに操れる",
+            "",
+            "、今さら王宮へ戻れとは",
+            "にもほどがありますわ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>思<rt>おも</rt></ruby>い<ruby>通<rt>どお</rt></ruby>りに<ruby>操<rt>あやつ</rt></ruby>れる<ruby>人形<rt>にんぎょう</rt></ruby>ではあるまいし、<ruby>今<rt>いま</rt></ruby>さら<ruby>王宮<rt>おうきゅう</rt></ruby>へ<ruby>戻<rt>もど</rt></ruby>れとは<ruby>傲慢<rt>ごうまん</rt></ruby>にもほどがありますわ！",
+          "fullPlain": "思い通りに操れる人形ではあるまいし、今さら王宮へ戻れとは傲慢にもほどがありますわ！",
+          "zh": "我又不是任你隨心操縱的玩偶，事到如今還敢命令我回王宮，你的傲慢也該有個限度吧！",
+          "ng": "第1拍「人偶玩偶（にんぎょう）」；第2拍 N1 嗆辣反駁「又不是～（ではあるまいし）」；第3拍「傲慢（ごうまん）」！",
+          "vocab": {
+            "id": "v_dk1_13_ningyou",
+            "word": "人形",
+            "reading": "にんぎょう",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "人偶、玩偶傀儡",
+            "conjHint": "操れる人形＝提線木偶",
+            "answer": "人形",
+            "distractors": [
+              "人影",
+              "人気",
+              "人間"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_13_gouman",
+            "word": "傲慢",
+            "reading": "ごうまん",
+            "pos": "な形容詞・名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "傲慢、目中無人",
+            "conjHint": "傲慢にもほどがある＝傲慢也要有個限度",
+            "answer": "傲慢",
+            "distractors": [
+              "自慢",
+              "怠慢",
+              "欺瞞"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_dewa_arumaishi",
+            "pattern": "〜ではあるまいし",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "反駁斥責",
+            "meaning": "又不是～（憑什麼這麼對待）",
+            "connection": "名詞＋ではあるまいし",
+            "answer": "ではあるまいし",
+            "distractors": [
+              "ではあるまいか",
+              "に足りない",
+              "に及ばない"
+            ],
+            "nuance": "「人形ではあるまいし」颯爽反殺渣男的大女主爽感！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "當眾攤開王室醜聞的北境大公妃",
+          "avatar": "⚡",
+          "stage": "【第14幕・當眾揭穿七年吸血帳冊】她命人擲下厚厚一疊王室魔力帳冊，當著兩國騎士團的面揭發王儲七年來剽竊她聖印功績的卑劣行徑！",
+          "segments": [
+            "自分の",
+            "さえ守れない",
+            "、よくも公爵家の",
+            "を奪おうとなさいましたね。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>誓約<rt>せいやく</rt></ruby>さえ<ruby>守<rt>まも</rt></ruby>れないくせして、よくも<ruby>公爵家<rt>こうしゃくけ</rt></ruby>の<ruby>遺産<rt>いさん</rt></ruby>を<ruby>奪<rt>うば</rt></ruby>おうとなさいましたね。",
+          "fullPlain": "自分の誓約さえ守れないくせして、よくも公爵家の遺産を奪おうとなさいましたね。",
+          "zh": "連自己立下的誓約都守不住，虧你還好意思妄想強奪我們公爵家的傳承遺產呢。",
+          "ng": "第1拍「誓約（せいやく）」；第2拍 N2 更嗆辣口語「明明～卻（くせして）」；第3拍「遺產（いさん）」！",
+          "vocab": {
+            "id": "v_dk1_14_seiyaku",
+            "word": "誓約",
+            "reading": "せいやく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "誓約、莊嚴承諾",
+            "conjHint": "讀作 せいやく",
+            "answer": "誓約",
+            "distractors": [
+              "契約",
+              "制約",
+              "節約"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_14_isan",
+            "word": "遺産",
+            "reading": "いさん",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "遺產、家族傳承",
+            "conjHint": "讀作 いさん",
+            "answer": "遺産",
+            "distractors": [
+              "財産",
+              "資産",
+              "生産"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_kuse_shite",
+            "pattern": "〜くせして",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "毒舌諷刺",
+            "meaning": "明明～卻～（比くせに更具輕蔑語氣）",
+            "connection": "普通形＋くせして",
+            "answer": "くせして",
+            "distractors": [
+              "にしては",
+              "にしたら",
+              "にせよ"
+            ],
+            "nuance": "搭配「よくも〜なさった（虧你還敢）」殺傷力直接拉爆！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "識破偽聖女毒酒陷阱的冷靜王妃",
+          "avatar": "🍷",
+          "stage": "【第15幕・和談晚宴上的偽聖女毒杯】不甘失勢的偽聖女リリアナ竟偽裝隨行侍女混進北境和談廳，藉口獻上「謝罪聖酒」想毒殺エレノア並嫁禍北境！",
+          "segments": [
+            "謝罪の",
+            "",
+            "毒入りワインを差し出すとは、実にお粗末な",
+            "ですね。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>謝罪<rt>しゃざい</rt></ruby>の<ruby>儀式<rt>ぎしき</rt></ruby>にかこつけて<ruby>毒入<rt>どくい</rt></ruby>りワインを<ruby>差<rt>さ</rt></ruby>し<ruby>出<rt>だ</rt></ruby>すとは、<ruby>実<rt>じつ</rt></ruby>にお<ruby>粗末<rt>そまつ</rt></ruby>な<ruby>計略<rt>けいりゃく</rt></ruby>ですね。",
+          "fullPlain": "謝罪の儀式にかこつけて毒入りワインを差し出すとは、実にお粗末な計略ですね。",
+          "zh": "藉口行謝罪儀式來端出毒葡萄酒，這可真是拙劣透頂的陰謀詭計呢。",
+          "ng": "第1拍「儀式（ぎしき）」；第2拍 N1 揭穿託辭「藉口～（にかこつけて）」；第3拍「計略陰謀（けいりゃく）」！",
+          "vocab": {
+            "id": "v_dk1_15_gishiki",
+            "word": "儀式",
+            "reading": "ぎしき",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "儀式、典禮",
+            "conjHint": "讀作 ぎしき",
+            "answer": "儀式",
+            "distractors": [
+              "形式",
+              "書式",
+              "方式"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_15_keiryaku",
+            "word": "計略",
+            "reading": "けいりゃく",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "計謀、陰謀詭計",
+            "conjHint": "讀作 けいりゃく",
+            "answer": "計略",
+            "distractors": [
+              "戦略",
+              "攻略",
+              "省略"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_koto_yose",
+            "pattern": "〜にかこつけて",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "假託行私",
+            "meaning": "藉口～、託辭～（實則暗行詭計）",
+            "connection": "名詞＋にかこつけて",
+            "answer": "にかこつけて",
+            "distractors": [
+              "に先立って",
+              "に即して",
+              "にあたって"
+            ],
+            "nuance": "宮鬥揭穿綠茶惡女假藉名義下毒的絕佳 N1 文法！"
+          }
+        },
+        {
+          "speaker": "ヴァルカン大公",
+          "role": "揮袖打翻毒杯當場鎖喉的龍騎士",
+          "avatar": "⚔️",
+          "stage": "【第16幕・毒杯濺地！黑龍大公當場拆穿偽紋】偽聖女剛舉起銀杯，ヴァルカン電光石火揮劍擊飛酒盞，毒酒落地滋滋冒煙，他更一把扯下她偽造的鍍金聖紋墜飾！",
+          "segments": [
+            "偽聖女が銀杯を差し出す",
+            "、大公は",
+            "を暴き、即座に騎士団へ",
+            "を命じた！"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>偽聖女<rt>にせせいじょ</rt></ruby>が<ruby>銀杯<rt>ぎんぱい</rt></ruby>を<ruby>差<rt>さ</rt></ruby>し<ruby>出<rt>だ</rt></ruby>すが<ruby>早<rt>はや</rt></ruby>いか、<ruby>大公<rt>たいこう</rt></ruby>は<ruby>偽造<rt>ぎぞう</rt></ruby>を<ruby>暴<rt>あば</rt></ruby>き、<ruby>即座<rt>そくざ</rt></ruby>に<ruby>騎士団<rt>きしだん</rt></ruby>へ<ruby>拘束<rt>こうそく</rt></ruby>を<ruby>命<rt>めい</rt></ruby>じた！",
+          "fullPlain": "偽聖女が銀杯を差し出すが早いか、大公は偽造を暴き、即座に騎士団へ拘束を命じた！",
+          "zh": "偽聖女剛一端出銀杯的瞬間，大公立刻拆穿偽造聖紋，當場下令騎士團將她拘押！",
+          "ng": "第1拍 N1 瞬間動作「剛一～下一秒就（が早いか）」；第2拍「偽造（ぎぞう）」；第3拍「拘留拘束（こうそく）」！",
+          "vocab": {
+            "id": "v_dk1_16_gizou",
+            "word": "偽造",
+            "reading": "ぎぞう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "偽造、造假",
+            "conjHint": "偽造を暴く＝揭發造假",
+            "answer": "偽造",
+            "distractors": [
+              "改造",
+              "製造",
+              "捏造"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_16_kousoku",
+            "word": "拘束",
+            "reading": "こうそく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "拘押、限制人身自由",
+            "conjHint": "讀作 こうそく",
+            "answer": "拘束",
+            "distractors": [
+              "結束",
+              "約束",
+              "規則"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_gahayaika",
+            "pattern": "〜が早いか",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "迅雷不及掩耳",
+            "meaning": "剛一～下一瞬立刻～",
+            "connection": "動詞辞書形＋が早いか",
+            "answer": "が早いか",
+            "distractors": [
+              "や否や",
+              "そばから",
+              "なり"
+            ],
+            "nuance": "與「や否や」並列 N1 瞬間雙雄，展現大公雷厲風行！"
+          }
+        },
+        {
+          "speaker": "ヴァルカン大公",
+          "role": "眺望南境黑霧裂縫的冷靜統帥",
+          "avatar": "🌑",
+          "stage": "【第17幕・王都深淵裂縫大爆發！】就在此時，南方天際驟然撕開紫紅裂口——失去聖印鎮壓的王都結界徹底破碎，深淵魔潮正朝無辜平民湧來！",
+          "segments": [
+            "このまま王都の",
+            "を放置すれば、大陸全土の",
+            "を招き",
+            "！すぐに出陣するぞ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "このまま<ruby>王都<rt>おうと</rt></ruby>の<ruby>亀裂<rt>きれつ</rt></ruby>を<ruby>放置<rt>ほうち</rt></ruby>すれば、<ruby>大陸<rt>たいりく</rt></ruby><ruby>全土<rt>ぜんど</rt></ruby>の<ruby>破滅<rt>はめつ</rt></ruby>を<ruby>招<rt>まね</rt></ruby>きかねない！すぐに<ruby>出陣<rt>しゅつじん</rt></ruby>するぞ！",
+          "fullPlain": "このまま王都の亀裂を放置すれば、大陸全土の破滅を招きかねない！すぐに出陣するぞ！",
+          "zh": "要是任由王都裂縫這樣放任不管，恐怕會招致整片大陸的毀滅！立刻出征！",
+          "ng": "第1拍「裂縫龜裂（きれつ）」；第2拍「毀滅破滅（はめつ）」；第3拍 N2 危險警告「恐怕會導致～（かねない）」！",
+          "vocab": {
+            "id": "v_dk1_17_kiretsu",
+            "word": "亀裂",
+            "reading": "きれつ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "龜裂、裂縫",
+            "conjHint": "讀作 きれつ",
+            "answer": "亀裂",
+            "distractors": [
+              "分裂",
+              "破裂",
+              "決裂"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_17_hametsu",
+            "word": "破滅",
+            "reading": "はめつ",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "破滅、徹底毀滅",
+            "conjHint": "破滅を招く＝招致毀滅",
+            "answer": "破滅",
+            "distractors": [
+              "消滅",
+              "全滅",
+              "絶滅"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_kanenai",
+            "pattern": "Vます幹＋かねない",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "負面風險",
+            "meaning": "恐怕會導致～、說不定會釀成（壞事）",
+            "connection": "動詞ます幹＋かねない",
+            "answer": "かねない",
+            "distractors": [
+              "かねる",
+              "がたい",
+              "ざるを得ない"
+            ],
+            "nuance": "「招きかねない（恐怕會招致災禍）」超實用的危機預警句！"
+          }
+        },
+        {
+          "speaker": "北境騎士隊長",
+          "role": "仰望黑龍與聖光共舞的鐵騎隊長",
+          "avatar": "🐉",
+          "stage": "【第18幕・黑龍與聖光的雙神共鳴】ヴァルカン與エレノア共乘黑龍騰空而起！漆黑龍焰與純金聖印交融成璀璨星環，一舉封死深淵裂口，全城百姓跪地歡呼新后之名！",
+          "segments": [
+            "伝説の黒竜と",
+            "を結んだお二人",
+            "、絶望的な魔潮を瞬く間に",
+            "なさった！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>伝説<rt>でんせつ</rt></ruby>の<ruby>黒竜<rt>こくりゅう</rt></ruby>と<ruby>契約<rt>けいやく</rt></ruby>を<ruby>結<rt>むす</rt></ruby>んだお<ruby>二人<rt>ふたり</rt></ruby>だけあって、<ruby>絶望的<rt>ぜつぼうてき</rt></ruby>な<ruby>魔潮<rt>まちょう</rt></ruby>を<ruby>瞬<rt>またた</rt></ruby>く<ruby>間<rt>ま</rt></ruby>に<ruby>鎮圧<rt>ちんあつ</rt></ruby>なさった！",
+          "fullPlain": "伝説の黒竜と契約を結んだお二人だけあって、絶望的な魔潮を瞬く間に鎮圧なさった！",
+          "zh": "不愧是與傳說黑龍締下血契的兩位大人，轉眼間便將令人絕望的魔潮徹底鎮壓！",
+          "ng": "第1拍「契約（けいやく）」；第2拍 N2 高度讚嘆「不愧是～（だけあって）」；第3拍「鎮壓平定（ちんあつ）」！",
+          "vocab": {
+            "id": "v_dk1_18_keiyaku",
+            "word": "契約",
+            "reading": "けいやく",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "契約、合約",
+            "conjHint": "契約を結ぶ＝締結契約",
+            "answer": "契約",
+            "distractors": [
+              "解約",
+              "節約",
+              "要約"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_18_chinatsu",
+            "word": "鎮圧",
+            "reading": "ちんあつ",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "鎮壓、平定",
+            "conjHint": "讀作 ちんあつ",
+            "answer": "鎮圧",
+            "distractors": [
+              "圧迫",
+              "弾圧",
+              "制圧"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_dake_atte",
+            "pattern": "〜だけあって",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "名副其實",
+            "meaning": "不愧是～（稱讚實力相符）",
+            "connection": "名詞／普通形＋だけあって",
+            "answer": "だけあって",
+            "distractors": [
+              "だけに",
+              "ばかりに",
+              "わりに"
+            ],
+            "nuance": "搭配敬語「鎮圧なさった」，把強強聯手的史詩氣場推到最高點！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "冷視跪地哀求的渣男王儲",
+          "avatar": "🔥",
+          "stage": "【第19幕・灰燼中的終極追妻火葬場】劫後餘生的王宮廢墟中，ジュリアン渾身焦灰跪在她裙擺前痛哭懺悔，求她看在七年情分回頭。エレノア卻連垂眸都懶得給他。",
+          "segments": [
+            "今さら膝をついて",
+            "を願っ",
+            "、一度砕け散った",
+            "は永遠に戻りませんわ。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>今<rt>いま</rt></ruby>さら<ruby>膝<rt>ひざ</rt></ruby>をついて<ruby>慈悲<rt>じひ</rt></ruby>を<ruby>願<rt>ねが</rt></ruby>ったところで、<ruby>一度<rt>いちど</rt></ruby><ruby>砕<rt>くだ</rt></ruby>け<ruby>散<rt>ち</rt></ruby>った<ruby>愛情<rt>あいじょう</rt></ruby>は<ruby>永遠<rt>えいえん</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>りませんわ。",
+          "fullPlain": "今さら膝をついて慈悲を願ったところで、一度砕け散った愛情は永遠に戻りませんわ。",
+          "zh": "事到如今就算你下跪乞求慈悲也徒勞無功，一旦徹底粉碎的愛情永遠不會回來了。",
+          "ng": "第1拍「慈悲憐憫（じひ）」；第2拍 N1 徒勞無功「就算～也沒用（たところで）」；第3拍「愛情（あいじょう）」！",
+          "vocab": {
+            "id": "v_dk1_19_jihi",
+            "word": "慈悲",
+            "reading": "じひ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "慈悲、寬恕憐憫",
+            "conjHint": "讀作 じひ",
+            "answer": "慈悲",
+            "distractors": [
+              "大悲",
+              "是非",
+              "経費"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_19_aijou",
+            "word": "愛情",
+            "reading": "あいじょう",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "愛情、深情",
+            "conjHint": "讀作 あいじょう",
+            "answer": "愛情",
+            "distractors": [
+              "友情",
+              "同情",
+              "感情"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_koto_tokoro_de",
+            "pattern": "〜たところで",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "徒勞讓步",
+            "meaning": "就算做了～也（毫無用處）",
+            "connection": "動詞た形＋ところで",
+            "answer": "たところで",
+            "distractors": [
+              "とあれば",
+              "とあって",
+              "とはいえ"
+            ],
+            "nuance": "大女主徹底拒絕回頭草、火葬場燒到灰都不剩的經典名句！"
+          }
+        },
+        {
+          "speaker": "ヴァルカン大公",
+          "role": "單膝跪地親吻指尖的北境龍帝",
+          "avatar": "💍",
+          "stage": "【第20幕・星雪加冕！永遠只屬於我的龍后】王室徹底失勢，北境獨立稱帝！漫天星雪中，ヴァルカン親手為エレノア戴上黑金龍冠，低頭輕吻她無名指誓言永生獨寵！",
+          "segments": [
+            "この世のどんな宝",
+            "、君の",
+            "と",
+            "を守り抜くことこそが俺の永遠の誇りだ。"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "この<ruby>世<rt>よ</rt></ruby>のどんな<ruby>宝<rt>たから</rt></ruby>にも<ruby>増<rt>ま</rt></ruby>して、<ruby>君<rt>きみ</rt></ruby>の<ruby>微笑<rt>ほほえ</rt></ruby>みと<ruby>幸福<rt>こうふく</rt></ruby>を<ruby>守<rt>まも</rt></ruby>り<ruby>抜<rt>ぬ</rt></ruby>くことこそが<ruby>俺<rt>おれ</rt></ruby>の<ruby>永遠<rt>えいえん</rt></ruby>の<ruby>誇<rt>ほこ</rt></ruby>りだ。",
+          "fullPlain": "この世のどんな宝にも増して、君の微笑みと幸福を守り抜くことこそが俺の永遠の誇りだ。",
+          "zh": "勝過這世上任何奇珍異寶，誓死守護妳的微笑與幸福，正是我此生永恆的驕傲。",
+          "ng": "第1拍 N1 頂級深情比較「比～更加、更甚於（にも増して）」；第2拍「微笑（ほほえみ）」；第3拍「幸福（こうふく）」！",
+          "vocab": {
+            "id": "v_dk1_20_hohoemi",
+            "word": "微笑み",
+            "reading": "ほほえみ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "微笑",
+            "conjHint": "讀作 ほほえみ",
+            "answer": "微笑み",
+            "distractors": [
+              "悲しみ",
+              "苦しみ",
+              "楽しみ"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk1_20_koufuku",
+            "word": "幸福",
+            "reading": "こうふく",
+            "pos": "名詞・な形（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "幸福",
+            "conjHint": "讀作 こうふく",
+            "answer": "幸福",
+            "distractors": [
+              "祝福",
+              "空腹",
+              "克服"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_mashi_te",
+            "pattern": "〜にも増して（にもまして）",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "極致勝過",
+            "meaning": "比～更加、更甚於～",
+            "connection": "名詞＋にも増して",
+            "answer": "にも増して",
+            "distractors": [
+              "に反して",
+              "に対して",
+              "に際して"
+            ],
+            "nuance": "「どんな宝にも増して」把冷血黑龍大公的深情獨寵推向滿分！"
+          }
+        }
+      ],
+      "recap": [
+        {
+          "q": "「偽聖女の甘い言葉に翻弄されたばかりに」中 N2「〜ばかりに」傳達的情緒是？",
+          "answer": "只因為～（追悔莫及導致壞結果）",
+          "options": [
+            "只因為～（追悔莫及導致壞結果）",
+            "不愧是～（高度讚賞）",
+            "多虧了～（慶幸感謝）",
+            "順便～（附帶動作）"
+          ],
+          "explain": "追妻火葬場最經典的「早知如此何必當初」句型！"
+        },
+        {
+          "q": "「操れる人形ではあるまいし」中 N1「〜ではあるまいし」的意思是？",
+          "answer": "又不是～（憑什麼這樣對我）",
+          "options": [
+            "又不是～（憑什麼這樣對我）",
+            "難道不是～嗎",
+            "絕不可～",
+            "根本不可能～"
+          ],
+          "explain": "注意和「〜ではあるまいか（難道不是～嗎）」一字之差！"
+        },
+        {
+          "q": "「今さら慈悲を願ったところで、愛情は戻らない」中 N1「〜たところで」表示？",
+          "answer": "就算做了～也徒勞無功",
+          "options": [
+            "就算做了～也徒勞無功",
+            "剛一做～就立刻",
+            "正因為做～才",
+            "既然做了～就必須"
+          ],
+          "explain": "動詞た形＋ところで，後面常接否定或無奈結果！"
+        }
+      ]
+    }
+  ]
+}

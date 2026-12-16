@@ -179,20 +179,25 @@ window.AkamiStorage = (() => {
     return { state: restored, cfg: nextCfg };
   }
 
-  /* === IndexedDB（大量匯入 wynick27 萬詞 CSV）=== */
+  /* === IndexedDB（大量匯入 wynick27 萬詞 CSV ＋ 按 Tag 分批載入 GitHub 劇包快取）=== */
+  const PACK_STORE = 'story_packs';
+
   function openDB() {
     return new Promise((resolve) => {
       let settled = false;
       const done = (val) => { if (!settled) { settled = true; resolve(val); } };
-      setTimeout(() => done(null), 1200);
+      setTimeout(() => done(null), 1500);
       try {
         if (!window.indexedDB) return done(null);
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        const req = indexedDB.open(DB_NAME, 2);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
           if (!db.objectStoreNames.contains(VOCAB_STORE)) {
             const store = db.createObjectStore(VOCAB_STORE, { keyPath: 'id' });
             store.createIndex('level', 'level', { unique: false });
+          }
+          if (!db.objectStoreNames.contains(PACK_STORE)) {
+            db.createObjectStore(PACK_STORE, { keyPath: 'id' });
           }
         };
         req.onsuccess = () => done(req.result);
@@ -205,6 +210,59 @@ window.AkamiStorage = (() => {
   }
 
   let memImported = [];
+  let memPacks = new Map();
+
+  async function saveStoryPack(pack) {
+    if (!pack || !pack.id) return;
+    memPacks.set(pack.id, pack);
+    const db = await openDB();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(PACK_STORE, 'readwrite');
+        tx.objectStore(PACK_STORE).put(pack);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch {
+        resolve();
+      }
+    });
+  }
+
+  async function getStoryPacks() {
+    const db = await openDB();
+    if (!db) return Array.from(memPacks.values());
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(PACK_STORE, 'readonly');
+        const req = tx.objectStore(PACK_STORE).getAll();
+        req.onsuccess = () => {
+          const rows = req.result || [];
+          rows.forEach((p) => memPacks.set(p.id, p));
+          resolve(rows);
+        };
+        req.onerror = () => resolve(Array.from(memPacks.values()));
+      } catch {
+        resolve(Array.from(memPacks.values()));
+      }
+    });
+  }
+
+  async function deleteStoryPack(packId) {
+    memPacks.delete(packId);
+    const db = await openDB();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(PACK_STORE, 'readwrite');
+        tx.objectStore(PACK_STORE).delete(packId);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch {
+        resolve();
+      }
+    });
+  }
 
   async function saveImportedVocab(items) {
     const db = await openDB();
@@ -286,6 +344,9 @@ window.AkamiStorage = (() => {
     pullFromGist,
     loadGeminiKey,
     saveGeminiKey,
+    saveStoryPack,
+    getStoryPacks,
+    deleteStoryPack,
     saveImportedVocab,
     getImportedVocab,
     clearImportedVocab

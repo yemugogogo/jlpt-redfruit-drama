@@ -240,16 +240,98 @@ window.AkamiKana = (() => {
     '次': 'つぎ', '全': 'ぜん', '半': 'はん', '一': 'いち', '二': 'に', '三': 'さん',
     '四': 'よん', '五': 'ご', '六': 'ろく', '七': 'なな', '八': 'はち', '九': 'きゅう', '十': 'じゅう',
     '百': 'ひゃく', '千': 'せん', '万': 'まん', '億': 'おく', '円': 'えん', '私': 'わたし',
-    '俺': 'おれ', '僕': 'ぼく', '君': 'きみ', '彼': 'かれ', '誰': 'だれ', '何': 'なに'
+    '俺': 'おれ', '僕': 'ぼく', '君': 'きみ', '彼': 'かれ', '誰': 'だれ', '何': 'なに',
+    // v7.0.0 魔法世界／納尼亞／西幻惡役／古神民俗 劇包干擾項與複合詞精準讀音
+    '紹介状': 'しょうかいじょう', '感謝状': 'かんしゃじょう', '推薦状': 'すいせんじょう',
+    '効用': 'こうよう', 'に対して': 'にたいして', 'に関して': 'にかんして',
+    'に加えて': 'にくわえて', 'に及ばない': 'におよばない', 'に即して': 'にそくして',
+    'の至り': 'のいたり', '対して': 'たいして', '応じて': 'おうじて', '沿って': 'そって',
+    '業界': 'ぎょうかい', '限界': 'げんかい', '視界': 'しかい', '背景': 'はいけい',
+    '夜景': 'やけい', '風景': 'ふうけい', '情景': 'じょうけい', '背筋': 'せすじ',
+    '道筋': 'みちすじ', '筋道': 'すじみち', '信徒': 'しんと', '徒弟': 'とてい',
+    '使徒': 'しと', '領域': 'りょういき', '区域': 'くいき', '流域': 'りゅういき',
+    '海域': 'かいいき', '海峡': 'かいきょう', '居所': 'いどころ', '契機': 'けいき',
+    '輝き': 'かがやき', '呟き': 'つぶやき', '性質': 'せいしつ', '本質': 'ほんしつ',
+    '品質': 'ひんしつ', '魅力': 'みりょく', '勢力': 'せいりょく', '権力': 'けんりょく',
+    '体力': 'たいりょく', '武力': 'ぶりょく', '陽光': 'ようこう', '蛍光': 'けいこう',
+    '自業自得': 'じごうじとく', '以心伝心': 'いしんでんしん',
+    '格差': 'かくさ', '落差': 'らくさ', '段差': 'だんさ', '重量': 'じゅうりょう',
+    '容量': 'ようりょう', '大量': 'たいりょう', '被害': 'ひがい', '損害': 'そんがい',
+    '災害': 'さいがい', '失敗': 'しっぱい', '腐敗': 'ふはい', '惨敗': 'ざんぱい',
+    '交渉': 'こうしょう', '賠償': 'ばいしょう', '看護': 'かんご', '弁護': 'べんご',
+    '擁護': 'ようご', '虚無': 'きょむ', '注文': 'ちゅうもん', '論文': 'ろんぶん',
+    '公文': 'こうぶん', '寿命': 'じゅみょう', '技術': 'ぎじゅつ', '芸術': 'げいじゅつ',
+    '学術': 'がくじゅつ', '壮観': 'そうかん', '外観': 'がいかん', '客観': 'きゃっかん',
+    '解除': 'かいじょ', '解釈': 'かいしゃく', '以内': 'いない', '豊かさ': 'ゆたかさ',
+    '設置': 'せっち', '装置': 'そうち', '処置': 'しょち', '希望': 'きぼう',
+    '展望': 'てんぼう', '渇望': 'かつぼう', '一層': 'いっそう', '一律': 'いちりつ',
+    '権威': 'けんい', '行為': 'こうい', '執念': 'しゅうねん', '懸念': 'けねん',
+    '観念': 'かんねん', '携帯': 'けいたい', '地帯': 'ちたい', '熱帯': 'ねったい',
+    '信用': 'しんよう', '賞与': 'しょうよ', '霜': 'しも', '嵐': 'あらし',
+    '無謀': 'むぼう', '共謀': 'きょうぼう', '権謀': 'けんぼう', '調和': 'ちょうわ',
+    '緩和': 'かんわ', '融和': 'ゆうわ', '積雪': 'せきせつ', '除雪': 'じょせつ',
+    '吹雪': 'ふぶき', '落葉': 'らくよう', '紅葉': 'こうよう', '若葉': 'わかば',
+    '創造': 'そうぞう', '構造': 'こうぞう', '改造': 'かいぞう', '製造': 'せいぞう',
+    '捏造': 'ねつぞう', '完結': 'かんけつ', '団結': 'だんけつ', '驚愕': 'きょうがく',
+    '苦悩': 'くのう', '焦燥': 'しょうそう', '依存': 'いそん', '理想': 'りそう',
+    '感想': 'かんそう', '構想': 'こうそう', '無知': 'むち', '未知': 'みち',
+    '既知': 'きち', '満腹': 'まんぷく', '結束': 'けっそく', '規則': 'きそく',
+    '疑惑': 'ぎわく', '困惑': 'こんわく', '迷惑': 'めいわく', '憂慮': 'ゆうりょ',
+    '考慮': 'こうりょ', '探偵': 'たんてい', '内偵': 'ないてい', '機密': 'きみつ',
+    '親密': 'しんみつ', '厳密': 'げんみつ', '童話': 'どうわ', '対話': 'たいわ',
+    '発言': 'はつげん', '心配': 'しんぱい', '気配': 'けはい', '開発': 'かいはつ',
+    '爆発': 'ばくはつ', '挑発': 'ちょうはつ', '喜劇': 'きげき', '演劇': 'えんげき',
+    '歌劇': 'かげき', '活躍': 'かつやく', '飛躍': 'ひやく', '暗躍': 'あんやく',
+    '探検': 'たんけん', '体験': 'たいけん', '火薬': 'かやく', '新薬': 'しんやく',
+    '召喚': 'しょうかん', '誓い': 'ちかい', '収容': 'しゅうよう', '内容': 'ないよう',
+    '形容': 'けいよう', '規制': 'きせい', '体制': 'たいせい', '強制': 'きょうせい',
+    '真理': 'しんり', '倫理': 'りんり', '論理': 'ろんり', '魔導': 'まどう',
+    '同意': 'どうい', '合意': 'ごうい', '用意': 'ようい', '横顔': 'よこがお',
+    '素顔': 'すがお', '知識': 'ちしき', '常識': 'じょうしき', '認識': 'にんしき',
+    '回復': 'かいふく', '王座': 'おうざ', '保険': 'ほけん', '試験': 'しけん',
+    '刺激': 'しげき', '攻撃': 'こうげき', '功績': 'こうせき', '実績': 'じっせき',
+    '蓄積': 'ちくせき', '汗': 'あせ', '雫': 'しずく', '現状': 'げんじょう',
+    '症状': 'しょうじょう', '形状': 'けいじょう', '刑罰': 'けいばつ', '討伐': 'とうばつ',
+    '居住': 'きょじゅう', '定住': 'ていじゅう', '永住': 'えいじゅう', '兆し': 'きざし',
+    '曇り': 'くもり', '報酬': 'ほうしゅう', '派遣': 'はけん', '人権': 'じんけん',
+    '主権': 'しゅけん', '採取': 'さいしゅ', '奪取': 'だっしゅ', '摂取': 'せっしゅ',
+    '封印': 'ふういん', '調印': 'ちょういん', '抑圧': 'よくあつ', '重圧': 'じゅうあつ',
+    '血圧': 'けつあつ', '圧迫': 'あっぱく', '弾圧': 'だんあつ', '制圧': 'せいあつ',
+    '撤退': 'てったい', '後退': 'こうたい', '辞退': 'じたい', '単独': 'たんどく',
+    '独立': 'どくりつ', '独占': 'どくせん', '不振': 'ふしん', '懐柔': 'かいじゅう',
+    '籠絡': 'ろうらく', '同情': 'どうじょう', '感情': 'かんじょう', '表情': 'ひょうじょう',
+    '友情': 'ゆうじょう', '自慢': 'じまん', '怠慢': 'たいまん', '制約': 'せいやく',
+    '節約': 'せつやく', '解約': 'かいやく', '要約': 'ようやく', '財産': 'ざいさん',
+    '資産': 'しさん', '形式': 'けいしき', '書式': 'しょしき', '方式': 'ほうしき',
+    '戦略': 'せんりゃく', '攻略': 'こうりゃく', '省略': 'しょうりゃく', '絶滅': 'ぜつめつ',
+    '是非': 'ぜひ', '経費': 'けいひ', '奇跡': 'きせき', '軌跡': 'きせき',
+    '遺跡': 'いせき', '範囲': 'はんい', '周囲': 'しゅうい', '判断': 'はんだん',
+    '騒音': 'そうおん', '余韻': 'よいん', '淵源': 'えんげん', '辺境': 'へんきょう',
+    '習慣': 'しゅうかん', '慣習': 'かんしゅう', '直線': 'ちょくせん', '曲線': 'きょくせん',
+    '吸入': 'きゅうにゅう', '呼応': 'こおう', '潮流': 'ちょうりゅう', '満潮': 'まんちょう',
+    '干潮': 'かんちょう', '黒潮': 'くろしお', '迷路': 'めいろ', '報告': 'ほうこく',
+    '講壇': 'こうだん', '教壇': 'きょうだん', '花壇': 'かだん', '墓碑': 'ぼひ',
+    '記念碑': 'きねんひ', '合唱': 'がっしょう', '斉唱': 'せいしょう', '暗唱': 'あんしょう',
+    '促進': 'そくしん', '推進': 'すいしん', '薄暗': 'うすぐら', '発掘': 'はっくつ',
+    '採掘': 'さいくつ', '窮屈': 'きゅうくつ', '継承': 'けいしょう', '了承': 'りょうしょう',
+    '加害者': 'かがいしゃ', '容疑者': 'ようぎしゃ', '関係者': 'かんけいしゃ',
+    '上昇': 'じょうしょう', '炎上': 'えんじょう', '訓練': 'くんれん', '鍛錬': 'たんれん',
+    '洗練': 'せんれん', '錨': 'いかり', '網': 'あみ', '威厳': 'いげん',
+    '荘厳': 'そうごん', '厳粛': 'げんしゅく', '縁': 'えん', '誓': 'ちかい',
+    '夕暮れ': 'ゆうぐれ', '日暮れ': 'ひぐれ', '再開': 'さいかい', '大会': 'たいかい',
+    '面会': 'めんかい', '換気': 'かんき', '喚起': 'かんき', '寒気': 'さむけ',
+    '落': 'おと'
   };
 
   let cachedGlobalEntries = null;
+  let cachedEpCount = -1;
 
   function buildGlobalDictEntries() {
-    if (cachedGlobalEntries) return cachedGlobalEntries;
+    const eps = [...(window.AKAMI_EPISODES || []), ...(window.AKAMI_PACK_EPISODES || [])];
+    if (cachedGlobalEntries && cachedEpCount === eps.length) return cachedGlobalEntries;
+    cachedEpCount = eps.length;
     const map = new Map();
-    // 1. 先從所有已載入劇集的 <ruby> 萃取精準片語讀音
-    const eps = window.AKAMI_EPISODES || [];
+    // 1. 先從所有已載入劇集（含按 Tag 分批載入的 GitHub 劇包）萃取精準 <ruby> 讀音
     const rubyRe = /<ruby>([^<]+)<rt>([^<]+)<\/rt><\/ruby>/g;
     for (const ep of eps) {
       for (const s of (ep.scenes || [])) {
@@ -309,12 +391,11 @@ window.AkamiKana = (() => {
   /* 將任意一段日文轉為純平假名＋片假名（完整保留所有片假名！） */
   function toPureKana(text, scene = null) {
     if (!text) return '';
-    // 先把現有 <ruby>base<rt>rt</rt></ruby> 直接轉成 rt
     let res = String(text).replace(/<ruby>[^<]*<rt>([^<]*)<\/rt><\/ruby>/g, '$1');
     const kanjiRe = /[\u4e00-\u9faf\u3400-\u4dbf々]/;
     if (!kanjiRe.test(res)) return res;
 
-    // 合併本幕精準 ruby（同長度優先）與全域字典，嚴格依「字數最長優先」匹配，避免單字拆壞雙字詞
+    // 合併本幕精準 ruby 與全域字典，嚴格依「字數最長優先」匹配
     const merged = new Map(buildGlobalDictEntries());
     if (scene) {
       const re = /<ruby>([^<]+)<rt>([^<]+)<\/rt><\/ruby>/g;
@@ -322,9 +403,12 @@ window.AkamiKana = (() => {
       while ((m = re.exec(scene.fullRuby || '')) !== null) {
         if (m[1] && m[2]) merged.set(m[1], m[2]);
       }
-      if (scene.vocab && scene.vocab.word && scene.vocab.reading) {
-        const cleanW = String(scene.vocab.word).replace(/（.*?）|\(.*?\)/g, '').trim();
-        if (cleanW && kanjiRe.test(cleanW)) merged.set(cleanW, scene.vocab.reading);
+      for (const vKey of ['vocab', 'vocab2']) {
+        const vObj = scene[vKey];
+        if (vObj && vObj.word && vObj.reading) {
+          const cleanW = String(vObj.word).replace(/（.*?）|\(.*?\)/g, '').trim();
+          if (cleanW && kanjiRe.test(cleanW)) merged.set(cleanW, vObj.reading);
+        }
       }
     }
     const sorted = Array.from(merged.entries()).sort((a, b) => b[0].length - a[0].length);
@@ -335,58 +419,92 @@ window.AkamiKana = (() => {
     return res;
   }
 
-  /* 精準提取單幕的純假名切分（before / first / mid / second / after / full） */
+  function getSlotOrder(scene) {
+    if (scene && scene.vocab2) {
+      return Array.isArray(scene.slotOrder) && scene.slotOrder.length === 3
+        ? scene.slotOrder
+        : ['vocab', 'vocab2', 'grammar'];
+    }
+    return scene && scene.swapOrder ? ['grammar', 'vocab'] : ['vocab', 'grammar'];
+  }
+
+  function getSlotAnswer(scene, track) {
+    if (track === 'vocab') return scene.vocab?.answer || '';
+    if (track === 'vocab2') return scene.vocab2?.answer || '';
+    return scene.grammar?.answer || '';
+  }
+
+  /* 精準提取單幕的純假名切分（同時支援 2 槽與 3 槽「2單字＋1文法」！） */
   function extractSceneKanaParts(scene) {
-    const first = scene.swapOrder ? scene.grammar.answer : scene.vocab.answer;
-    const second = scene.swapOrder ? scene.vocab.answer : scene.grammar.answer;
-    const bLen = (scene.before || '').length;
-    const fLen = (first || '').length;
-    const mLen = (scene.mid || '').length;
-    const sLen = (second || '').length;
-    const aLen = (scene.after || '').length;
-    const expectedTotal = bLen + fLen + mLen + sLen + aLen;
+    const order = getSlotOrder(scene);
+    const segs = (scene.vocab2 && Array.isArray(scene.segments) && scene.segments.length === 4)
+      ? scene.segments
+      : [scene.before || '', scene.mid || '', scene.after || ''];
+    const answers = order.map((t) => getSlotAnswer(scene, t));
+
+    let expectedTotal = 0;
+    for (let i = 0; i < segs.length; i++) expectedTotal += (segs[i] || '').length;
+    for (let i = 0; i < answers.length; i++) expectedTotal += (answers[i] || '').length;
 
     const { tokens, plainLength } = parseRubyTokens(scene.fullRuby || '');
+    const outSegs = [];
+    const ansMap = {};
+
     if (plainLength === expectedTotal && tokens.length > 0) {
-      const p0 = 0;
-      const p1 = p0 + bLen;
-      const p2 = p1 + fLen;
-      const p3 = p2 + mLen;
-      const p4 = p3 + sLen;
-      const p5 = p4 + aLen;
+      let pos = 0;
+      for (let i = 0; i < order.length; i++) {
+        const sLen = (segs[i] || '').length;
+        outSegs.push(toPureKana(sliceKanaRange(tokens, pos, pos + sLen), scene));
+        pos += sLen;
+        const aLen = (answers[i] || '').length;
+        ansMap[order[i]] = toPureKana(sliceKanaRange(tokens, pos, pos + aLen), scene);
+        pos += aLen;
+      }
+      const lastLen = (segs[order.length] || '').length;
+      outSegs.push(toPureKana(sliceKanaRange(tokens, pos, pos + lastLen), scene));
+      const full = toPureKana(sliceKanaRange(tokens, 0, plainLength), scene);
       return {
-        before: toPureKana(sliceKanaRange(tokens, p0, p1), scene),
-        first: toPureKana(sliceKanaRange(tokens, p1, p2), scene),
-        mid: toPureKana(sliceKanaRange(tokens, p2, p3), scene),
-        second: toPureKana(sliceKanaRange(tokens, p3, p4), scene),
-        after: toPureKana(sliceKanaRange(tokens, p4, p5), scene),
-        full: toPureKana(sliceKanaRange(tokens, p0, p5), scene)
+        segments: outSegs,
+        answers: ansMap,
+        before: outSegs[0] || '',
+        first: ansMap[order[0]] || '',
+        mid: outSegs[1] || '',
+        second: ansMap[order[1]] || '',
+        after: outSegs[2] || '',
+        full
       };
     }
 
-    // Fallback：若自訂 AI 劇集未完全標註 ruby，改以字典逐段轉換
-    const before = toPureKana(scene.before || '', scene);
-    const firstK = toPureKana(first || '', scene);
-    const mid = toPureKana(scene.mid || '', scene);
-    const secondK = toPureKana(second || '', scene);
-    const after = toPureKana(scene.after || '', scene);
+    // Fallback：逐段轉換
+    let full = '';
+    for (let i = 0; i < order.length; i++) {
+      const sk = toPureKana(segs[i] || '', scene);
+      const ak = toPureKana(answers[i] || '', scene);
+      outSegs.push(sk);
+      ansMap[order[i]] = ak;
+      full += sk + ak;
+    }
+    const lastK = toPureKana(segs[order.length] || '', scene);
+    outSegs.push(lastK);
+    full += lastK;
     return {
-      before,
-      first: firstK,
-      mid,
-      second: secondK,
-      after,
-      full: `${before}${firstK}${mid}${secondK}${after}`
+      segments: outSegs,
+      answers: ansMap,
+      before: outSegs[0] || '',
+      first: ansMap[order[0]] || '',
+      mid: outSegs[1] || '',
+      second: ansMap[order[1]] || '',
+      after: outSegs[2] || '',
+      full
     };
   }
 
-  /* 轉換選項字串（若為答案本身且與 scene 對齊，優先使用精準 ruby 切分讀音） */
+  /* 轉換選項字串（支援 vocab / vocab2 / grammar 3 軌精準切分） */
   function formatChoice(opt, track, scene) {
     const parts = extractSceneKanaParts(scene);
-    const firstTrack = scene.swapOrder ? 'grammar' : 'vocab';
-    const targetAns = track === 'vocab' ? scene.vocab.answer : scene.grammar.answer;
-    if (opt === targetAns) {
-      return track === firstTrack ? parts.first : parts.second;
+    const targetAns = getSlotAnswer(scene, track);
+    if (opt === targetAns && parts.answers && parts.answers[track]) {
+      return parts.answers[track];
     }
     return toPureKana(opt, scene);
   }

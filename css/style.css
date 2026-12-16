@@ -508,6 +508,11 @@ ruby rt {
   background: var(--scarlet-soft);
   color: var(--scarlet);
 }
+.slot-pill.slot-vocab2.active-slot {
+  border-color: var(--gold);
+  background: rgba(234, 179, 8, 0.16);
+  color: var(--gold);
+}
 .slot-pill.slot-grammar.active-slot {
   border-color: var(--teal);
   background: var(--teal-soft);
@@ -517,6 +522,12 @@ ruby rt {
   border-style: solid;
   border-color: var(--scarlet);
   background: var(--scarlet-soft);
+  color: var(--text);
+}
+.slot-pill.filled-vocab2 {
+  border-style: solid;
+  border-color: var(--gold);
+  background: rgba(234, 179, 8, 0.14);
   color: var(--text);
 }
 .slot-pill.filled-grammar {
@@ -629,6 +640,42 @@ ruby rt {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-top: 10px;
+}
+
+.breakdown-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pack-shelf {
+  margin-bottom: 14px;
+  border-color: rgba(14, 165, 233, 0.35);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(168, 85, 247, 0.07));
+}
+
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.pack-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pack-card.loaded {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), var(--surface));
+}
+
+@media (max-width: 720px) {
+  .pack-grid, .breakdown-grid.cols-3 { grid-template-columns: 1fr; }
 }
 
 .track-pill {
