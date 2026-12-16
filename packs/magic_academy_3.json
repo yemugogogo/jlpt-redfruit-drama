@@ -1,0 +1,1442 @@
+{
+  "id": "pack_magic_academy_3",
+  "tag": "magic_world",
+  "version": "7.0.0",
+  "episodes": [
+    {
+      "id": "ep-pack-magic-academy-3",
+      "number": "EP.31",
+      "level": "N1",
+      "hasKeigo": true,
+      "isViralAdapted": true,
+      "isLongForm": true,
+      "isNovelLength": true,
+      "is3Slot": true,
+      "subGenre": "dogblood",
+      "seriesTag": "🪄 魔法世界3槽長卷・星輝魔導學院",
+      "genre": "romance",
+      "genreLabel": "🪄 魔法學院・3槽(2詞+1文法)",
+      "duration": "16 分鐘",
+      "title": "《星輝魔導學院錄（下卷完結篇）》古星靈聖殿決戰・皇室星血脈覺醒與星空求婚",
+      "hook": "星輝魔導三部曲最終大結局！20 幕史詩長卷 × 3 槽雙單字（40 個全新 N1–N3 單字＋20 個 N2/N1 壓軸文法＋王宮最高敬語）：三校聯軍遠征古聖殿、星皇血脈覺醒、雙星破咒與天文塔星空求婚！",
+      "cliffhanger": "銀河傾瀉在星輝天文塔上，銀髮學長單膝獻上星塵戒指。曾經被嘲笑無魔力的邊境庶女，終於在星光與愛意之中迎來屬於自己的永恆童話。（全三卷・完）",
+      "scenes": [
+        {
+          "speaker": "アルベルト校長",
+          "role": "揭開十七年前宮廷秘辛的院長",
+          "avatar": "📜",
+          "stage": "【第1幕・古星皇室遺孤的身世揭秘】星辰院長室燭火搖曳，アルベルト展開塵封十七年的王室密卷，望著アイリン鎖骨的銀金星紋，終於道出她被託付到邊境隱姓埋名的驚天身世！",
+          "segments": [
+            "古文書の",
+            "",
+            "語ろう。君こそ十七年前に失われた星皇室の",
+            "な継承者なのだ。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>古文書<rt>こもんじょ</rt></ruby>の<ruby>予言<rt>よげん</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>まえて<ruby>語<rt>かた</rt></ruby>ろう。<ruby>君<rt>きみ</rt></ruby>こそ<ruby>十七年前<rt>じゅうななねんまえ</rt></ruby>に<ruby>失<rt>うしな</rt></ruby>われた<ruby>星皇室<rt>せいこうしつ</rt></ruby>の<ruby>正当<rt>せいとう</rt></ruby>な<ruby>継承者<rt>けいしょうしゃ</rt></ruby>なのだ。",
+          "fullPlain": "古文書の予言を踏まえて語ろう。君こそ十七年前に失われた星皇室の正当な継承者なのだ。",
+          "zh": "就讓我基於古文書的預言如實道來吧。妳正是十七年前失落的星皇室正統繼承人。",
+          "ng": "第1拍「預言（よげん）」；第2拍 N2「基於～前提下（を踏まえて）」；第3拍「正統正當（せいとう）」！",
+          "vocab": {
+            "id": "v_mg3_01_yogen",
+            "word": "予言",
+            "reading": "よげん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "預言、先知預告",
+            "conjHint": "古文書の予言＝古籍預言",
+            "answer": "予言",
+            "distractors": [
+              "発言",
+              "助言",
+              "証言"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_01_seitou",
+            "word": "正当",
+            "reading": "せいとう",
+            "pos": "な形容詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "正當、正統合法",
+            "conjHint": "正当な継承者＝正統繼承人",
+            "answer": "正当",
+            "distractors": [
+              "妥当",
+              "相当",
+              "該当"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_wo_fumaete",
+            "pattern": "〜を踏まえて（ふまえて）",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "前提依據",
+            "meaning": "基於～、考量～的前提下",
+            "connection": "名詞＋を踏まえて",
+            "answer": "を踏まえて",
+            "distractors": [
+              "をよそに",
+              "をはじめ",
+              "を問わず"
+            ],
+            "nuance": "「古文書の予言を踏まえて」揭開庶女竟是失落皇女的宿命高潮！"
+          }
+        },
+        {
+          "speaker": "ヴィヴィアン",
+          "role": "號召三校菁英的純血盟友",
+          "avatar": "⚔️",
+          "stage": "【第2幕・三校菁英齊聚！聖殿討伐軍成軍】黑薔薇ノクス已用奪走的星盃碎片開啟地底古星靈聖殿！黎明鐘響，ヴィヴィアン站在中庭石階上，激動望向跨越校界並肩集結的各方王牌！",
+          "segments": [
+            "緋炎学院のセドリック王子",
+            "、三校の",
+            "たちが星辰塔の",
+            "に集結したわ！"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>緋炎学院<rt>ひえんがくいん</rt></ruby>のセドリック<ruby>王子<rt>おうじ</rt></ruby>をはじめ、<ruby>三校<rt>さんこう</rt></ruby>の<ruby>精鋭<rt>せいえい</rt></ruby>たちが<ruby>星辰塔<rt>せいしんとう</rt></ruby>の<ruby>中庭<rt>なかにわ</rt></ruby>に<ruby>集結<rt>しゅうけつ</rt></ruby>したわ！",
+          "fullPlain": "緋炎学院のセドリック王子をはじめ、三校の精鋭たちが星辰塔の中庭に集結したわ！",
+          "zh": "以緋炎學院的賽德里克王子為首，三校的頂尖菁英全數集結在星辰塔中庭了！",
+          "ng": "第1拍 N2「以～為首（をはじめ）」；第2拍「精銳菁英（せいえい）」；第3拍「中庭（なかにわ）」！",
+          "vocab": {
+            "id": "v_mg3_02_seiei",
+            "word": "精鋭",
+            "reading": "せいえい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "精銳、菁英部隊",
+            "conjHint": "三校の精鋭たち＝三校菁英們",
+            "answer": "精鋭",
+            "distractors": [
+              "新鋭",
+              "先鋭",
+              "気鋭"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_02_nakaniwa",
+            "word": "中庭",
+            "reading": "なかにわ",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "中庭、校園庭園",
+            "conjHint": "讀作 なかにわ",
+            "answer": "中庭",
+            "distractors": [
+              "校庭",
+              "宮廷",
+              "法廷"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_wo_hajime",
+            "pattern": "〜をはじめ（として）",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "代表列舉",
+            "meaning": "以～為首、包括～在內",
+            "connection": "名詞＋をはじめ",
+            "answer": "をはじめ",
+            "distractors": [
+              "を踏まえて",
+              "を込めて",
+              "を限りに"
+            ],
+            "nuance": "「〜をはじめ」舉出最具代表性的人物，瞬間烘托三校聯軍的史詩陣仗！"
+          }
+        },
+        {
+          "speaker": "クロード・ナイト",
+          "role": "破譯古聖殿碑文的銀髮首席",
+          "avatar": "⛩️",
+          "stage": "【第3幕・地底古星靈聖殿的禁忌石碑】沿著星光秘道深入地底，一座鑲滿星辰浮雕的巨門矗立眼前。クロード拂去石碑塵埃，冷靜唸出古代魔導師留下的嚴厲封印警語。",
+          "segments": [
+            "古星霊聖殿の",
+            "は極めて不安定",
+            "、許可なき者の",
+            "を固く禁ずる、と刻まれている。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>古星霊聖殿<rt>こせいれいせいでん</rt></ruby>の<ruby>封印<rt>ふういん</rt></ruby>は<ruby>極<rt>きわ</rt></ruby>めて<ruby>不安定<rt>ふあんてい</rt></ruby>につき、<ruby>許可<rt>きょか</rt></ruby>なき<ruby>者<rt>もの</rt></ruby>の<ruby>侵入<rt>しんにゅう</rt></ruby>を<ruby>固<rt>かた</rt></ruby>く<ruby>禁<rt>きん</rt></ruby>ずる、と<ruby>刻<rt>きざ</rt></ruby>まれている。",
+          "fullPlain": "古星霊聖殿の封印は極めて不安定につき、許可なき者の侵入を固く禁ずる、と刻まれている。",
+          "zh": "碑文上刻著：「因古星靈聖殿封印極為不穩，嚴禁未獲許可者擅自闖入。」",
+          "ng": "第1拍「封印（ふういん）」；第2拍 N2 公告理由「因為～（につき）」；第3拍「闖入侵入（しんにゅう）」！",
+          "vocab": {
+            "id": "v_mg3_03_fuuin",
+            "word": "封印",
+            "reading": "ふういん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "封印、封禁",
+            "conjHint": "讀作 ふういん",
+            "answer": "封印",
+            "distractors": [
+              "刻印",
+              "調印",
+              "押印"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_03_shinnyuu",
+            "word": "侵入",
+            "reading": "しんにゅう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "侵入、擅自闖入",
+            "conjHint": "無断侵入を禁ずる＝嚴禁闖入",
+            "answer": "侵入",
+            "distractors": [
+              "進入",
+              "導入",
+              "搬入"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_ni_tsuki",
+            "pattern": "〜につき",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "公告事由",
+            "meaning": "因為～（公告理由）／每～（比例單價）",
+            "connection": "名詞＋につき",
+            "answer": "につき",
+            "distractors": [
+              "につけ",
+              "につれ",
+              "に際し"
+            ],
+            "nuance": "石碑告示、商店牌匾最高頻的正式理由句型「〜につき」！"
+          }
+        },
+        {
+          "speaker": "アイリン・スター",
+          "role": "解讀星殿壁畫的星皇少女",
+          "avatar": "🌟",
+          "stage": "【第4幕・星月壁畫中隱藏的解咒關鍵】穿過星門長廊，牆上流轉的古老壁畫竟自動隨アイリン的星光亮起！她迅速破譯畫中符文，驚喜回頭望向クロード。",
+          "segments": [
+            "壁画の",
+            "を調べた",
+            "、暗影の血呪を完全に断つには星と闇の",
+            "が必要なの。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>壁画<rt>へきが</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べた<ruby>限<rt>かぎ</rt></ruby>りでは、<ruby>暗影<rt>あんえい</rt></ruby>の<ruby>血呪<rt>けつじゅ</rt></ruby>を<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>断<rt>た</rt></ruby>つには<ruby>星<rt>ほし</rt></ruby>と<ruby>闇<rt>やみ</rt></ruby>の<ruby>共鳴<rt>きょうめい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>なの。",
+          "fullPlain": "壁画の記録を調べた限りでは、暗影の血呪を完全に断つには星と闇の共鳴が必要なの。",
+          "zh": "就我查閱壁畫記載的範圍來看，要徹底斬斷暗影血咒，必須依靠星光與闇之力的共鳴。",
+          "ng": "第1拍「記錄記載（きろく）」；第2拍 N2 限定情報來源「在～範圍內（限りでは）」；第3拍「共鳴（きょうめい）」！",
+          "vocab": {
+            "id": "v_mg3_04_kiroku",
+            "word": "記録",
+            "reading": "きろく",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "記錄、記載",
+            "conjHint": "壁画の記録＝壁畫記載",
+            "answer": "記録",
+            "distractors": [
+              "記憶",
+              "収録",
+              "登録"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_04_kyoumei",
+            "word": "共鳴",
+            "reading": "きょうめい",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "共鳴、共振呼應",
+            "conjHint": "星と闇の共鳴＝星與闇的共鳴",
+            "answer": "共鳴",
+            "distractors": [
+              "悲鳴",
+              "声明",
+              "解明"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_kagiri_dewa",
+            "pattern": "〜限りでは",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "情報限定",
+            "meaning": "在～範圍之內（限定情報來源）",
+            "connection": "動詞辞書形・た形・ている＋限りでは",
+            "answer": "限りでは",
+            "distractors": [
+              "わりには",
+              "ばかりに",
+              "あげくに"
+            ],
+            "nuance": "「調べた限りでは」理性嚴謹地交代目前已知線索範圍！"
+          }
+        },
+        {
+          "speaker": "セドリック・ヴァル",
+          "role": "迎戰暗影魔像的緋炎王儲",
+          "avatar": "🔥",
+          "stage": "【第5幕・暗影魔像突襲！雪上加霜的結界】話音未落，大廳石柱轟然裂開，成群黑霧ゴーレム蜂擁撲來——更糟的是，聖殿內部的詛咒結界竟開始反吸眾人魔力！",
+          "segments": [
+            "無数の暗影ゴーレムが押し寄せる",
+            "、聖殿の",
+            "まで魔力を吸い取り始めた！実に",
+            "な状況だ！"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>無数<rt>むすう</rt></ruby>の<ruby>暗影<rt>あんえい</rt></ruby>ゴーレムが<ruby>押<rt>お</rt></ruby>し<ruby>寄<rt>よ</rt></ruby>せる<ruby>上<rt>うえ</rt></ruby>に、<ruby>聖殿<rt>せいでん</rt></ruby>の<ruby>結界<rt>けっかい</rt></ruby>まで<ruby>魔力<rt>まりょく</rt></ruby>を<ruby>吸<rt>す</rt></ruby>い<ruby>取<rt>と</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>めた！<ruby>実<rt>じつ</rt></ruby>に<ruby>厄介<rt>やっかい</rt></ruby>な<ruby>状況<rt>じょうきょう</rt></ruby>だ！",
+          "fullPlain": "無数の暗影ゴーレムが押し寄せる上に、聖殿の結界まで魔力を吸い取り始めた！実に厄介な状況だ！",
+          "zh": "不計其數的暗影魔像蜂擁而來，再加上連聖殿結界都開始吸取魔力！這局面實在太棘手了！",
+          "ng": "第1拍 N2 累加雪上加霜「再加上（上に）」；第2拍「結界（けっかい）」；第3拍「棘手麻煩（やっかい）」！",
+          "vocab": {
+            "id": "v_mg3_05_kekkai",
+            "word": "結界",
+            "reading": "けっかい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "結界、魔法屏障",
+            "conjHint": "聖殿の結界＝聖殿結界",
+            "answer": "結界",
+            "distractors": [
+              "限界",
+              "世界",
+              "政界"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_05_yakkai",
+            "word": "厄介",
+            "reading": "やっかい",
+            "pos": "名詞・な形容詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "棘手、難纏麻煩",
+            "conjHint": "厄介な状況＝棘手狀況",
+            "answer": "厄介",
+            "distractors": [
+              "紹介",
+              "仲介",
+              "誤解"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_ue_ni",
+            "pattern": "〜上に（うえに）",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "事態疊加",
+            "meaning": "而且、再加上（好上加好／雪上加霜）",
+            "connection": "普通形（な形な／名詞の）＋上に",
+            "answer": "上に",
+            "distractors": [
+              "わりに",
+              "うちに",
+              "たびに"
+            ],
+            "nuance": "「押し寄せる上に〜まで」完美呈現雪上加霜的緊迫戰況！"
+          }
+        },
+        {
+          "speaker": "ヴィヴィアン",
+          "role": "揮舞金色雷杖的倔強千金",
+          "avatar": "⚡",
+          "stage": "【第6幕・打不完的暗影再生魔像】ヴィヴィアン揮杖轟碎三頭黑霧魔像，然而散落的黑煙竟在眨眼間重新凝結成形，氣得她銀牙緊咬、額角滲汗！",
+          "segments": [
+            "雷撃でゴーレムを",
+            "する",
+            "、闇の霧から次々と",
+            "されてしまうわ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>雷撃<rt>らいげき</rt></ruby>でゴーレムを<ruby>撃破<rt>げきは</rt></ruby>するそばから、<ruby>闇<rt>やみ</rt></ruby>の<ruby>霧<rt>きり</rt></ruby>から<ruby>次々<rt>つぎつぎ</rt></ruby>と<ruby>再生<rt>さいせい</rt></ruby>されてしまうわ！",
+          "fullPlain": "雷撃でゴーレムを撃破するそばから、闇の霧から次々と再生されてしまうわ！",
+          "zh": "才剛用雷擊轟碎魔像，它們立刻又從黑霧裡接二連三地再生出來了！",
+          "ng": "第1拍「擊破打倒（げきは）」；第2拍 N1 徒勞循環「剛～完馬上又（そばから）」；第3拍「再生重組（さいせい）」！",
+          "vocab": {
+            "id": "v_mg3_06_gekiha",
+            "word": "撃破",
+            "reading": "げきは",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "擊破、擊潰",
+            "conjHint": "ゴーレムを撃破する＝擊破魔像",
+            "answer": "撃破",
+            "distractors": [
+              "破壊",
+              "突破",
+              "論破"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_06_saisei",
+            "word": "再生",
+            "reading": "さいせい",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "再生、重生修復",
+            "conjHint": "讀作 さいせい",
+            "answer": "再生",
+            "distractors": [
+              "発生",
+              "誕生",
+              "蘇生"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_narini_n1_soba_kara",
+            "pattern": "〜そばから",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "徒勞反覆",
+            "meaning": "剛～完馬上又（白費力氣的惡性循環）",
+            "connection": "動詞辞書形・た形＋そばから",
+            "answer": "そばから",
+            "distractors": [
+              "どころか",
+              "ものなら",
+              "ばかりに"
+            ],
+            "nuance": "「撃破するそばから再生される」生動演繹越打越多的無止境惡性循環！"
+          }
+        },
+        {
+          "speaker": "セドリック・ヴァル",
+          "role": "燃起緋炎披風獨自斷後的王子",
+          "avatar": "☄️",
+          "stage": "【第7幕・緋炎王子的瀟灑斷後】眼看祭壇暗光越來越強，セドリック瀟灑甩開燃燒的緋紅マント，與ヴィヴィアン聯手構築火雷防線，回頭朝アイリン與クロード朗聲大笑！",
+          "segments": [
+            "こんな雑兵に足止めされ",
+            "。俺の炎で",
+            "を開くから、二人は祭壇へ",
+            "しろ！"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "こんな<ruby>雑兵<rt>ぞうひょう</rt></ruby>に<ruby>足止<rt>あしど</rt></ruby>めされてはかなわない。<ruby>俺<rt>おれ</rt></ruby>の<ruby>炎<rt>ほのお</rt></ruby>で<ruby>突破口<rt>とっぱこう</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>くから、<ruby>二人<rt>ふたり</rt></ruby>は<ruby>祭壇<rt>さいだん</rt></ruby>へ<ruby>急行<rt>きゅうこう</rt></ruby>しろ！",
+          "fullPlain": "こんな雑兵に足止めされてはかなわない。俺の炎で突破口を開くから、二人は祭壇へ急行しろ！",
+          "zh": "要是老被這些雜兵拖住腳步可受不了！我用烈焰替你們殺出突破口，你們倆快趕去祭壇！",
+          "ng": "第1拍 N1 難以忍受「要是老是～可受不了（てはかなわない）」；第2拍「突破口（とっぱこう）」；第3拍「火速趕往（きゅうこう）」！",
+          "vocab": {
+            "id": "v_mg3_07_toppakou",
+            "word": "突破口",
+            "reading": "とっぱこう",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "突破口、突圍缺口",
+            "conjHint": "突破口を開く＝殺出突破口",
+            "answer": "突破口",
+            "distractors": [
+              "非常口",
+              "出入口",
+              "改札口"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_07_kyuukou",
+            "word": "急行",
+            "reading": "きゅうこう",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "火速趕往、急馳前往",
+            "conjHint": "祭壇へ急行する＝火速趕往祭壇",
+            "answer": "急行",
+            "distractors": [
+              "実行",
+              "決行",
+              "直行"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_te_wa_kanawanai",
+            "pattern": "〜てはかなわない",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "受不了狀態",
+            "meaning": "要是老是～可受不了！",
+            "connection": "動詞て形／い形くて／な形で＋はかなわない",
+            "answer": "てはかなわない",
+            "distractors": [
+              "てたまらない",
+              "て仕方がない",
+              "てばかりいる"
+            ],
+            "nuance": "「足止めされてはかなわない」帥氣展現王儲爭分奪秒的豪邁魄力！"
+          }
+        },
+        {
+          "speaker": "クロード・ナイト",
+          "role": "決戰門前遞上暖茶的溫柔學長",
+          "avatar": "🍵",
+          "stage": "【第8幕・最終門扉前的片刻星茶微溫】衝進最深處祭壇石門前，兩人稍作喘息。クロード從マント暗袋取出還帶著溫度的銀壺，替指尖冰涼的アイリン倒了一小杯清香星草茶。",
+          "segments": [
+            "最終決戦の",
+            "をほぐすには、温かい星草茶",
+            "な。一口飲んで",
+            "を高めろ。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>最終決戦<rt>さいしゅうけっせん</rt></ruby>の<ruby>緊張<rt>きんちょう</rt></ruby>をほぐすには、<ruby>温<rt>あたた</rt></ruby>かい<ruby>星草茶<rt>ほしくさちゃ</rt></ruby>に<ruby>限<rt>かぎ</rt></ruby>るな。<ruby>一口<rt>ひとくち</rt></ruby><ruby>飲<rt>の</rt></ruby>んで<ruby>集中<rt>しゅうちゅう</rt></ruby>を<ruby>高<rt>たか</rt></ruby>めろ。",
+          "fullPlain": "最終決戦の緊張をほぐすには、温かい星草茶に限るな。一口飲んで集中を高めろ。",
+          "zh": "要舒緩最終決戰前的緊繃情緒，果然還是溫熱的星草茶最管用。喝一口把專注力提起來吧。",
+          "ng": "第1拍「緊張緊繃（きんちょう）」；第2拍 N2 強烈推崇「還是～最棒了（に限る）」；第3拍「專注集中（しゅうちゅう）」！",
+          "vocab": {
+            "id": "v_mg3_08_kinchou",
+            "word": "緊張",
+            "reading": "きんちょう",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "緊張、緊繃",
+            "conjHint": "緊張をほぐす＝舒緩緊張",
+            "answer": "緊張",
+            "distractors": [
+              "主張",
+              "拡張",
+              "誇張"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_08_shuuchuu",
+            "word": "集中",
+            "reading": "しゅうちゅう",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "專注、集中精神",
+            "conjHint": "集中を高める＝提升專注力",
+            "answer": "集中",
+            "distractors": [
+              "熱中",
+              "命中",
+              "夢中"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_ni_kagiru",
+            "pattern": "〜に限る",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "私心首選",
+            "meaning": "還是～最棒了！（強烈主觀推崇）",
+            "connection": "名詞／動詞辞書形・ない形＋に限る",
+            "answer": "に限る",
+            "distractors": [
+              "に過ぎない",
+              "に違いない",
+              "に決まっている"
+            ],
+            "nuance": "決戰前夕那杯溫熱星草茶，把冷面學長藏在細節裡的寵溺寫到極致！"
+          }
+        },
+        {
+          "speaker": "黒薔薇の仮面・ノクス",
+          "role": "摘下面具的奈特家叛逆叔父",
+          "avatar": "🌑",
+          "stage": "【第9幕・祭壇揭面！黑薔薇竟是奈特家亡叔】石門轟然推開，穹頂星盤已被黑蝕クリスタル籠罩！ノクス緩緩摘下黑薔薇面具，露出一張與クロード有三分相似卻滿佈黑紋的瘋狂面孔！",
+          "segments": [
+            "小娘の星光など、古の暗影神の",
+            "",
+            "！今こそ世界の",
+            "を闇に塗り替えてやる！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>小娘<rt>こむすめ</rt></ruby>の<ruby>星光<rt>せいこう</rt></ruby>など、<ruby>古<rt>いにしえ</rt></ruby>の<ruby>暗影神<rt>あんえいしん</rt></ruby>の<ruby>威光<rt>いこう</rt></ruby>に<ruby>及<rt>およ</rt></ruby>ばない！<ruby>今<rt>いま</rt></ruby>こそ<ruby>世界<rt>せかい</rt></ruby>の<ruby>秩序<rt>ちつじょ</rt></ruby>を<ruby>闇<rt>やみ</rt></ruby>に<ruby>塗<rt>ぬ</rt></ruby>り<ruby>替<rt>か</rt></ruby>えてやる！",
+          "fullPlain": "小娘の星光など、古の暗影神の威光に及ばない！今こそ世界の秩序を闇に塗り替えてやる！",
+          "zh": "區區小丫頭的星光，根本比不上遠古暗影神的威光！就在今日，我要將世界秩序徹底改寫為永夜！",
+          "ng": "第1拍「威嚴光芒（いこう）」；第2拍 N1「比不上～（に及ばない）」；第3拍「秩序（ちつじょ）」！",
+          "vocab": {
+            "id": "v_mg3_09_ikou",
+            "word": "威光",
+            "reading": "いこう",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "威光、威嚴光芒",
+            "conjHint": "讀作 いこう",
+            "answer": "威光",
+            "distractors": [
+              "栄光",
+              "観光",
+              "逆光"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_09_chitsujo",
+            "word": "秩序",
+            "reading": "ちつじょ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "秩序、法則規範",
+            "conjHint": "世界の秩序＝世界秩序",
+            "answer": "秩序",
+            "distractors": [
+              "順序",
+              "序列",
+              "序盤"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_oyobanai",
+            "pattern": "〜に及ばない",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "望塵莫及",
+            "meaning": "比不上～／無須（做到某步）",
+            "connection": "名詞／動詞辞書形＋に及ばない",
+            "answer": "に及ばない",
+            "distractors": [
+              "に堪えない",
+              "に過ぎない",
+              "に際して"
+            ],
+            "nuance": "「威光に及ばない」呈現最終大反派傲視眾生的狂妄壓迫感！"
+          }
+        },
+        {
+          "speaker": "黒薔薇の仮面・ノクス",
+          "role": "召喚黑蝕漩渦的狂妄黑巫師",
+          "avatar": "🌀",
+          "stage": "【第10幕・黑蝕降臨儀式！狂妄的挑釁】黑蝕クリスタル高速旋轉，撕裂祭壇穹頂召喚出吞天黑渦！ノクス張開雙臂狂笑，料定兩個年輕魔導師絕不可能阻止千年暗影儀式！",
+          "segments": [
+            "千年の暗影",
+            "を止められる",
+            "止めてみろ！お前たちの無謀な",
+            "など無意味だ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>千年<rt>せんねん</rt></ruby>の<ruby>暗影<rt>あんえい</rt></ruby><ruby>儀式<rt>ぎしき</rt></ruby>を<ruby>止<rt>と</rt></ruby>められるものなら<ruby>止<rt>と</rt></ruby>めてみろ！お<ruby>前<rt>まえ</rt></ruby>たちの<ruby>無謀<rt>むぼう</rt></ruby>な<ruby>抵抗<rt>ていこう</rt></ruby>など<ruby>無意味<rt>むいみ</rt></ruby>だ！",
+          "fullPlain": "千年の暗影儀式を止められるものなら止めてみろ！お前たちの無謀な抵抗など無意味だ！",
+          "zh": "這場千年暗影儀式，你們真有本事阻止的話就試試看啊！你們魯莽的抵抗根本毫無意義！",
+          "ng": "第1拍「儀式（ぎしき）」；第2拍 N1 挑釁假定「如果真辦得到的話（ものなら）」；第3拍「抵抗（ていこう）」！",
+          "vocab": {
+            "id": "v_mg3_10_gishiki",
+            "word": "儀式",
+            "reading": "ぎしき",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "儀式、典禮",
+            "conjHint": "讀作 ぎしき",
+            "answer": "儀式",
+            "distractors": [
+              "形式",
+              "様式",
+              "数式"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_10_teikou",
+            "word": "抵抗",
+            "reading": "ていこう",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "抵抗、反抗",
+            "conjHint": "無謀な抵抗＝魯莽的抵抗",
+            "answer": "抵抗",
+            "distractors": [
+              "対抗",
+              "反抗",
+              "抗議"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ga_saigo_n1_mono_nara",
+            "pattern": "V可能形＋ものなら",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "挑釁假設",
+            "meaning": "如果真能～的話（明知極難）",
+            "connection": "動詞可能形＋ものなら",
+            "answer": "ものなら",
+            "distractors": [
+              "ものだから",
+              "ものか",
+              "ものの"
+            ],
+            "nuance": "「止められるものなら止めてみろ」是 N1 動詞可能形＋ものなら最經典挑釁台詞！"
+          }
+        },
+        {
+          "speaker": "クロード・ナイト",
+          "role": "直面家族宿怨的冷峻學長",
+          "avatar": "🗡️",
+          "stage": "【第11幕・看穿宿敵虛弱的銀色反擊】面對親叔父的瘋狂嘲弄，クロード非但毫無懼色，反而舉起銀杖擋在アイリン身前，一語刺穿ノクス其實早已被詛咒遺物吞噬心智的悲哀真相！",
+          "segments": [
+            "闇の支配者を名乗る",
+            "、所詮は呪われた",
+            "に縛られた過去の",
+            "に過ぎない。"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>闇<rt>やみ</rt></ruby>の<ruby>支配者<rt>しはいしゃ</rt></ruby>を<ruby>名乗<rt>なの</rt></ruby>るといったところで、<ruby>所詮<rt>しょせん</rt></ruby>は<ruby>呪<rt>のろ</rt></ruby>われた<ruby>遺物<rt>いぶつ</rt></ruby>に<ruby>縛<rt>しば</rt></ruby>られた<ruby>過去<rt>かこ</rt></ruby>の<ruby>亡霊<rt>ぼうれい</rt></ruby>に<ruby>過<rt>す</rt></ruby>ぎない。",
+          "fullPlain": "闇の支配者を名乗るといったところで、所詮は呪われた遺物に縛られた過去の亡霊に過ぎない。",
+          "zh": "話雖自稱黑暗支配者，充其量也不過是被詛咒遺物束縛的昔日亡靈罷了。",
+          "ng": "第1拍 N1 輕描淡寫貶低「話雖說是～充其量（といったところで）」；第2拍「遺物（いぶつ）」；第3拍「亡靈（ぼうれい）」！",
+          "vocab": {
+            "id": "v_mg3_11_ibutsu",
+            "word": "遺物",
+            "reading": "いぶつ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "遺物、遠古殘留物",
+            "conjHint": "呪われた遺物＝被詛咒的遺物",
+            "answer": "遺物",
+            "distractors": [
+              "異物",
+              "産物",
+              "偽物"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_11_bourei",
+            "word": "亡霊",
+            "reading": "ぼうれい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "亡靈、幽靈",
+            "conjHint": "過去の亡霊＝過去的亡靈",
+            "answer": "亡霊",
+            "distractors": [
+              "精霊",
+              "心霊",
+              "悪霊"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_to_shita_tokoro_de",
+            "pattern": "〜といったところで",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "充其量限度",
+            "meaning": "話雖說是～充其量也不過～",
+            "connection": "普通形（名詞直接接）＋といったところで",
+            "answer": "といったところで",
+            "distractors": [
+              "というよりも",
+              "と相まって",
+              "とあって"
+            ],
+            "nuance": "「名乗るといったところで、所詮は…」冷峻學長毒舌拆台一擊斃命！"
+          }
+        },
+        {
+          "speaker": "アイリン・スター",
+          "role": "皇室星血脈完全覺醒的少女",
+          "avatar": "✨",
+          "stage": "【第12幕・血脈全開！星光皇女的覺醒】ノクス惱羞成怒射出暗影毒槍，クロード飛身替アイリン擋下一擊肩頭染血！悲憤交織的瞬間，アイリン鎖骨的皇室星紋徹底炸裂銀金光海，席捲整座聖殿！",
+          "segments": [
+            "聖殿の天井から",
+            "の魔法陣",
+            "、目覚めた皇室の星光が眩く",
+            "していく！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>聖殿<rt>せいでん</rt></ruby>の<ruby>天井<rt>てんじょう</rt></ruby>から<ruby>足元<rt>あしもと</rt></ruby>の<ruby>魔法陣<rt>まほうじん</rt></ruby>に<ruby>至<rt>いた</rt></ruby>るまで、<ruby>目覚<rt>めざ</rt></ruby>めた<ruby>皇室<rt>こうしつ</rt></ruby>の<ruby>星光<rt>せいこう</rt></ruby>が<ruby>眩<rt>まぶ</rt></ruby>く<ruby>充満<rt>じゅうまん</rt></ruby>していく！",
+          "fullPlain": "聖殿の天井から足元の魔法陣に至るまで、目覚めた皇室の星光が眩く充満していく！",
+          "zh": "從聖殿穹頂一路到腳下的魔法陣無一遺漏，覺醒的皇室星光正耀眼充盈每個角落！",
+          "ng": "第1拍「腳下（あしもと）」；第2拍 N1 無所不包「上至～下至～（に至るまで）」；第3拍「充盈充滿（じゅうまん）」！",
+          "vocab": {
+            "id": "v_mg3_12_ashimoto",
+            "word": "足元",
+            "reading": "あしもと",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "腳下、腳邊",
+            "conjHint": "讀作 あしもと",
+            "answer": "足元",
+            "distractors": [
+              "手元",
+              "根元",
+              "地元"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_12_juuman",
+            "word": "充満",
+            "reading": "じゅうまん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "充滿、充盈彌漫",
+            "conjHint": "星光が充満する＝星光充盈空間",
+            "answer": "充満",
+            "distractors": [
+              "満員",
+              "肥満",
+              "不満"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_itatte_wa",
+            "pattern": "〜に至るまで",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "全面涵蓋",
+            "meaning": "上至～下至～（無所不包）",
+            "connection": "名詞＋に至るまで",
+            "answer": "に至るまで",
+            "distractors": [
+              "に際して",
+              "に基づいて",
+              "に先立って"
+            ],
+            "nuance": "「天井から足元に至るまで」以宏大空間跨度定格星皇血脈覺醒的史詩畫面！"
+          }
+        },
+        {
+          "speaker": "古代星靈",
+          "role": "自星木魔杖現身的初代星皇之靈",
+          "avatar": "🪽",
+          "stage": "【第13幕・古星靈降臨！星皇公主的加冕】銀白星輝凝聚成初代星皇的虛影，光翼緩緩展開，她望著頭頂凝結出星光ティアラ的アイリン，發出滿含敬畏與欣喜的詠嘆！",
+          "segments": [
+            "この",
+            "なる",
+            "こそ、千年待ち望んだ星皇の再来",
+            "！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "この<ruby>神聖<rt>しんせい</rt></ruby>なるお<ruby>姿<rt>すがた</rt></ruby>こそ、<ruby>千年<rt>せんねん</rt></ruby><ruby>待<rt>ま</rt></ruby>ち<ruby>望<rt>のぞ</rt></ruby>んだ<ruby>星皇<rt>せいこう</rt></ruby>の<ruby>再来<rt>さいらい</rt></ruby>ではあるまいか！",
+          "fullPlain": "この神聖なるお姿こそ、千年待ち望んだ星皇の再来ではあるまいか！",
+          "zh": "如此神聖耀眼的尊姿，莫非正是我們企盼千年的星皇再世嗎！",
+          "ng": "第1拍「神聖（しんせい）」；第2拍尊敬語「尊姿身影（お姿）」；第3拍 N1 古雅推測「難道不是～嗎（ではあるまいか）」！",
+          "vocab": {
+            "id": "v_mg3_13_shinsei",
+            "word": "神聖",
+            "reading": "しんせい",
+            "pos": "名詞・な形容詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "神聖、莊嚴聖潔",
+            "conjHint": "神聖なる＝神聖的（文雅說法）",
+            "answer": "神聖",
+            "distractors": [
+              "新生",
+              "申請",
+              "真正"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_13_osugata",
+            "word": "お姿",
+            "reading": "おすがた",
+            "pos": "名詞・尊敬語（N2）",
+            "level": "N2",
+            "isKeigo": true,
+            "meaning": "（尊貴之人的）身影、尊姿",
+            "conjHint": "敬語前綴「お＋姿」",
+            "answer": "お姿",
+            "distractors": [
+              "お召し",
+              "お言葉",
+              "お気持ち"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_dewa_arumaika",
+            "pattern": "〜ではあるまいか",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "文雅推測",
+            "meaning": "難道不是～嗎？（文雅推測）",
+            "connection": "名詞・な形＋ではあるまいか／動詞辞書形＋まいか",
+            "answer": "ではあるまいか",
+            "distractors": [
+              "には当たらない",
+              "に過ぎない",
+              "どころではない"
+            ],
+            "nuance": "「〜ではあるまいか」與尊敬語「お姿」完美營造古老星靈降臨的神話莊嚴感！"
+          }
+        },
+        {
+          "speaker": "アイリン・スター",
+          "role": "與クロード雙杖共鳴的星皇公主",
+          "avatar": "🌠",
+          "stage": "【第14幕・雙星淨化！貫穿永夜的終極魔咒】クロード忍痛站起，將銀手覆上她緊握星木ワンド的手背——星光與暗影首次化作璀璨雙星共鳴！アイリン凌空直指ノクス，宣判黑暗終結！",
+          "segments": [
+            "恐怖で人を縛る",
+            "な力など、星光の絆の前では恐れる",
+            "！これで",
+            "をつける！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>恐怖<rt>きょうふ</rt></ruby>で<ruby>人<rt>ひと</rt></ruby>を<ruby>縛<rt>しば</rt></ruby>る<ruby>卑怯<rt>ひきょう</rt></ruby>な<ruby>力<rt>ちから</rt></ruby>など、<ruby>星光<rt>せいこう</rt></ruby>の<ruby>絆<rt>きずな</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>では<ruby>恐<rt>おそ</rt></ruby>れるに<ruby>足<rt>た</rt></ruby>りない！これで<ruby>決着<rt>けっちゃく</rt></ruby>をつける！",
+          "fullPlain": "恐怖で人を縛る卑怯な力など、星光の絆の前では恐れるに足りない！これで決着をつける！",
+          "zh": "靠恐懼束縛人心的卑鄙力量，在星光羈絆面前根本不足為懼！就用這一擊做個了斷！",
+          "ng": "第1拍「卑鄙怯懦（ひきょう）」；第2拍 N1「不值一提／不足為懼（に足りない）」；第3拍「了斷決戰結果（けっちゃく）」！",
+          "vocab": {
+            "id": "v_mg3_14_hikyou",
+            "word": "卑怯",
+            "reading": "ひきょう",
+            "pos": "名詞・な形容詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "卑鄙、膽小無恥",
+            "conjHint": "卑怯な力＝卑鄙的力量",
+            "answer": "卑怯",
+            "distractors": [
+              "秘境",
+              "異境",
+              "逆境"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_14_kecchaku",
+            "word": "決着",
+            "reading": "けっちゃく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "了斷、解決分出勝負",
+            "conjHint": "決着をつける＝做個了斷",
+            "answer": "決着",
+            "distractors": [
+              "到着",
+              "定着",
+              "密着"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_tarinai",
+            "pattern": "〜に足りない／〜に足る",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "不值一提",
+            "meaning": "不值一提／值得～",
+            "connection": "動詞辞書形／名詞＋に足りない・に足る",
+            "answer": "に足りない",
+            "distractors": [
+              "に堪えない",
+              "に過ぎない",
+              "に違いない"
+            ],
+            "nuance": "「恐れるに足りない（不足為懼）」女主開大絕招的霸氣高光名句！"
+          }
+        },
+        {
+          "speaker": "黒薔薇の仮面・ノクス",
+          "role": "暗影瓦解後幡然悔悟的敗者",
+          "avatar": "🥀",
+          "stage": "【第15幕・黑蝕崩碎！執念與怨恨的終幕】雙星淨化光柱貫穿黑蝕クリスタル，暗影漩渦轟然化為萬點星塵。失去黑魔力的ノクス跪倒在祭壇石磚上，望著自己蒼老的雙手露出苦笑。",
+          "segments": [
+            "全てを失ったこの",
+            "",
+            "ようやく、憎しみに囚われた己の",
+            "に気づくとはな……。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>全<rt>すべ</rt></ruby>てを<ruby>失<rt>うしな</rt></ruby>ったこの<ruby>段階<rt>だんかい</rt></ruby>に<ruby>至<rt>いた</rt></ruby>ってようやく、<ruby>憎<rt>にく</rt></ruby>しみに<ruby>囚<rt>とら</rt></ruby>われた<ruby>己<rt>おのれ</rt></ruby>の<ruby>過<rt>あやま</rt></ruby>ちに<ruby>気<rt>き</rt></ruby>づくとはな……。",
+          "fullPlain": "全てを失ったこの段階に至ってようやく、憎しみに囚われた己の過ちに気づくとはな……。",
+          "zh": "直到失去一切的這步田地，我竟然才終於看清自己被憎恨蒙蔽的過錯啊……。",
+          "ng": "第1拍「階段田地（だんかい）」；第2拍 N1「直到如此地步才（に至って）」；第3拍「過錯錯誤（あやまち）」！",
+          "vocab": {
+            "id": "v_mg3_15_dankai",
+            "word": "段階",
+            "reading": "だんかい",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "階段、地步",
+            "conjHint": "この段階に至って＝到了這步田地",
+            "answer": "段階",
+            "distractors": [
+              "階段",
+              "階級",
+              "境界"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_15_ayamachi",
+            "word": "過ち",
+            "reading": "あやまち",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "過錯、重大失誤",
+            "conjHint": "己の過ちに気づく＝察覺自身過錯",
+            "answer": "過ち",
+            "distractors": [
+              "誤り",
+              "偽り",
+              "始まり"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_itattemo",
+            "pattern": "〜に至って（いたって）／〜に至っては",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "事態極致",
+            "meaning": "直到（如此嚴重地步）才／說到～甚至更誇張",
+            "connection": "名詞／動詞辞書形＋に至って（は）",
+            "answer": "に至って",
+            "distractors": [
+              "に沿って",
+              "に応じて",
+              "にわたって"
+            ],
+            "nuance": "「この段階に至ってようやく」常帶「為時已晚」的蒼涼感嘆，替反派畫下深刻餘韻！"
+          }
+        },
+        {
+          "speaker": "クロード・ナイト",
+          "role": "血咒徹底淨化、含淚擁抱她的學長",
+          "avatar": "🤍",
+          "stage": "【第16幕・千年血咒灰飛煙滅！淚眼相擁】隨著暗影核心碎裂，纏繞クロード手腕多年的漆黑咒紋化為點點銀光徹底消失！他難以置信地望著光潔如初的手腕，隨即緊緊將アイリン擁入懷中。",
+          "segments": [
+            "一族を縛り続けた呪いが",
+            "した今、君への深い",
+            "",
+            "……本当にありがとう。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>一族<rt>いちぞく</rt></ruby>を<ruby>縛<rt>しば</rt></ruby>り<ruby>続<rt>つづ</rt></ruby>けた<ruby>呪<rt>のろ</rt></ruby>いが<ruby>消滅<rt>しょうめつ</rt></ruby>した<ruby>今<rt>いま</rt></ruby>、<ruby>君<rt>きみ</rt></ruby>への<ruby>深<rt>ふか</rt></ruby>い<ruby>感動<rt>かんどう</rt></ruby>に<ruby>堪<rt>た</rt></ruby>えない……<ruby>本当<rt>ほんとう</rt></ruby>にありがとう。",
+          "fullPlain": "一族を縛り続けた呪いが消滅した今、君への深い感動に堪えない……本当にありがとう。",
+          "zh": "束縛家族世代的詛咒徹底消散的此刻，我對妳滿懷難以言喻的深深感動……真的謝謝妳。",
+          "ng": "第1拍「消滅消失（しょうめつ）」；第2拍「感動（かんどう）」；第3拍 N1 情感溢滿「不勝感激／難以承受這份感動（に堪えない）」！",
+          "vocab": {
+            "id": "v_mg3_16_shoumetsu",
+            "word": "消滅",
+            "reading": "しょうめつ",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "消滅、徹底消失",
+            "conjHint": "呪いが消滅する＝詛咒徹底消失",
+            "answer": "消滅",
+            "distractors": [
+              "絶滅",
+              "壊滅",
+              "撲滅"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_16_kandou",
+            "word": "感動",
+            "reading": "かんどう",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "感動、深受觸動",
+            "conjHint": "感動に堪えない＝感動不已",
+            "answer": "感動",
+            "distractors": [
+              "衝動",
+              "行動",
+              "鼓動"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_taenai",
+            "pattern": "〜に堪えない（たえない）",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "情感極深",
+            "meaning": "不堪～（難以忍受）／不勝（感激／遺憾）",
+            "connection": "名詞／動詞辞書形＋に堪えない",
+            "answer": "に堪えない",
+            "distractors": [
+              "に足りない",
+              "に及ばない",
+              "に限らない"
+            ],
+            "nuance": "「感謝／感動に堪えない」屬正面極致情感，別和「見るに堪えない（不忍卒睹）」搞混！"
+          }
+        },
+        {
+          "speaker": "アルベルト校長",
+          "role": "在王國授勳大典宣讀勅令的院長",
+          "avatar": "🎖️",
+          "stage": "【第17幕・王國星徽授勳！星皇公主復籍】七日後，星輝魔導學院大禮堂張燈結綵，國王陛下親臨觀禮！アルベルト校長展開金邊王室捲軸，莊嚴宣告恢復アイリン的星皇公主身分！",
+          "segments": [
+            "国王陛下の",
+            "のもと、聖殿の",
+            "",
+            "アイリン姫の皇籍回復を宣言いたします！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>国王陛下<rt>こくおうへいか</rt></ruby>のご<ruby>臨席<rt>りんせき</rt></ruby>のもと、<ruby>聖殿<rt>せいでん</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>に<ruby>即<rt>そく</rt></ruby>してアイリン<ruby>姫<rt>ひめ</rt></ruby>の<ruby>皇籍回復<rt>こうせきかいふく</rt></ruby>を<ruby>宣言<rt>せんげん</rt></ruby>いたします！",
+          "fullPlain": "国王陛下のご臨席のもと、聖殿の事実に即してアイリン姫の皇籍回復を宣言いたします！",
+          "zh": "在國王陛下的親臨見證下，謹依據古聖殿的真實事蹟，正式宣告恢復愛琳公主的皇籍身分！",
+          "ng": "第1拍 N1 最高尊敬語「親臨出席（ご臨席）」；第2拍「事實真相（じじつ）」；第3拍 N1「切合依據（に即して）」！",
+          "vocab": {
+            "id": "v_mg3_17_gorinseki",
+            "word": "ご臨席",
+            "reading": "ごりんせき",
+            "pos": "名詞・尊敬語（N1）",
+            "level": "N1",
+            "isKeigo": true,
+            "meaning": "（貴賓、君王）親臨出席",
+            "conjHint": "最高級典禮尊敬語「ご臨席のもと」",
+            "answer": "ご臨席",
+            "distractors": [
+              "ご欠席",
+              "ご着席",
+              "ご退席"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_17_jijitsu",
+            "word": "事実",
+            "reading": "じじつ",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "事實、真實情況",
+            "conjHint": "事実に即して＝切合事實",
+            "answer": "事実",
+            "distractors": [
+              "現実",
+              "誠実",
+              "着実"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_sokushite",
+            "pattern": "〜に即して（そくして）",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "切合實情",
+            "meaning": "切合（事實／現況）、不偏離～",
+            "connection": "名詞＋に即して",
+            "answer": "に即して",
+            "distractors": [
+              "に反して",
+              "に代わって",
+              "に比べて"
+            ],
+            "nuance": "「事実に即して」搭配「ご臨席」呈現王宮典禮的莊重公信力！"
+          }
+        },
+        {
+          "speaker": "アイリン・スター",
+          "role": "頭戴星光王冠致謝的星皇公主",
+          "avatar": "👸",
+          "stage": "【第18幕・星皇公主的典禮謝詞！榮幸之至】換上鑲滿銀星的純白禮袍、頭戴星光ティアラ的アイリン，向國王、師長與滿場歡呼的同學深深一鞠躬，清亮嗓音帶著謙遜與尊貴。",
+          "segments": [
+            "皆様の温かい",
+            "を賜り、まさに",
+            "",
+            "でございます。心より御礼申し上げます。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>皆様<rt>みなさま</rt></ruby>の<ruby>温<rt>あたた</rt></ruby>かい<ruby>支援<rt>しえん</rt></ruby>を<ruby>賜<rt>たまわ</rt></ruby>り、まさに<ruby>光栄<rt>こうえい</rt></ruby>の<ruby>至<rt>いた</rt></ruby>りでございます。<ruby>心<rt>こころ</rt></ruby>より<ruby>御礼<rt>おんれい</rt></ruby><ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます。",
+          "fullPlain": "皆様の温かい支援を賜り、まさに光栄の至りでございます。心より御礼申し上げます。",
+          "zh": "蒙受諸位溫暖的支持與厚愛，實乃無上光榮之至。謹致上最由衷的謝意。",
+          "ng": "第1拍「支持援助（しえん）」；第2拍正式敬語「光榮榮幸（こうえい）」；第3拍 N1 頂級敬語「～之至（の至り）」！",
+          "vocab": {
+            "id": "v_mg3_18_shien",
+            "word": "支援",
+            "reading": "しえん",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "支援、支持協助",
+            "conjHint": "温かい支援を賜る＝蒙受溫暖支持",
+            "answer": "支援",
+            "distractors": [
+              "応援",
+              "救援",
+              "後援"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_18_kouei",
+            "word": "光栄",
+            "reading": "こうえい",
+            "pos": "名詞・な形容詞・敬語（N1）",
+            "level": "N1",
+            "isKeigo": true,
+            "meaning": "光榮、無上榮幸",
+            "conjHint": "光栄の至りでございます＝榮幸之至",
+            "answer": "光栄",
+            "distractors": [
+              "繁栄",
+              "共栄",
+              "栄華"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_no_itari",
+            "pattern": "〜の至り（いたり）",
+            "level": "N1",
+            "isKeigo": true,
+            "family": "典雅敬語極致",
+            "meaning": "～之至（文雅敬語極致）",
+            "connection": "名詞＋の至り",
+            "answer": "の至り",
+            "distractors": [
+              "の極み",
+              "の末に",
+              "のかぎり"
+            ],
+            "nuance": "「光栄の至りでございます」是 N1 最高格調致謝金句，公主氣度滿分！"
+          }
+        },
+        {
+          "speaker": "ヴィヴィアン",
+          "role": "舉杯祝福摯友的純血閨蜜",
+          "avatar": "🥂",
+          "stage": "【第19幕・畢業星火晚宴與摯友碰杯】盛夏星光晚宴煙火綻放城堡夜空！ヴィヴィアン舉起閃耀氣泡的クリスタル香檳杯輕碰アイリン的酒杯，驕傲笑著擦去眼角淚花。",
+          "segments": [
+            "偏見を打ち破る",
+            "が未来を変えるのは、魔法界",
+            "わ。私たちの",
+            "も永遠よ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>偏見<rt>へんけん</rt></ruby>を<ruby>打<rt>う</rt></ruby>ち<ruby>破<rt>やぶ</rt></ruby>る<ruby>勇気<rt>ゆうき</rt></ruby>が<ruby>未来<rt>みらい</rt></ruby>を<ruby>変<rt>か</rt></ruby>えるのは、<ruby>魔法界<rt>まほうかい</rt></ruby>に<ruby>限<rt>かぎ</rt></ruby>ったことではないわ。<ruby>私<rt>わたし</rt></ruby>たちの<ruby>友情<rt>ゆうじょう</rt></ruby>も<ruby>永遠<rt>えいえん</rt></ruby>よ！",
+          "fullPlain": "偏見を打ち破る勇気が未来を変えるのは、魔法界に限ったことではないわ。私たちの友情も永遠よ！",
+          "zh": "打破偏見的勇氣能改變未來，這並不只限於魔法界而已呢。而我們的友情也會直到永遠喔！",
+          "ng": "第1拍「勇氣（ゆうき）」；第2拍 N1「並不只限於～（に限ったことではない）」；第3拍「友情（ゆうじょう）」！",
+          "vocab": {
+            "id": "v_mg3_19_yuuki",
+            "word": "勇気",
+            "reading": "ゆうき",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "勇氣",
+            "conjHint": "偏見を打ち破る勇気＝打破偏見的勇氣",
+            "answer": "勇気",
+            "distractors": [
+              "元気",
+              "活気",
+              "根気"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_19_yuujou",
+            "word": "友情",
+            "reading": "ゆうじょう",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "友情、真摯友誼",
+            "conjHint": "永遠の友情＝永恆的友情",
+            "answer": "友情",
+            "distractors": [
+              "愛情",
+              "感情",
+              "表情"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_kagitta_koto",
+            "pattern": "〜に限ったことではない",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "普遍不止",
+            "meaning": "並不只限於～（司空見慣）",
+            "connection": "名詞＋に限ったことではない",
+            "answer": "に限ったことではない",
+            "distractors": [
+              "に決まっている",
+              "に他ならない",
+              "に違いない"
+            ],
+            "nuance": "從昔日傲慢純血千金蛻變為最暖摯友，替三部曲友情線畫下完美句點！"
+          }
+        },
+        {
+          "speaker": "クロード・ナイト",
+          "role": "在滿天星河下單膝求婚的銀髮騎士",
+          "avatar": "💍",
+          "stage": "【第20幕・天文塔星空求婚！三部曲大結局】晚宴落幕，兩人回到初次吐露心聲的最高天文塔。銀河傾瀉夜空，銀髮學長褪去所有冷冽，單膝跪地捧出星塵クリスタル戒指，以畢生深情向她求婚！",
+          "segments": [
+            "一生変わらぬ",
+            "",
+            "誓います。どうかこの星の指輪を",
+            "ください——永遠に俺のそばにいてほしい。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>一生<rt>いっしょう</rt></ruby><ruby>変<rt>か</rt></ruby>わらぬ<ruby>誠意<rt>せいい</rt></ruby>をもって<ruby>誓<rt>ちか</rt></ruby>います。どうかこの<ruby>星<rt>ほし</rt></ruby>の<ruby>指輪<rt>ゆびわ</rt></ruby>をお<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>りください——<ruby>永遠<rt>えいえん</rt></ruby>に<ruby>俺<rt>おれ</rt></ruby>のそばにいてほしい。",
+          "fullPlain": "一生変わらぬ誠意をもって誓います。どうかこの星の指輪をお受け取りください——永遠に俺のそばにいてほしい。",
+          "zh": "我以一生永不改變的誠意起誓。請務必收下這枚星辰戒指——我希望妳永遠留在我身邊。",
+          "ng": "第1拍「誠意真心（せいい）」；第2拍 N1 莊重憑藉「以～起誓（をもって）」；第3拍尊敬語「請收下（お受け取り）」！",
+          "vocab": {
+            "id": "v_mg3_20_seii",
+            "word": "誠意",
+            "reading": "せいい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "誠意、真摯心意",
+            "conjHint": "誠意をもって誓う＝以誠意起誓",
+            "answer": "誠意",
+            "distractors": [
+              "好意",
+              "熱意",
+              "同意"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg3_20_ouketori",
+            "word": "お受け取り",
+            "reading": "おうけとり",
+            "pos": "名詞・尊敬語（N2）",
+            "level": "N2",
+            "isKeigo": true,
+            "meaning": "（恭請對方）收下、接受",
+            "conjHint": "お＋動詞ます幹＋ください（尊敬語）",
+            "answer": "お受け取り",
+            "distractors": [
+              "お預かり",
+              "お見送り",
+              "お引取り"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_wo_motte",
+            "pattern": "〜をもって",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "鄭重憑藉",
+            "meaning": "以（時間）為止／憑藉（手段／誠意）",
+            "connection": "名詞＋をもって",
+            "answer": "をもって",
+            "distractors": [
+              "をめぐって",
+              "をよそに",
+              "を通じて"
+            ],
+            "nuance": "從鄭重敬語「誠意をもって誓います」轉為深情低語「永遠に俺のそばにいてほしい」，星空求婚圓滿落幕！"
+          }
+        }
+      ],
+      "recap": [
+        {
+          "q": "「雷撃でゴーレムを撃破するそばから、次々と再生されてしまう」中 N1「〜そばから」傳達什麼語感？",
+          "answer": "剛做完馬上又（白費力氣、陷入徒勞的惡性循環）",
+          "options": [
+            "剛做完馬上又（白費力氣、陷入徒勞的惡性循環）",
+            "多虧了前一步才順利成功",
+            "趁著還來得及趕快完成",
+            "從那之後就再也沒有發生過"
+          ],
+          "explain": "動詞辞書形・た形＋そばから，生動描繪「剛打完馬上又再生」的徒勞重複！"
+        },
+        {
+          "q": "「まさに光栄の至りでございます」與「君への深い感動に堪えない」中，兩個 N1 句型分別表示？",
+          "answer": "「の至り」＝～之至（典雅極致）；「に堪えない」＝不勝（感動／感激）",
+          "options": [
+            "「の至り」＝～之至（典雅極致）；「に堪えない」＝不勝（感動／感激）",
+            "「の至り」＝不足為懼；「に堪えない」＝比不上",
+            "「の至り」＝上至下至；「に堪えない」＝並不只限於",
+            "「の至り」＝憑藉手段；「に堪えない」＝切合事實"
+          ],
+          "explain": "「光栄の至り」用於高格調敬語致謝，「感謝／感動に堪えない」表達深沉難以自抑的感動！"
+        },
+        {
+          "q": "「一生変わらぬ誠意をもって誓います」中 N1「〜をもって」在此處的意思是？",
+          "answer": "憑藉（誠意／手段）、懷抱著～",
+          "options": [
+            "憑藉（誠意／手段）、懷抱著～",
+            "話雖說是～充其量不過",
+            "如果不小心～就完了",
+            "站在對方的立場來看"
+          ],
+          "explain": "「名詞＋をもって」可用於莊重宣示憑藉的誠意或手段，亦可用於「本日をもって終了（以今日為止）」！"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1442 @@
+{
+  "id": "pack_narnia_winter_3",
+  "tag": "narnia",
+  "version": "7.0.0",
+  "episodes": [
+    {
+      "id": "ep-pack-narnia-winter-3",
+      "number": "EP.33",
+      "level": "N1",
+      "hasKeigo": true,
+      "isViralAdapted": true,
+      "isLongForm": true,
+      "isNovelLength": true,
+      "is3Slot": true,
+      "subGenre": "dogblood",
+      "seriesTag": "🦁 納尼亞奇幻3槽長卷・永冬王國",
+      "genre": "romance",
+      "genreLabel": "🦁 納尼亞奇幻・3槽(2詞+1文法)",
+      "duration": "17 分鐘",
+      "title": "《衣櫃後的永冬王國（下卷完結篇）》銀椅與世界盡頭！深入地底永夜城解救王儲與永恆黎明！",
+      "hook": "三部曲最終完結盛典！20 幕地底奇幻決戰 × 3 槽 N2–N1 終極進階（40 個全新 N1–N3 詞彙＋20 個高階文法＋4 幕王室尊榮敬語），深入巨人城與無日永夜城、赤腳踏滅魔火、一劍斬碎銀椅，迎向阿斯蘭之山永恆黎明！",
+      "cliffhanger": "（全系列三卷圓滿完結）百年永冬、七劍航海與地底銀椅皆成不朽傳奇——正如黃金獅王微笑所言：「真正的故事才正要翻開第一頁，向更深之處，向更高之境前行吧！」",
+      "scenes": [
+        {
+          "speaker": "カスピアン王（老王）",
+          "role": "白髮蒼蒼卻苦盼愛子歸來的老國王",
+          "avatar": "👑",
+          "stage": "【第1幕・凱爾聖城告急！王儲失蹤十年】納尼亞歲月流轉數十載，當年掌舵黎明行者號的カスピアン已白髮蒼蒼。十年前王儲リリアン為追查毒蛇深入北方荒原，從此渺無音訊！",
+          "segments": [
+            "お二方の",
+            "を心より感謝申し上げる。王子が消えて以来、我が国の光は",
+            "する",
+            "。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "お<ruby>二方<rt>ふたかた</rt></ruby>のご<ruby>帰還<rt>きかん</rt></ruby>を<ruby>心<rt>こころ</rt></ruby>より<ruby>感謝<rt>かんしゃ</rt></ruby><ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げる。<ruby>王子<rt>おうじ</rt></ruby>が<ruby>消<rt>き</rt></ruby>えて<ruby>以来<rt>いらい</rt></ruby>、<ruby>我<rt>わ</rt></ruby>が<ruby>国<rt>くに</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>は<ruby>衰退<rt>すいたい</rt></ruby>するばかりだ。",
+          "fullPlain": "お二方のご帰還を心より感謝申し上げる。王子が消えて以来、我が国の光は衰退するばかりだ。",
+          "zh": "謹由衷感謝二位尊駕歸來。自從王子消失以來，我國的光輝便只是一味地日漸衰退。",
+          "ng": "第1拍敬語「尊駕歸來（ご帰還）」；第2拍「衰退衰落（すいたい）」；第3拍 N2 負面惡化「只是一味地越來越～（ばかりだ）」！",
+          "vocab": {
+            "id": "v_na3_01_gokikan",
+            "word": "ご帰還",
+            "reading": "ごきかん",
+            "pos": "名詞（N1・敬語）",
+            "level": "N1",
+            "isKeigo": true,
+            "meaning": "尊駕歸來、平安返歸（尊敬語）",
+            "conjHint": "接頭語「ご」表敬重，讀作 ごきかん",
+            "answer": "ご帰還",
+            "distractors": [
+              "ご機関",
+              "ご期間",
+              "ご帰省"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_01_suitai",
+            "word": "衰退",
+            "reading": "すいたい",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "衰退、沒落",
+            "conjHint": "衰退するばかりだ＝不斷衰退",
+            "answer": "衰退",
+            "distractors": [
+              "後退",
+              "撤退",
+              "引退"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_dokoro_ka_vs_nomi",
+            "pattern": "〜ばかりだ（惡化趨勢）",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "負面惡化",
+            "meaning": "只是一味地越來越～（負面趨勢）",
+            "connection": "動詞辞書形＋ばかりだ",
+            "answer": "ばかりだ",
+            "distractors": [
+              "はずだ",
+              "わけだ",
+              "つもりだ"
+            ],
+            "nuance": "搭配衰退・悪化・減る等變化動詞，渲染王國痛失王儲的沉重危機！"
+          }
+        },
+        {
+          "speaker": "アスラン（黄金のライオン）",
+          "role": "在雲端山崖交付四道神聖暗號的獅王",
+          "avatar": "🦁",
+          "stage": "【第2幕・雲海之巔的四道神聖暗號】黃金獅王アスラン於雲海高崖顯現，向ルシア與エドワード傳授尋回王儲的四道關鍵暗號，並叮囑無論陷入何等迷霧都切莫遺忘！",
+          "segments": [
+            "この旅が",
+            "であると知り",
+            "、授けた四つの",
+            "を胸に北の荒野へ進め！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "この<ruby>旅<rt>たび</rt></ruby>が<ruby>過酷<rt>かこく</rt></ruby>であると<ruby>知<rt>し</rt></ruby>りつつも、<ruby>授<rt>さず</rt></ruby>けた<ruby>四<rt>よっ</rt></ruby>つの<ruby>暗号<rt>あんごう</rt></ruby>を<ruby>胸<rt>むね</rt></ruby>に<ruby>北<rt>きた</rt></ruby>の<ruby>荒野<rt>こうや</rt></ruby>へ<ruby>進<rt>すす</rt></ruby>め！",
+          "fullPlain": "この旅が過酷であると知りつつも、授けた四つの暗号を胸に北の荒野へ進め！",
+          "zh": "儘管明知這趟旅程無比嚴酷，仍要將我賜予的四道暗號銘記於心，邁向北方荒原！",
+          "ng": "第1拍「嚴酷殘酷（かこく）」；第2拍 N2 書面逆接「明知～卻仍（つつも）」；第3拍「暗號（あんごう）」！",
+          "vocab": {
+            "id": "v_na3_02_kakoku",
+            "word": "過酷",
+            "reading": "かこく",
+            "pos": "な形容詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "嚴酷、苛刻艱辛",
+            "conjHint": "過酷な旅＝艱辛嚴酷的旅程",
+            "answer": "過酷",
+            "distractors": [
+              "残酷",
+              "冷酷",
+              "深刻"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_02_angou",
+            "word": "暗号",
+            "reading": "あんごう",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "暗號、密碼指引",
+            "conjHint": "讀作 あんごう",
+            "answer": "暗号",
+            "distractors": [
+              "信号",
+              "番号",
+              "記号"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_tsutsu_n2",
+            "pattern": "〜つつ（も）",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "內心逆接",
+            "meaning": "雖然心裡明白～卻還是～（逆接書面）",
+            "connection": "動詞ます幹＋つつ（も）",
+            "answer": "つつも",
+            "distractors": [
+              "つつある",
+              "ながらに",
+              "かわりに"
+            ],
+            "nuance": "與中卷「〜つつある（正在進行）」做絕佳對照，「つつも」表「明知卻仍」的堅毅！"
+          }
+        },
+        {
+          "speaker": "パドルグラム（沼地の案内人）",
+          "role": "滿口悲觀吐槽卻最講義氣的沼澤嚮導",
+          "avatar": "🐸",
+          "stage": "【第3幕・悲觀卻極度忠誠的沼澤嚮導】穿越濕冷蘆葦沼澤，眾人遇見長手長腳的沼澤人パドルグラム。他雖整天嘟囔著「這趟大概有去無回」，卻仍二話不說披起蓑衣領路！",
+          "segments": [
+            "どうせ嵐に遭うと",
+            "し",
+            "、王子の救出なら俺が",
+            "を務めてやるよ。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "どうせ<ruby>嵐<rt>あらし</rt></ruby>に<ruby>遭<rt>あ</rt></ruby>うと<ruby>悲観<rt>ひかん</rt></ruby>しながらも、<ruby>王子<rt>おうじ</rt></ruby>の<ruby>救出<rt>きゅうしゅつ</rt></ruby>なら<ruby>俺<rt>おれ</rt></ruby>が<ruby>先導<rt>せんどう</rt></ruby>を<ruby>務<rt>つと</rt></ruby>めてやるよ。",
+          "fullPlain": "どうせ嵐に遭うと悲観しながらも、王子の救出なら俺が先導を務めてやるよ。",
+          "zh": "嘴上雖悲觀覺得反正鐵定會遇上暴風雪，但既然是為了營救王子，就由我來擔任前導吧。",
+          "ng": "第1拍「悲觀（ひかん）」；第2拍 N2 反差逆接「雖然～但是（ながらも）」；第3拍「前導引路（せんどう）」！",
+          "vocab": {
+            "id": "v_na3_03_hikan",
+            "word": "悲観",
+            "reading": "ひかん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "悲觀、看壞前景",
+            "conjHint": "悲観する＝感到悲觀（反義：楽観）",
+            "answer": "悲観",
+            "distractors": [
+              "楽観",
+              "客観",
+              "主観"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_03_sendou",
+            "word": "先導",
+            "reading": "せんどう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "前導、領路引導",
+            "conjHint": "先導を務める＝擔任嚮導前導",
+            "answer": "先導",
+            "distractors": [
+              "指導",
+              "誘導",
+              "主導"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_nagara_mo",
+            "pattern": "〜ながらも",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "反差逆接",
+            "meaning": "雖然～但是（帶點佩服或反差萌）",
+            "connection": "動詞ます幹／い形／な形・名詞＋ながらも",
+            "answer": "ながらも",
+            "distractors": [
+              "ながらに",
+              "ばかりに",
+              "ものの"
+            ],
+            "nuance": "完美勾勒パドルグラム「口嫌體正直」的可愛反差魅力！"
+          }
+        },
+        {
+          "speaker": "エドワード",
+          "role": "頂著刀割暴風雪跨越北方荒原的劍士",
+          "avatar": "❄️",
+          "stage": "【第4幕・荒原暴雪遇見翠綠麗人與黑甲騎士】狂風捲起漫天暴雪！途經斷橋時，一名身穿翠綠長袍的豔麗女騎士與沉默黑甲武士馳過，笑著指引眾人前往北方巨人城避寒。",
+          "segments": [
+            "この猛烈な",
+            "の中では、厚い",
+            "を着たベテランの旅人",
+            "凍えてしまいそうだ。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "この<ruby>猛烈<rt>もうれつ</rt></ruby>な<ruby>吹雪<rt>ふぶき</rt></ruby>の<ruby>中<rt>なか</rt></ruby>では、<ruby>厚<rt>あつ</rt></ruby>いマントを<ruby>着<rt>き</rt></ruby>たベテランの<ruby>旅人<rt>たびびと</rt></ruby>でさえ<ruby>凍<rt>こご</rt></ruby>えてしまいそうだ。",
+          "fullPlain": "この猛烈な吹雪の中では、厚いマントを着たベテランの旅人でさえ凍えてしまいそうだ。",
+          "zh": "在這場猛烈暴風雪裡，就連披著厚斗篷的資深旅人都快要凍僵了。",
+          "ng": "第1拍「暴風雪（ふぶき）」；第2拍外來語「斗篷披風（マント）」；第3拍 N2 極端舉例「就連～都（でさえ）」！",
+          "vocab": {
+            "id": "v_na3_04_fubuki",
+            "word": "吹雪",
+            "reading": "ふぶき",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "暴風雪、大風雪",
+            "conjHint": "讀作 ふぶき（熟字訓）",
+            "answer": "吹雪",
+            "distractors": [
+              "豪雪",
+              "除雪",
+              "融雪"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_04_manto",
+            "word": "マント",
+            "reading": "まんと",
+            "pos": "名詞・外來語（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "斗篷、披風",
+            "conjHint": "法語 manteau",
+            "answer": "マント",
+            "distractors": [
+              "マスト",
+              "マット",
+              "マウント"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_koto_wa_nai_n2_sae",
+            "pattern": "〜でさえ",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "極端強調",
+            "meaning": "就連～都（舉極端例子）",
+            "connection": "名詞＋でさえ",
+            "answer": "でさえ",
+            "distractors": [
+              "だけ",
+              "しか",
+              "ばかり"
+            ],
+            "nuance": "連經驗豐富的老旅人都撐不住，襯托出為何眾人會被巨人城的爐火誘惑！"
+          }
+        },
+        {
+          "speaker": "ルシア",
+          "role": "在巨人廚房驚覺秋祭人肉派真相的女王",
+          "avatar": "🏰",
+          "stage": "【第5幕・誤入巨人古堡！驚險偷聽秋祭菜單】眾人受熱湯暖爐吸引住進巨人城，卻在廚房無意翻開食譜——巨人竟盤算把他們烤進秋祭大派！ルシア懊悔不已，原來剛才經過的廢墟正是第二道暗號！",
+          "segments": [
+            "暖炉の温もりに",
+            "して巨人の城へ入るなんて、本当に",
+            "",
+            "わ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>暖炉<rt>だんろ</rt></ruby>の<ruby>温<rt>ぬく</rt></ruby>もりに<ruby>油断<rt>ゆだん</rt></ruby>して<ruby>巨人<rt>きょじん</rt></ruby>の<ruby>城<rt>しろ</rt></ruby>へ<ruby>入<rt>はい</rt></ruby>るなんて、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>軽率<rt>けいそつ</rt></ruby>というものだわ！",
+          "fullPlain": "暖炉の温もりに油断して巨人の城へ入るなんて、本当に軽率というものだわ！",
+          "zh": "竟然貪圖壁爐的溫暖就大意踏進巨人城堡，這真是太輕率了！",
+          "ng": "第1拍「疏忽大意（ゆだん）」；第2拍「輕率草率（けいそつ）」；第3拍 N2 感嘆評斷「真稱得上是～啊（というものだ）」！",
+          "vocab": {
+            "id": "v_na3_05_yudan",
+            "word": "油断",
+            "reading": "ゆだん",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "疏忽、掉以輕心",
+            "conjHint": "油断大敵＝疏忽乃大敵",
+            "answer": "油断",
+            "distractors": [
+              "決断",
+              "判断",
+              "遮断"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_05_keisotsu",
+            "word": "軽率",
+            "reading": "けいそつ",
+            "pos": "な形容詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "輕率、魯莽草率",
+            "conjHint": "讀作 けいそつ",
+            "answer": "軽率",
+            "distractors": [
+              "率直",
+              "真率",
+              "引率"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_koto_da_kara_n2",
+            "pattern": "〜というものだ",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "感嘆評斷",
+            "meaning": "才真稱得上是～、真是～啊",
+            "connection": "普通形（名詞・な形直接接）＋というものだ",
+            "answer": "というものだ",
+            "distractors": [
+              "ということだ",
+              "というわけだ",
+              "というより"
+            ],
+            "nuance": "與「ということだ（聽說）」不同，「というものだ」表達說話者深切認同與感嘆！"
+          }
+        },
+        {
+          "speaker": "パドルグラム（沼地の案内人）",
+          "role": "在廢墟石碑刻字處墜落地底隧道的嚮導",
+          "avatar": "🕳️",
+          "stage": "【第6幕・夜逃巨人城！墜入「在我之下」地底深淵】趁巨人獵犬打盹，一行人衝回雪原古城廢墟，見石碑刻著第三道暗號「在我之下」——腳下岩板轟然裂開，眾人一路滑入漆黑地底隧道！",
+          "segments": [
+            "もう上へは戻れない。この暗い",
+            "の奥を",
+            "し",
+            "な。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "もう<ruby>上<rt>うえ</rt></ruby>へは<ruby>戻<rt>もど</rt></ruby>れない。この<ruby>暗<rt>くら</rt></ruby>いトンネルの<ruby>奥<rt>おく</rt></ruby>を<ruby>探索<rt>たんさく</rt></ruby>しないわけにはいかないな。",
+          "fullPlain": "もう上へは戻れない。この暗いトンネルの奥を探索しないわけにはいかないな。",
+          "zh": "已經回不到地面上了。看來於情於理都不得不朝這條幽暗隧道深處探索下去了呢。",
+          "ng": "第1拍外來語「隧道（トンネル）」；第2拍「探索搜索（たんさく）」；第3拍 N2 不得不「於情於理不得不～（ないわけにはいかない）」！",
+          "vocab": {
+            "id": "v_na3_06_tonneru",
+            "word": "トンネル",
+            "reading": "とんねる",
+            "pos": "名詞・外來語（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "隧道、地道",
+            "conjHint": "英文 tunnel",
+            "answer": "トンネル",
+            "distractors": [
+              "パネル",
+              "チャネル",
+              "ホテル"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_06_tansaku",
+            "word": "探索",
+            "reading": "たんさく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "探索、搜尋探查",
+            "conjHint": "讀作 たんさく",
+            "answer": "探索",
+            "distractors": [
+              "検索",
+              "捜索",
+              "模索"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_wake_dewa_nai_vs_n2",
+            "pattern": "〜ないわけにはいかない",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "情理必行",
+            "meaning": "於情於理不得不～",
+            "connection": "動詞ない形＋わけにはいかない",
+            "answer": "ないわけにはいかない",
+            "distractors": [
+              "ないわけではない",
+              "ないわけがない",
+              "ないどころではない"
+            ],
+            "nuance": "雙重否定強化「沒有退路、不得不前進」的使命感！"
+          }
+        },
+        {
+          "speaker": "地底の使者（土精）",
+          "role": "受綠衣女巫催眠奴役的無言地底衛兵",
+          "avatar": "🏮",
+          "stage": "【第7幕・無日之海與青燈土精的押解】穿過鐘乳洞窟，眼前展開一片漆黑無波的地下巨海。成群雙目無神、手提幽藍提燈的地底土精圍住眾人，稱奉地底女王之命前來「迎接」。",
+          "segments": [
+            "青い",
+            "を掲げ、女王陛下へのご報告",
+            "、地上からのお客様を",
+            "に参りました。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>青<rt>あお</rt></ruby>いランタンを<ruby>掲<rt>かか</rt></ruby>げ、<ruby>女王陛下<rt>じょおうへいか</rt></ruby>へのご<ruby>報告<rt>ほうこく</rt></ruby>かたがた、<ruby>地上<rt>ちじょう</rt></ruby>からのお<ruby>客様<rt>きゃくさま</rt></ruby>をお<ruby>出迎<rt>でむか</rt></ruby>えに<ruby>参<rt>まい</rt></ruby>りました。",
+          "fullPlain": "青いランタンを掲げ、女王陛下へのご報告かたがた、地上からのお客様をお出迎えに参りました。",
+          "zh": "我們高舉青光提燈，藉向女王陛下稟報之便，特地前來迎接來自地上的貴客。",
+          "ng": "第1拍外來語「提燈燈籠（ランタン）」；第2拍 N1 正式順便「藉此順便（かたがた）」；第3拍敬語「恭迎迎接（お出迎え）」！",
+          "vocab": {
+            "id": "v_na3_07_rantan",
+            "word": "ランタン",
+            "reading": "らんたん",
+            "pos": "名詞・外來語（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "提燈、手提燈籠",
+            "conjHint": "英文 lantern",
+            "answer": "ランタン",
+            "distractors": [
+              "カーテン",
+              "ボタン",
+              "ランナー"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_07_odemukae",
+            "word": "お出迎え",
+            "reading": "おでむかえ",
+            "pos": "名詞（N2・敬語）",
+            "level": "N2",
+            "isKeigo": true,
+            "meaning": "迎接、恭迎（謙讓／美化敬語）",
+            "conjHint": "お出迎えに参りました＝特來迎接",
+            "answer": "お出迎え",
+            "distractors": [
+              "お見送り",
+              "お出かけ",
+              "お出まし"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_kagiru_n1_katagawa",
+            "pattern": "〜かたがた",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "正式順道",
+            "meaning": "順便（藉此機會正式地做另一事）",
+            "connection": "動作名詞＋かたがた",
+            "answer": "かたがた",
+            "distractors": [
+              "かたわら",
+              "がてら",
+              "ながらに"
+            ],
+            "nuance": "N1 最易混三胞胎「かたがた／かたわら／がてら」第一發！「かたがた」最正式，多配敬語！"
+          }
+        },
+        {
+          "speaker": "ルシア",
+          "role": "識破永夜城地底陰謀的明察女王",
+          "avatar": "🕯️",
+          "stage": "【第8幕・永夜城黑曜石長廊的駭人真相】沿著地下城黑曜石石階前行，ルシア發現這座城市正瘋狂掘通直抵納尼亞地表的巨道——綠衣女巫竟一邊籌謀侵略，一邊奴役愛好和平的地底土精！",
+          "segments": [
+            "緑の魔女は地上への",
+            "を企てる",
+            "、罪のない地底の民を",
+            "にして働かせていたのね！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>緑<rt>みどり</rt></ruby>の<ruby>魔女<rt>まじょ</rt></ruby>は<ruby>地上<rt>ちじょう</rt></ruby>への<ruby>侵略<rt>しんりゃく</rt></ruby>を<ruby>企<rt>くわだ</rt></ruby>てるかたわら、<ruby>罪<rt>つみ</rt></ruby>のない<ruby>地底<rt>ちてい</rt></ruby>の<ruby>民<rt>たみ</rt></ruby>を<ruby>奴隷<rt>どれい</rt></ruby>にして<ruby>働<rt>はたら</rt></ruby>かせていたのね！",
+          "fullPlain": "緑の魔女は地上への侵略を企てるかたわら、罪のない地底の民を奴隷にして働かせていたのね！",
+          "zh": "綠衣女巫一邊策劃侵略地上世界，一邊在暗地裡把無辜的地底居民當作奴隸驅使呢！",
+          "ng": "第1拍「侵略（しんりゃく）」；第2拍 N1 並行兩事「一邊從事～一邊（かたわら）」；第3拍「奴隸（どれい）」！",
+          "vocab": {
+            "id": "v_na3_08_shinryaku",
+            "word": "侵略",
+            "reading": "しんりゃく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "侵略、武力入侵",
+            "conjHint": "讀作 しんりゃく",
+            "answer": "侵略",
+            "distractors": [
+              "省略",
+              "戦略",
+              "攻略"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_08_dorei",
+            "word": "奴隷",
+            "reading": "どれい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "奴隸",
+            "conjHint": "讀作 どれい",
+            "answer": "奴隷",
+            "distractors": [
+              "家臣",
+              "兵士",
+              "民衆"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_katawara",
+            "pattern": "〜かたわら",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "主副並行",
+            "meaning": "一邊從事主業、一邊兼做～",
+            "connection": "動詞辞書形／名詞の＋かたわら",
+            "answer": "かたわら",
+            "distractors": [
+              "かたがた",
+              "がてら",
+              "ついでに"
+            ],
+            "nuance": "三胞胎第二發！「かたわら」強調長期並行兩件事情，常接動詞辭書形！"
+          }
+        },
+        {
+          "speaker": "黒甲冑の騎士（リリアン王子）",
+          "role": "失去十年記憶卻氣度高貴的神秘黑甲青年",
+          "avatar": "🪑",
+          "stage": "【第9幕・銀椅大廳！與失憶黑甲騎士相遇】踏入永夜宮大廳，那名在荒原見過的黑甲青年親切接待眾人。他深信自己是女王忠臣，竟渾然不知自己正是失蹤十年的王儲，還邀大家看那張奇異銀椅！",
+          "segments": [
+            "城内の",
+            "",
+            "、私が毎晩一時間だけ縛られるという不思議な銀の",
+            "をお見せしましょう。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>城内<rt>じょうない</rt></ruby>の<ruby>散策<rt>さんさく</rt></ruby>がてら、<ruby>私<rt>わたし</rt></ruby>が<ruby>毎晩<rt>まいばん</rt></ruby><ruby>一時間<rt>いちじかん</rt></ruby>だけ<ruby>縛<rt>しば</rt></ruby>られるという<ruby>不思議<rt>ふしぎ</rt></ruby>な<ruby>銀<rt>ぎん</rt></ruby>の<ruby>玉座<rt>ぎょくざ</rt></ruby>をお<ruby>見<rt>み</rt></ruby>せしましょう。",
+          "fullPlain": "城内の散策がてら、私が毎晩一時間だけ縛られるという不思議な銀の玉座をお見せしましょう。",
+          "zh": "趁著在城內漫步巡覽之便，讓我帶各位看看我每晚必須被綁上一小時的奇異銀色寶座吧。",
+          "ng": "第1拍「散步漫步（さんさく）」；第2拍 N1 移動順便「順道～（がてら）」；第3拍「玉座王座（ぎょくざ）」！",
+          "vocab": {
+            "id": "v_na3_09_sansaku",
+            "word": "散策",
+            "reading": "さんさく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "漫步、悠閒散步",
+            "conjHint": "散策がてら＝散步順道",
+            "answer": "散策",
+            "distractors": [
+              "対策",
+              "政策",
+              "方策"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_09_gyokuza",
+            "word": "玉座",
+            "reading": "ぎょくざ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "王座、寶座",
+            "conjHint": "讀作 ぎょくざ",
+            "answer": "玉座",
+            "distractors": [
+              "星座",
+              "台座",
+              "口座"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_gatera",
+            "pattern": "〜がてら",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "移動順道",
+            "meaning": "順道～（外出或移動時順便做）",
+            "connection": "動作名詞／動詞ます幹＋がてら",
+            "answer": "がてら",
+            "distractors": [
+              "かたがた",
+              "かたわら",
+              "ついで"
+            ],
+            "nuance": "三胞胎第三發！「散歩／散策／買い物＋がてら」一次徹底分清三者差異！"
+          }
+        },
+        {
+          "speaker": "ルシア",
+          "role": "一眼認出王族血脈風采的細膩女王",
+          "avatar": "💎",
+          "stage": "【第10幕・與生俱來的王者氣度！認出失蹤王儲】凝視黑甲青年酷似老友カスピアン的清朗眉眼與從容談吐，ルシア心頭猛然一亮——即便遭魔咒抹去記憶，王族風範依舊渾然天成！",
+          "segments": [
+            "十年分の",
+            "を奪われても、彼は生まれ",
+            "ナルニアの王族にふさわしい気高い",
+            "を備えているわ！"
+          ],
+          "slotOrder": [
+            "vocab2",
+            "grammar",
+            "vocab"
+          ],
+          "fullRuby": "<ruby>十年分<rt>じゅうねんぶん</rt></ruby>の<ruby>記憶<rt>きおく</rt></ruby>を<ruby>奪<rt>うば</rt></ruby>われても、<ruby>彼<rt>かれ</rt></ruby>は<ruby>生<rt>う</rt></ruby>まれながらにしてナルニアの<ruby>王族<rt>おうぞく</rt></ruby>にふさわしい<ruby>気高<rt>けだか</rt></ruby>い<ruby>品格<rt>ひんかく</rt></ruby>を<ruby>備<rt>そな</rt></ruby>えているわ！",
+          "fullPlain": "十年分の記憶を奪われても、彼は生まれながらにしてナルニアの王族にふさわしい気高い品格を備えているわ！",
+          "zh": "就算被奪走了十年的記憶，他依然天生就具備無愧於納尼亞王族的高貴品格呢！",
+          "ng": "第1拍「記憶（きおく）」；第2拍 N1 天生本然「天生就／保持原狀就（ながらにして）」；第3拍「品格氣度（ひんかく）」！",
+          "vocab": {
+            "id": "v_na3_10_hinkaku",
+            "word": "品格",
+            "reading": "ひんかく",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "品格、高雅氣度",
+            "conjHint": "気高い品格＝高貴品格",
+            "answer": "品格",
+            "distractors": [
+              "性格",
+              "資格",
+              "体格"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_10_kioku",
+            "word": "記憶",
+            "reading": "きおく",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "記憶",
+            "conjHint": "記憶を奪われる＝被奪去記憶",
+            "answer": "記憶",
+            "distractors": [
+              "記録",
+              "記念",
+              "紀元"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_tsutsu_n1_nagara_ni",
+            "pattern": "〜ながらに（して）",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "天生本然",
+            "meaning": "保持原本狀態就～、天生就～",
+            "connection": "名詞／動詞ます幹＋ながらに（して）",
+            "answer": "ながらにして",
+            "distractors": [
+              "ながらも",
+              "つつも",
+              "かたわら"
+            ],
+            "nuance": "「生まれながらにして（與生俱來）」「居ながらにして（足不出戶就能）」是 N1 超高頻神句！"
+          }
+        },
+        {
+          "speaker": "リリアン王子",
+          "role": "午夜在銀椅上短暫清醒的受難王儲",
+          "avatar": "⛓️",
+          "stage": "【第11幕・午夜銀椅發作！第四道暗號響徹大廳】午夜鐘聲敲響，被鎖上銀椅的青年竟雙目清明起來！原來唯有此刻他才擺脫催眠——他含淚道出第四道暗號，懇求眾人以「アスラン之名」斬鎖救他！",
+          "segments": [
+            "どうかアスランの名において",
+            "をお与えください！この忌まわしい銀の",
+            "から解き放たれることを願っ",
+            "のです！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "どうかアスランの<ruby>名<rt>な</rt></ruby>においてご<ruby>慈悲<rt>じひ</rt></ruby>をお<ruby>与<rt>あた</rt></ruby>えください！この<ruby>忌<rt>い</rt></ruby>まわしい<ruby>銀<rt>ぎん</rt></ruby>の<ruby>拘束<rt>こうそく</rt></ruby>から<ruby>解<rt>と</rt></ruby>き<ruby>放<rt>はな</rt></ruby>たれることを<ruby>願<rt>ねが</rt></ruby>ってやまないのです！",
+          "fullPlain": "どうかアスランの名においてご慈悲をお与えください！この忌まわしい銀の拘束から解き放たれることを願ってやまないのです！",
+          "zh": "懇請各位以亞斯蘭之名賜予慈悲！我無時無刻不衷心祈願能從這可憎的銀椅束縛中重獲自由！",
+          "ng": "第1拍敬語「仁慈慈悲（ご慈悲）」；第2拍「拘束束縛（こうそく）」；第3拍 N1 深切不已「衷心～不絕（てやまない）」！",
+          "vocab": {
+            "id": "v_na3_11_gojihi",
+            "word": "ご慈悲",
+            "reading": "ごじひ",
+            "pos": "名詞（N1・敬語）",
+            "level": "N1",
+            "isKeigo": true,
+            "meaning": "仁慈、慈悲（尊敬語）",
+            "conjHint": "ご慈悲をお与えください＝懇請賜予慈悲",
+            "answer": "ご慈悲",
+            "distractors": [
+              "ご好意",
+              "ご厚情",
+              "ご配慮"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_11_kousoku",
+            "word": "拘束",
+            "reading": "こうそく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "拘束、束縛限制",
+            "conjHint": "讀作 こうそく",
+            "answer": "拘束",
+            "distractors": [
+              "高速",
+              "校則",
+              "規則"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_te_yamanai",
+            "pattern": "〜てやまない",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "深情不絕",
+            "meaning": "衷心～不已、深切～不絕",
+            "connection": "動詞て形＋やまない",
+            "answer": "てやまない",
+            "distractors": [
+              "てならない",
+              "てたまらない",
+              "てはいられない"
+            ],
+            "nuance": "多搭配願う・愛する・尊敬する等正向深沉動詞，展現十載幽禁的悲壯渴望！"
+          }
+        },
+        {
+          "speaker": "エドワード",
+          "role": "一劍劈碎銀椅破除十年魔咒的王者",
+          "avatar": "⚡",
+          "stage": "【第12幕・劍斬銀椅！十年偽裝轟然瓦解】認出獅王交付的第四道暗號，エドワード毫不猶豫舉劍劈落！銀鏈斷裂、銀椅化為齏粉，重獲自由的リリアン王子緊握佩劍，痛恨女巫十年操弄。",
+          "segments": [
+            "十年間も魔女の",
+            "に操られていた王子の",
+            "は、察する",
+            "。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>十年間<rt>じゅうねんかん</rt></ruby>も<ruby>魔女<rt>まじょ</rt></ruby>の<ruby>策略<rt>さくりゃく</rt></ruby>に<ruby>操<rt>あやつ</rt></ruby>られていた<ruby>王子<rt>おうじ</rt></ruby>の<ruby>苦悶<rt>くもん</rt></ruby>は、<ruby>察<rt>さっ</rt></ruby>するに<ruby>難<rt>かた</rt></ruby>くない。",
+          "fullPlain": "十年間も魔女の策略に操られていた王子の苦悶は、察するに難くない。",
+          "zh": "長達十年遭女巫陰謀操弄的王子內心有多苦悶，任誰都不難體察。",
+          "ng": "第1拍「陰謀策略（さくりゃく）」；第2拍「苦悶煎熬（くもん）」；第3拍 N1 高度推知「不難想像／體察（に難くない）」！",
+          "vocab": {
+            "id": "v_na3_12_sakuryaku",
+            "word": "策略",
+            "reading": "さくりゃく",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "詭計、策略、權謀",
+            "conjHint": "魔女の策略＝女巫陰謀",
+            "answer": "策略",
+            "distractors": [
+              "概略",
+              "簡略",
+              "中略"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_12_kumon",
+            "word": "苦悶",
+            "reading": "くもん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "苦悶、痛苦煎熬",
+            "conjHint": "讀作 くもん",
+            "answer": "苦悶",
+            "distractors": [
+              "苦境",
+              "苦心",
+              "苦戦"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_katakunai",
+            "pattern": "〜に難くない（かたくない）",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "不難推知",
+            "meaning": "不難（想像／推察）",
+            "connection": "動作名詞／動詞辞書形＋に難くない",
+            "answer": "に難くない",
+            "distractors": [
+              "に忍びない",
+              "に相違ない",
+              "に過ぎない"
+            ],
+            "nuance": "「想像に難くない」「察するに難くない」讀作 かたくない，絕別誤讀成 むずかしくない！"
+          }
+        },
+        {
+          "speaker": "ルシア",
+          "role": "抵禦綠衣女巫豎琴催眠魔音的女王",
+          "avatar": "🎶",
+          "stage": "【第13幕・綠衣女巫現身！青煙火爐與豎琴催眠】銀椅碎裂聲引來怒氣暗藏的綠衣女巫！她笑吟吟將碧綠魔粉撒進火盆並撥響豎琴，迷幻旋律瞬間讓人忘卻陽光、藍天與獅王！",
+          "segments": [
+            "甘い",
+            "に惑わされ、仲間たちが",
+            "されていく姿は見る",
+            "わ……！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>甘<rt>あま</rt></ruby>いメロディに<ruby>惑<rt>まど</rt></ruby>わされ、<ruby>仲間<rt>なかま</rt></ruby>たちが<ruby>洗脳<rt>せんのう</rt></ruby>されていく<ruby>姿<rt>すがた</rt></ruby>は<ruby>見<rt>み</rt></ruby>るに<ruby>忍<rt>しの</rt></ruby>びないわ……！",
+          "fullPlain": "甘いメロディに惑わされ、仲間たちが洗脳されていく姿は見るに忍びないわ……！",
+          "zh": "看著夥伴們受甜美魔音蠱惑、一步步被洗腦的模樣，實在令人於心不忍啊……！",
+          "ng": "第1拍外來語「旋律（メロディ）」；第2拍「洗腦（せんのう）」；第3拍 N1 哀憫不忍「於心不忍（に忍びない）」！",
+          "vocab": {
+            "id": "v_na3_13_merodi",
+            "word": "メロディ",
+            "reading": "めろでぃ",
+            "pos": "名詞・外來語（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "旋律、曲調",
+            "conjHint": "英文 melody",
+            "answer": "メロディ",
+            "distractors": [
+              "メモリー",
+              "ハーモニー",
+              "リズム"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_13_sennou",
+            "word": "洗脳",
+            "reading": "せんのう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "洗腦、思想操控",
+            "conjHint": "讀作 せんのう",
+            "answer": "洗脳",
+            "distractors": [
+              "頭脳",
+              "知能",
+              "本能"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_shinobinai",
+            "pattern": "〜に忍びない（しのびない）",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "於心不忍",
+            "meaning": "於心不忍～",
+            "connection": "動詞辞書形／名詞＋に忍びない",
+            "answer": "に忍びない",
+            "distractors": [
+              "に難くない",
+              "に堪えない",
+              "に及ばない"
+            ],
+            "nuance": "與前幕「に難くない」並稱 N1 雙璧：「見るに忍びない（不忍卒睹）」情感極濃！"
+          }
+        },
+        {
+          "speaker": "パドルグラム（沼地の案内人）",
+          "role": "赤腳踏滅魔法炭火喚醒眾人的真英雄",
+          "avatar": "🔥",
+          "stage": "【第14幕・沼澤人赤腳踏滅魔火！震古鑠今的演說】眼看眾人神智即將徹底淪陷，總是悲觀的パドルグラム竟昂首走上前，赤腳重重踩滅燃燒的魔法炭火！焦味與痛楚驅散青煙，他怒斥女巫的欺瞞！",
+          "segments": [
+            "太陽も獅王も存在しないと偽るなど、",
+            "に満ちた許す",
+            "",
+            "だ！たとえ夢でも俺はナルニア側に立つぞ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>太陽<rt>たいよう</rt></ruby>も<ruby>獅王<rt>しおう</rt></ruby>も<ruby>存在<rt>そんざい</rt></ruby>しないと<ruby>偽<rt>いつわ</rt></ruby>るなど、<ruby>偽善<rt>ぎぜん</rt></ruby>に<ruby>満<rt>み</rt></ruby>ちた<ruby>許<rt>ゆる</rt></ruby>すまじき<ruby>蛮行<rt>ばんこう</rt></ruby>だ！たとえ<ruby>夢<rt>ゆめ</rt></ruby>でも<ruby>俺<rt>おれ</rt></ruby>はナルニア<ruby>側<rt>がわ</rt></ruby>に<ruby>立<rt>た</rt></ruby>つぞ！",
+          "fullPlain": "太陽も獅王も存在しないと偽るなど、偽善に満ちた許すまじき蛮行だ！たとえ夢でも俺はナルニア側に立つぞ！",
+          "zh": "竟敢編造謊言說太陽與獅王都不存在，這真是充滿偽善、絕不可饒恕的暴行！就算只是夢，我也站在納尼亞這邊！",
+          "ng": "第1拍「偽善虛偽（ぎぜん）」；第2拍 N1 嚴厲斥責「絕不該／不可容許的（まじき）」；第3拍「暴行（ばんこう）」！",
+          "vocab": {
+            "id": "v_na3_14_gizen",
+            "word": "偽善",
+            "reading": "ぎぜん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "偽善、虛偽假仁義",
+            "conjHint": "偽善に満ちた＝充滿虛偽",
+            "answer": "偽善",
+            "distractors": [
+              "改善",
+              "最善",
+              "親善"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_14_bankou",
+            "word": "蛮行",
+            "reading": "ばんこう",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "暴行、野蠻行徑",
+            "conjHint": "許すまじき蛮行＝不可饒恕的暴行",
+            "answer": "蛮行",
+            "distractors": [
+              "慣行",
+              "実行",
+              "強行"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_ni_koeta_koto_n1_maji",
+            "pattern": "〜まじき",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "嚴厲禁戒",
+            "meaning": "身為（身分）絕不該犯的～／絕不可饒恕的～",
+            "connection": "動詞辞書形＋まじき＋名詞（する→すまじき／あるまじき）",
+            "answer": "まじき",
+            "distractors": [
+              "べき",
+              "がたき",
+              "ざる"
+            ],
+            "nuance": "「許すまじき」「あるまじき」是 N1 最高格調的義憤句型，致敬銀椅最燃名演說！"
+          }
+        },
+        {
+          "speaker": "リリアン王子",
+          "role": "拔劍斬向碧綠巨蛇替母復仇的王儲",
+          "avatar": "🐍",
+          "stage": "【第15幕・女巫現出巨型碧蛇真身！王殿決戰】催眠破功的綠衣女巫尖嘯一聲，身軀驟然扭曲膨脹，化作十年前毒害母后的巨大碧綠毒蛇盤捲襲來！リリアン王子與エドワード並肩拔劍迎戰！",
+          "segments": [
+            "恐ろしい毒蛇の",
+            "を現した魔女が、ここで息の根を止めてやる",
+            "襲いかかってくる！今こそ",
+            "をつける！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>恐<rt>おそ</rt></ruby>ろしい<ruby>毒蛇<rt>どくへび</rt></ruby>の<ruby>正体<rt>しょうたい</rt></ruby>を<ruby>現<rt>あらわ</rt></ruby>した<ruby>魔女<rt>まじょ</rt></ruby>が、ここで<ruby>息<rt>いき</rt></ruby>の<ruby>根<rt>ね</rt></ruby>を<ruby>止<rt>と</rt></ruby>めてやると<ruby>言<rt>い</rt></ruby>わんばかりに<ruby>襲<rt>おそ</rt></ruby>いかかってくる！<ruby>今<rt>いま</rt></ruby>こそ<ruby>決着<rt>けっちゃく</rt></ruby>をつける！",
+          "fullPlain": "恐ろしい毒蛇の正体を現した魔女が、ここで息の根を止めてやると言わんばかりに襲いかかってくる！今こそ決着をつける！",
+          "zh": "現出駭人毒蛇原形的女巫，簡直像在宣告「要在這取你們性命」似的猛撲過來！現在正是了結一切的時刻！",
+          "ng": "第1拍「原形真面目（しょうたい）」；第2拍 N1 神態描寫「簡直就像要說～似的（と言わんばかりに）」；第3拍「了結決勝（けっちゃく）」！",
+          "vocab": {
+            "id": "v_na3_15_shoutai",
+            "word": "正体",
+            "reading": "しょうたい",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "原形、真面目",
+            "conjHint": "正体を現す＝露出真面目",
+            "answer": "正体",
+            "distractors": [
+              "本体",
+              "実体",
+              "全体"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_15_kecchaku",
+            "word": "決着",
+            "reading": "けっちゃく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "了結、分出勝負",
+            "conjHint": "決着をつける＝做個了斷",
+            "answer": "決着",
+            "distractors": [
+              "定着",
+              "接着",
+              "到着"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_to_iwan_bakari",
+            "pattern": "〜と言わんばかりに",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "神態喻示",
+            "meaning": "簡直就像要說「～」似的",
+            "connection": "普通形／命令形＋と言わんばかりに",
+            "answer": "と言わんばかりに",
+            "distractors": [
+              "とばかりに",
+              "というより",
+              "としたところで"
+            ],
+            "nuance": "無需對手開口，僅靠動作與殺氣就能傳神描繪「彷彿在說～」的壓迫感！"
+          }
+        },
+        {
+          "speaker": "エドワード",
+          "role": "在崩塌永夜城護送覺醒土精撤離的劍士",
+          "avatar": "💥",
+          "stage": "【第16幕・斬落碧蛇魔首！永夜城崩塌與土精覺醒】王子與エドワード合力一劍斬斷碧蛇魔首！魔咒破碎瞬間，永夜城轟然塌陷、地下海水倒灌，而清醒的數千地底土精歡呼雀躍，煙塵與歌聲四起！",
+          "segments": [
+            "城の",
+            "の轟音",
+            "、解放された民の",
+            "やらで、洞窟中が凄い騒ぎだ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>城<rt>しろ</rt></ruby>の<ruby>崩壊<rt>ほうかい</rt></ruby>の<ruby>轟音<rt>ごうおん</rt></ruby>やら、<ruby>解放<rt>かいほう</rt></ruby>された<ruby>民<rt>たみ</rt></ruby>の<ruby>歓声<rt>かんせい</rt></ruby>やらで、<ruby>洞窟中<rt>どうくつじゅう</rt></ruby>が<ruby>凄<rt>すご</rt></ruby>い<ruby>騒<rt>さわ</rt></ruby>ぎだ！",
+          "fullPlain": "城の崩壊の轟音やら、解放された民の歓声やらで、洞窟中が凄い騒ぎだ！",
+          "zh": "又是城堡崩塌的轟隆巨響，又是重獲自由的地底居民的歡呼聲，整座洞窟吵得沸反盈天！",
+          "ng": "第1拍「崩塌瓦解（ほうかい）」；第2拍 N1 混雜列舉「又是～又是～（やら〜やら）」；第3拍「歡呼聲（かんせい）」！",
+          "vocab": {
+            "id": "v_na3_16_houkai",
+            "word": "崩壊",
+            "reading": "ほうかい",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "崩塌、瓦解崩潰",
+            "conjHint": "讀作 ほうかい",
+            "answer": "崩壊",
+            "distractors": [
+              "倒壊",
+              "損壊",
+              "決壊"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_16_kansei",
+            "word": "歓声",
+            "reading": "かんせい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "歡呼聲、喝采聲",
+            "conjHint": "歓声が上がる＝響起歡呼聲",
+            "answer": "歓声",
+            "distractors": [
+              "完成",
+              "感性",
+              "慣性"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_yara_yara",
+            "pattern": "〜やら〜やら",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "混雜列舉",
+            "meaning": "又是～又是～（雜亂交織）",
+            "connection": "名詞／動詞辞書形・い形＋やら",
+            "answer": "やら",
+            "distractors": [
+              "だの",
+              "なり",
+              "といい"
+            ],
+            "nuance": "呈現多種聲響與情緒同時交織的熱鬧混亂現場感！"
+          }
+        },
+        {
+          "speaker": "パドルグラム（沼地の案内人）",
+          "role": "破雪重見星河還愛嘴硬自嘲的沼澤英雄",
+          "avatar": "🌌",
+          "stage": "【第17幕・衝破地殼重見星河！雪夜奇蹟生還】地底土精引領眾人沿著秘道攀上岩縫——轟然推開積雪，納尼亞浩瀚無垠的璀璨星河映入眼簾！パドルグラム拍掉泥巴，終於露出難得的笑容。",
+          "segments": [
+            "「もう無理",
+            "、凍え死ぬだの」と",
+            "を並べる暇があるなら、全員で",
+            "できた喜びを噛み締めようぜ！"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "「もう<ruby>無理<rt>むり</rt></ruby>だの、<ruby>凍<rt>こご</rt></ruby>え<ruby>死<rt>し</rt></ruby>ぬだの」と<ruby>愚痴<rt>ぐち</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べる<ruby>暇<rt>ひま</rt></ruby>があるなら、<ruby>全員<rt>ぜんいん</rt></ruby>で<ruby>生還<rt>せいかん</rt></ruby>できた<ruby>喜<rt>よろこ</rt></ruby>びを<ruby>噛<rt>か</rt></ruby>み<ruby>締<rt>し</rt></ruby>めようぜ！",
+          "fullPlain": "「もう無理だの、凍え死ぬだの」と愚痴を並べる暇があるなら、全員で生還できた喜びを噛み締めようぜ！",
+          "zh": "與其有閒工夫說什麼「不行了啦、要凍死了啦」發牢騷，不如好好品嚐全員平安生還的喜悅吧！",
+          "ng": "第1拍 N1 不耐列舉「說什麼～啦～啦（だの〜だの）」；第2拍「牢騷抱怨（ぐち）」；第3拍「生還（せいかん）」！",
+          "vocab": {
+            "id": "v_na3_17_guchi",
+            "word": "愚痴",
+            "reading": "ぐち",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "牢騷、怨言",
+            "conjHint": "愚痴をこぼす／並べる＝發牢騷",
+            "answer": "愚痴",
+            "distractors": [
+              "無知",
+              "既知",
+              "周知"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_17_seikan",
+            "word": "生還",
+            "reading": "せいかん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "生還、活著平安回來",
+            "conjHint": "全員で生還する＝全員生還",
+            "answer": "生還",
+            "distractors": [
+              "帰還",
+              "返還",
+              "召還"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_dano_dano",
+            "pattern": "〜だの〜だの",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "不耐吐槽",
+            "meaning": "說什麼～啦～啦（嫌棄吐槽列舉）",
+            "connection": "名詞／普通形＋だの",
+            "answer": "だの",
+            "distractors": [
+              "やら",
+              "なり",
+              "といい"
+            ],
+            "nuance": "帶有「少囉嗦抱怨」的鮮活吐槽語氣，與「やら〜やら」完美區分！"
+          }
+        },
+        {
+          "speaker": "ビーバー老爹的後裔（長老）",
+          "role": "在凱爾聖城煮熱魚湯迎王儲的忠義河狸長老",
+          "avatar": "🦫",
+          "stage": "【第18幕・凱爾聖城父子重逢！爐火熱湯慶凱旋】人馬騎士護送リリアン王子馳返凱爾聖城！老カスピアン王與失散十年的獨子淚擁和解，河狸長老笑呵呵端出熱騰騰的魚湯招呼英雄們歇息。",
+          "segments": [
+            "王子の",
+            "を祝う前に、まずは熱いスープを飲む",
+            "、暖炉のそばで",
+            "するなりして疲れを癒やすといい！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>王子<rt>おうじ</rt></ruby>の<ruby>凱旋<rt>がいせん</rt></ruby>を<ruby>祝<rt>いわ</rt></ruby>う<ruby>前<rt>まえ</rt></ruby>に、まずは<ruby>熱<rt>あつ</rt></ruby>いスープを<ruby>飲<rt>の</rt></ruby>むなり、<ruby>暖炉<rt>だんろ</rt></ruby>のそばで<ruby>休息<rt>きゅうそく</rt></ruby>するなりして<ruby>疲<rt>つか</rt></ruby>れを<ruby>癒<rt>い</rt></ruby>やすといい！",
+          "fullPlain": "王子の凱旋を祝う前に、まずは熱いスープを飲むなり、暖炉のそばで休息するなりして疲れを癒やすといい！",
+          "zh": "在慶祝王子凱旋之前，先喝碗熱湯也好、在壁爐旁休息也好，快把一身疲憊好好撫平吧！",
+          "ng": "第1拍「凱旋（がいせん）」；第2拍 N1 建議選一「不管是～還是～（なり〜なり）」；第3拍「休息歇息（きゅうそく）」！",
+          "vocab": {
+            "id": "v_na3_18_gaisen",
+            "word": "凱旋",
+            "reading": "がいせん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "凱旋、得勝歸來",
+            "conjHint": "讀作 がいせん",
+            "answer": "凱旋",
+            "distractors": [
+              "旋回",
+              "螺旋",
+              "斡旋"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_18_kyuusoku",
+            "word": "休息",
+            "reading": "きゅうそく",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "休息、歇息",
+            "conjHint": "讀作 きゅうそく（注意別與 急速 混淆！）",
+            "answer": "休息",
+            "distractors": [
+              "急速",
+              "息災",
+              "安息"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_nari_nari",
+            "pattern": "〜なり〜なり",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "建議擇一",
+            "meaning": "不管是～還是～（隨便挑一個解決）",
+            "connection": "名詞／動詞辞書形＋なり",
+            "answer": "なり",
+            "distractors": [
+              "やら",
+              "だの",
+              "つつ"
+            ],
+            "nuance": "並列幾個溫暖建議供對方自由挑選，充滿河狸家族一貫的窩心暖意！"
+          }
+        },
+        {
+          "speaker": "タムナス",
+          "role": "在阿斯蘭之山迎候眾位故友的羊蹄精靈",
+          "avatar": "🪈",
+          "stage": "【第19幕・阿斯蘭之山！跨越時空的故友大重逢】金色號角響徹雲霄，在無冬無夜的阿斯蘭之山，ルシア、エドワード、カスピアン、リリアン、鼠騎士リーピチープ與手執銀笛的タムナス含笑重逢！",
+          "segments": [
+            "三つの旅での目覚ましい",
+            "",
+            "、仲間を信じ抜く深い",
+            "といい、心より敬意を申し上げます！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>三<rt>みっ</rt></ruby>つの<ruby>旅<rt>たび</rt></ruby>での<ruby>目覚<rt>めざ</rt></ruby>ましいご<ruby>活躍<rt>かつやく</rt></ruby>といい、<ruby>仲間<rt>なかま</rt></ruby>を<ruby>信<rt>しん</rt></ruby>じ<ruby>抜<rt>ぬ</rt></ruby>く<ruby>深<rt>ふか</rt></ruby>い<ruby>絆<rt>きずな</rt></ruby>といい、<ruby>心<rt>こころ</rt></ruby>より<ruby>敬意<rt>けいい</rt></ruby>を<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます！",
+          "fullPlain": "三つの旅での目覚ましいご活躍といい、仲間を信じ抜く深い絆といい、心より敬意を申し上げます！",
+          "zh": "不論是三段壯闊旅程中耀眼的傑出表現，還是深信夥伴不移的深厚羈絆，我都由衷向各位致上最高敬意！",
+          "ng": "第1拍敬語「傑出活躍（ご活躍）」；第2拍 N1 全面讚賞「不論是A還是B（AといいBといい）」；第3拍「羈絆情誼（きずな）」！",
+          "vocab": {
+            "id": "v_na3_19_gokatsuyaku",
+            "word": "ご活躍",
+            "reading": "ごかつやく",
+            "pos": "名詞（N2・敬語）",
+            "level": "N2",
+            "isKeigo": true,
+            "meaning": "傑出的活躍表現（尊敬語）",
+            "conjHint": "接頭語「ご」表對他人成就的讚頌",
+            "answer": "ご活躍",
+            "distractors": [
+              "ご活動",
+              "ご活用",
+              "ご活気"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_19_kizuna",
+            "word": "絆",
+            "reading": "きずな",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "羈絆、深厚情誼",
+            "conjHint": "讀作 きずな",
+            "answer": "絆",
+            "distractors": [
+              "縁",
+              "糸",
+              "輪"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_to_ii_to_ii",
+            "pattern": "AといいBといい",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "全面讚貶",
+            "meaning": "不論是 A 還是 B（各方面都同樣出色／糟糕）",
+            "connection": "名詞A＋といい＋名詞B＋といい",
+            "answer": "といい",
+            "distractors": [
+              "やら",
+              "だの",
+              "なり"
+            ],
+            "nuance": "與前面三組 N1 並列句（やら・だの・なり）並列記憶，「といい〜といい」專攻「各方面整體評價」！"
+          }
+        },
+        {
+          "speaker": "アスラン（黄金のライオン）",
+          "role": "開啟永恆黎明與更深壯闊新章的黃金獅王",
+          "avatar": "☀️",
+          "stage": "【第20幕・完結終章：永恆黎明，邁向更深更廣之處！】萬里朝陽染金無邊花海，百年寒冬、東方黑霧與地底永夜盡數消散。黃金獅王微笑望著並肩而立的眾人——這不是結束，而是永恆冒險真正的第一頁！",
+          "segments": [
+            "三つの旅で成し遂げた",
+            "",
+            "、愛と誠実を貫いたお前たちの心こそが",
+            "の黎明を開く鍵なのだ。さあ、さらに奥へ、さらに上へ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>三<rt>みっ</rt></ruby>つの<ruby>旅<rt>たび</rt></ruby>で<ruby>成<rt>な</rt></ruby>し<ruby>遂<rt>と</rt></ruby>げた<ruby>偉業<rt>いぎょう</rt></ruby>もさることながら、<ruby>愛<rt>あい</rt></ruby>と<ruby>誠実<rt>せいじつ</rt></ruby>を<ruby>貫<rt>つらぬ</rt></ruby>いたお<ruby>前<rt>まえ</rt></ruby>たちの<ruby>心<rt>こころ</rt></ruby>こそが<ruby>永遠<rt>えいえん</rt></ruby>の<ruby>黎明<rt>れいめい</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>く<ruby>鍵<rt>かぎ</rt></ruby>なのだ。さあ、さらに<ruby>奥<rt>おく</rt></ruby>へ、さらに<ruby>上<rt>うえ</rt></ruby>へ！",
+          "fullPlain": "三つの旅で成し遂げた偉業もさることながら、愛と誠実を貫いたお前たちの心こそが永遠の黎明を開く鍵なのだ。さあ、さらに奥へ、さらに上へ！",
+          "zh": "三趟旅程中所成就的豐功偉業固然令人讚嘆，但貫徹愛與誠實的赤子之心，才是開啟永恆黎明的真正鑰匙。來吧，邁向更深之處，邁向更高之境！",
+          "ng": "第1拍「偉業豐功（いぎょう）」；第2拍 N1 壓軸昇華「～固然不用說，更重要的是～（もさることながら）」；第3拍「永恆永遠（えいえん）」！",
+          "vocab": {
+            "id": "v_na3_20_igyou",
+            "word": "偉業",
+            "reading": "いぎょう",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "偉業、豐功偉績",
+            "conjHint": "偉業を成し遂げる＝成就偉業",
+            "answer": "偉業",
+            "distractors": [
+              "事業",
+              "産業",
+              "職業"
+            ]
+          },
+          "vocab2": {
+            "id": "v_na3_20_eien",
+            "word": "永遠",
+            "reading": "えいえん",
+            "pos": "名詞・な形容詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "永恆、永遠",
+            "conjHint": "永遠の黎明＝永恆的黎明",
+            "answer": "永遠",
+            "distractors": [
+              "久遠",
+              "遠方",
+              "永続"
+            ]
+          },
+          "grammar": {
+            "id": "g_n1_mo_saru_koto_nagara",
+            "pattern": "〜もさることながら",
+            "level": "N1",
+            "isKeigo": false,
+            "family": "重點昇華",
+            "meaning": "～固然不用說，但更重要的是～",
+            "connection": "名詞＋もさることながら",
+            "answer": "もさることながら",
+            "distractors": [
+              "はもちろんのこと",
+              "はともかくとして",
+              "のみならず"
+            ],
+            "nuance": "以 N1 最高格調的遞進昇華句型，為《衣櫃後的永冬王國》三部曲劃下璀璨不朽的史詩句點！"
+          }
+        }
+      ],
+      "recap": [
+        {
+          "q": "N1 三胞胎「ご報告かたがた」「侵略を企てるかたわら」「城内の散策がてら」的正確區分是？",
+          "answer": "かたがた＝正式順便；かたわら＝主副業並行；がてら＝外出移動時順道",
+          "options": [
+            "かたがた＝正式順便；かたわら＝主副業並行；がてら＝外出移動時順道",
+            "三者意思與接續完全相同，可任意互換",
+            "かたわら只能用在正式書信敬語中",
+            "がてら專指「雖然心裡明白卻還是」"
+          ],
+          "explain": "下卷第 7～9 幕連續三幕對比這組 N1 最高頻易混句型，一次打通關節！"
+        },
+        {
+          "q": "「王子の苦悶は察するに難くない」與「洗脳されていく姿は見るに忍びない」的正確讀音與意思是？",
+          "answer": "に難くない（かたくない）＝不難想像；に忍びない（しのびない）＝於心不忍",
+          "options": [
+            "に難くない（かたくない）＝不難想像；に忍びない（しのびない）＝於心不忍",
+            "に難くない（むずかしくない）＝不難；に忍びない（たえない）＝受不了",
+            "兩者都表示「絕不該做的暴行」",
+            "に忍びない表示「簡直就像要說～似的」"
+          ],
+          "explain": "記住「難くない＝かたくない」「忍びない＝しのびない」，考場看到立刻秒殺！"
+        },
+        {
+          "q": "下卷第 16～19 幕登場的 N1 四大並列句「やら〜やら」「だの〜だの」「なり〜なり」「といい〜といい」各代表什麼語氣？",
+          "answer": "やら＝混雜交織；だの＝不耐吐槽；なり＝建議擇一；といい＝各方面整體讚貶",
+          "options": [
+            "やら＝混雜交織；だの＝不耐吐槽；なり＝建議擇一；といい＝各方面整體讚貶",
+            "四者全都只能用來抱怨吐槽",
+            "なり〜なり只能接在否定句尾",
+            "だの〜だの是最高級的尊敬語並列"
+          ],
+          "explain": "把四組 N1 並列句型放進洞窟崩塌、沼澤吐槽、河狸迎客與聖山讚頌裡，語感瞬間刻進腦海！"
+        }
+      ]
+    }
+  ]
+}

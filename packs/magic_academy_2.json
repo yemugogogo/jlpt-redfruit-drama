@@ -1,0 +1,1442 @@
+{
+  "id": "pack_magic_academy_2",
+  "tag": "magic_world",
+  "version": "7.0.0",
+  "episodes": [
+    {
+      "id": "ep-pack-magic-academy-2",
+      "number": "EP.30",
+      "level": "N2",
+      "hasKeigo": true,
+      "isViralAdapted": true,
+      "isLongForm": true,
+      "isNovelLength": true,
+      "is3Slot": true,
+      "subGenre": "dogblood",
+      "seriesTag": "🪄 魔法世界3槽長卷・星輝魔導學院",
+      "genre": "romance",
+      "genreLabel": "🪄 魔法學院・3槽(2詞+1文法)",
+      "duration": "16 分鐘",
+      "title": "《星輝魔導學院錄（中卷）》三校魔導盃！星河迷宮與黑咒反撲",
+      "hook": "承接上卷金色信鴿懸念！20 幕長卷 × 3 槽雙單字（40 個全新 N1–N3 單字＋20 個專屬文法＋宮廷敬語）：星焰聖盃異變、星夜舞會修羅場、冰龍試煉、星河迷宮陷阱到銀髮學長血咒反撲！",
+      "cliffhanger": "硝煙散盡的月光下，アイリン鎖骨竟浮現失落十七年的皇室星紋——アルベルト校長震驚道出古星靈聖殿的禁忌秘辛，終局決戰一觸即發！",
+      "scenes": [
+        {
+          "speaker": "アルベルト校長",
+          "role": "星輝魔導學院大院長",
+          "avatar": "🧙‍♂️",
+          "stage": "【第1幕・三校魔導盃開幕大典】懸浮於星輝湖上的競技穹頂萬燈齊明，緋炎與霜月兩大名校乘坐飛空馬車隆重蒞臨，白鬍子院長舉起星光權杖向各校代表致上最莊重的開幕敬意。",
+          "segments": [
+            "各学院の",
+            "の方々",
+            "、三校魔導トーナメント開幕の祝辞を心より",
+            "ます。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>各学院<rt>かくがくいん</rt></ruby>の<ruby>代表<rt>だいひょう</rt></ruby>の<ruby>方々<rt>かたがた</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、<ruby>三校魔導<rt>さんこうまどう</rt></ruby>トーナメント<ruby>開幕<rt>かいまく</rt></ruby>の<ruby>祝辞<rt>しゅくじ</rt></ruby>を<ruby>心<rt>こころ</rt></ruby>より<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます。",
+          "fullPlain": "各学院の代表の方々に対して、三校魔導トーナメント開幕の祝辞を心より申し上げます。",
+          "zh": "謹向各學院的諸位代表，致上最誠摯的三校魔導盃開幕祝賀之詞。",
+          "ng": "第1拍「代表（だいひょう）」；第2拍 N3「向～／針對～（に対して）」；第3拍謙讓敬語「謹致上（申し上げ）」！",
+          "vocab": {
+            "id": "v_mg2_01_daihyou",
+            "word": "代表",
+            "reading": "だいひょう",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "代表、代表人物",
+            "conjHint": "各学院の代表＝各學院代表",
+            "answer": "代表",
+            "distractors": [
+              "発表",
+              "公表",
+              "一覧"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_01_moushiageru",
+            "word": "申し上げる",
+            "reading": "もうしあげる",
+            "pos": "動詞・謙讓語（N2）",
+            "level": "N2",
+            "isKeigo": true,
+            "meaning": "謹向（尊長）稟報、致上（祝詞）",
+            "conjHint": "謙讓語「申し上げ＋ます」",
+            "answer": "申し上げ",
+            "distractors": [
+              "差し上げ",
+              "引き上げ",
+              "取り上げ"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_nitaishite",
+            "pattern": "〜に対して",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "對象指向",
+            "meaning": "針對～（動作態度對象）／與～相反",
+            "connection": "名詞＋に対して",
+            "answer": "に対して",
+            "distractors": [
+              "について",
+              "にとって",
+              "によって"
+            ],
+            "nuance": "搭配敬語「申し上げます」，呈現大賽開幕典禮的莊嚴氣場！"
+          }
+        },
+        {
+          "speaker": "アイリン・スター",
+          "role": "意外被星焰聖盃選中的少女",
+          "avatar": "🔥",
+          "stage": "【第2幕・星焰聖盃的異變！第四位代表】本該只選出三名高年級王牌的星焰聖盃，竟在眾目睽睽下噴出妖異紫火，硬生生吐出從未報名的アイリン之名！",
+          "segments": [
+            "自分の意志",
+            "、トーナメントの",
+            "に選ばれてしまい、激しい",
+            "を覚えている。"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>にかかわらず、トーナメントの<ruby>候補<rt>こうほ</rt></ruby>に<ruby>選<rt>えら</rt></ruby>ばれてしまい、<ruby>激<rt>はげ</rt></ruby>しい<ruby>戸惑<rt>とまど</rt></ruby>いを<ruby>覚<rt>おぼ</rt></ruby>えている。",
+          "fullPlain": "自分の意志にかかわらず、トーナメントの候補に選ばれてしまい、激しい戸惑いを覚えている。",
+          "zh": "不論我自己的意願如何，竟被選為大賽的候選代表，內心感到萬分困惑無措。",
+          "ng": "第1拍 N2「不論～（にかかわらず）」；第2拍「候選人（こうほ）」；第3拍「困惑無措（とまどい）」！",
+          "vocab": {
+            "id": "v_mg2_02_kouho",
+            "word": "候補",
+            "reading": "こうほ",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "候選人、代表人選",
+            "conjHint": "トーナメントの候補＝大賽候選人",
+            "answer": "候補",
+            "distractors": [
+              "気候",
+              "徴候",
+              "天候"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_02_tomadoi",
+            "word": "戸惑い",
+            "reading": "とまどい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "困惑、不知所措",
+            "conjHint": "戸惑いを覚える＝感到不知所措",
+            "answer": "戸惑い",
+            "distractors": [
+              "迷い",
+              "競い",
+              "装い"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_nikakawarazu",
+            "pattern": "〜にかかわらず",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "不受限制",
+            "meaning": "不論～、不管～（不受限制）",
+            "connection": "名詞（對比兩極）／動詞辞書形＋ない形＋にかかわらず",
+            "answer": "にかかわらず",
+            "distractors": [
+              "にかけては",
+              "に沿って",
+              "に応じて"
+            ],
+            "nuance": "「意志にかかわらず」精準刻畫被人暗中算計、身不由己捲入大賽的無奈！"
+          }
+        },
+        {
+          "speaker": "ヴィヴィアン",
+          "role": "嘴硬心軟的名門造型軍師",
+          "avatar": "👗",
+          "stage": "【第3幕・星夜舞會的華麗蛻變】開幕前夕的星光舞會，ヴィヴィアン強行把アイリン按在梳妝台前，替她換上鑲滿銀星碎鑽的午夜藍ドレス，連自己都忍不住屏息驚嘆。",
+          "segments": [
+            "普段は",
+            "な",
+            "、星光のドレスを纏うと驚くほどの",
+            "が漂うわね。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>普段<rt>ふだん</rt></ruby>は<ruby>控<rt>ひか</rt></ruby>えめなわりに、<ruby>星光<rt>せいこう</rt></ruby>のドレスを<ruby>纏<rt>まと</rt></ruby>うと<ruby>驚<rt>おどろ</rt></ruby>くほどの<ruby>気品<rt>きひん</rt></ruby>が<ruby>漂<rt>ただよ</rt></ruby>うわね。",
+          "fullPlain": "普段は控えめなわりに、星光のドレスを纏うと驚くほどの気品が漂うわね。",
+          "zh": "平常明明那麼低調內斂，一披上星光禮服竟散發出令人驚豔的高雅氣質呢。",
+          "ng": "第1拍「低調內斂（ひかえめ）」；第2拍 N3 反差評價「以～而言意外地（わりに）」；第3拍「高雅氣質（きひん）」！",
+          "vocab": {
+            "id": "v_mg2_03_hikaeme",
+            "word": "控えめ",
+            "reading": "ひかえめ",
+            "pos": "な形容詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "低調、節制、內斂",
+            "conjHint": "な形「控えめな」＝低調內斂的",
+            "answer": "控えめ",
+            "distractors": [
+              "真面目",
+              "大まか",
+              "密やか"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_03_kihin",
+            "word": "気品",
+            "reading": "きひん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "高雅氣質、貴氣品格",
+            "conjHint": "気品が漂う＝散發高雅氣質",
+            "answer": "気品",
+            "distractors": [
+              "上品",
+              "作品",
+              "備品"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_warini",
+            "pattern": "〜わりに（は）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "意外反差",
+            "meaning": "以～而言算意外地～",
+            "connection": "普通形（な形な／名詞の）＋わりに",
+            "answer": "わりに",
+            "distractors": [
+              "たびに",
+              "かわりに",
+              "ついでに"
+            ],
+            "nuance": "「普段は控えめなわりに」襯托灰姑娘搖身一變的絕美反差！"
+          }
+        },
+        {
+          "speaker": "セドリック・ヴァル",
+          "role": "緋炎魔導學院的耀眼王儲代表",
+          "avatar": "🌹",
+          "stage": "【第4幕・緋炎王子的優雅邀舞】水晶吊燈灑下流光，緋炎學院的紅髮王儲セドリック微笑上前單膝行禮，向アイリン伸出戴著白手套的手——遠處クロード的銀眸瞬間冷得像霜。",
+          "segments": [
+            "異国の王族",
+            "、星光のドレスを纏うあなたは",
+            "です。一曲お手を",
+            "できますか。"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>異国<rt>いこく</rt></ruby>の<ruby>王族<rt>おうぞく</rt></ruby>から<ruby>見<rt>み</rt></ruby>れば、<ruby>星光<rt>せいこう</rt></ruby>のドレスを<ruby>纏<rt>まと</rt></ruby>うあなたは<ruby>格別<rt>かくべつ</rt></ruby>です。<ruby>一曲<rt>いっきょく</rt></ruby>お<ruby>手<rt>て</rt></ruby>を<ruby>拝借<rt>はいしゃく</rt></ruby>できますか。",
+          "fullPlain": "異国の王族から見れば、星光のドレスを纏うあなたは格別です。一曲お手を拝借できますか。",
+          "zh": "從異國王族的眼光來看，身著星光禮服的妳格外耀眼出眾。能容我借妳的玉手共舞一曲嗎？",
+          "ng": "第1拍 N2「從～角度來看（から見れば）」；第2拍「格外特別（かくべつ）」；第3拍 N1 謙讓敬語「借用／榮幸邀請（はいしゃく）」！",
+          "vocab": {
+            "id": "v_mg2_04_kakubetsu",
+            "word": "格別",
+            "reading": "かくべつ",
+            "pos": "名詞・な形容詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "格外、與眾不同",
+            "conjHint": "讀作 かくべつ",
+            "answer": "格別",
+            "distractors": [
+              "差別",
+              "区別",
+              "送別"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_04_haishaku",
+            "word": "拝借",
+            "reading": "はいしゃく",
+            "pos": "名詞・する動詞・謙讓語（N1）",
+            "level": "N1",
+            "isKeigo": true,
+            "meaning": "敬借、榮幸借用（お手を拝借＝請借玉手一舞）",
+            "conjHint": "謙讓語「拝借する」",
+            "answer": "拝借",
+            "distractors": [
+              "拝見",
+              "拝聴",
+              "拝啓"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_kara_miru_to",
+            "pattern": "〜からみると／〜から見れば",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "視角判斷",
+            "meaning": "從～的角度來看",
+            "connection": "名詞＋からみると・から見れば・からみて",
+            "answer": "から見れば",
+            "distractors": [
+              "からして",
+              "からには",
+              "からといって"
+            ],
+            "nuance": "搭配宮廷謙讓語「拝借」，貴族王儲紳士撩妹感瞬間拉滿！"
+          }
+        },
+        {
+          "speaker": "クロード・ナイト",
+          "role": "醋意暗湧的銀髮首席學長",
+          "avatar": "🖤",
+          "stage": "【第5幕・陽台披風與首席的獨佔欲】舞曲甫歇，クロード便將微喘的アイリン拉到星月露台，親手替她披上帶著冷松香氣的黑銀首席マント，語氣低沉又帶著壓不住的警覺與醋意。",
+          "segments": [
+            "あの王子は最初の",
+            "",
+            "怪しい。君に近づく",
+            "を見抜くまで、決して油断するな。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "あの<ruby>王子<rt>おうじ</rt></ruby>は<ruby>最初<rt>さいしょ</rt></ruby>の<ruby>態度<rt>たいど</rt></ruby>からして<ruby>怪<rt>あや</rt></ruby>しい。<ruby>君<rt>きみ</rt></ruby>に<ruby>近<rt>ちか</rt></ruby>づく<ruby>魂胆<rt>こんたん</rt></ruby>を<ruby>見抜<rt>みぬ</rt></ruby>くまで、<ruby>決<rt>けっ</rt></ruby>して<ruby>油断<rt>ゆだん</rt></ruby>するな。",
+          "fullPlain": "あの王子は最初の態度からして怪しい。君に近づく魂胆を見抜くまで、決して油断するな。",
+          "zh": "那個王子光是從最初的態度來看就很可疑。在看穿他接近妳的企圖之前，千萬別掉以輕心。",
+          "ng": "第1拍「態度（たいど）」；第2拍 N2「光是從～來看就（からして）」；第3拍「企圖居心（こんたん）」！",
+          "vocab": {
+            "id": "v_mg2_05_taido",
+            "word": "態度",
+            "reading": "たいど",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "態度、舉止神態",
+            "conjHint": "讀作 たいど",
+            "answer": "態度",
+            "distractors": [
+              "制度",
+              "限度",
+              "速度"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_05_kontan",
+            "word": "魂胆",
+            "reading": "こんたん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "居心、暗藏的企圖算計",
+            "conjHint": "魂胆を見抜く＝看穿企圖",
+            "answer": "魂胆",
+            "distractors": [
+              "大胆",
+              "落胆",
+              "簡単"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_kara_shite",
+            "pattern": "〜からして",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "舉端推全",
+            "meaning": "光是從～來看就（更別提其他）",
+            "connection": "名詞＋からして",
+            "answer": "からして",
+            "distractors": [
+              "からといって",
+              "からには",
+              "にかけて"
+            ],
+            "nuance": "嘴上說在防備敵校陰謀，眼神卻藏不住吃醋的冷面學長名台詞！"
+          }
+        },
+        {
+          "speaker": "アイリン・スター",
+          "role": "第一試煉前夜苦練的星光少女",
+          "avatar": "❄️",
+          "stage": "【第6幕・冰龍試煉前夜的深夜特訓】第一場試煉宣布要從極寒冰龍巢穴奪回星辰鑰匙。深夜地窖裡，アイリン緊握星木ワンド，抬起清澈雙眼向クロード請教控魔訣竅。",
+          "segments": [
+            "強大な氷龍の",
+            "を前に、星光の",
+            "はどう",
+            "？"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>強大<rt>きょうだい</rt></ruby>な<ruby>氷龍<rt>ひょうりゅう</rt></ruby>の<ruby>試練<rt>しれん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に、<ruby>星光<rt>せいこう</rt></ruby>の<ruby>制御<rt>せいぎょ</rt></ruby>はどうすればいいですか？",
+          "fullPlain": "強大な氷龍の試練を前に、星光の制御はどうすればいいですか？",
+          "zh": "面對強大冰龍的試煉，我該怎麼控制星光魔力才好呢？",
+          "ng": "第1拍「試煉（しれん）」；第2拍「控制駕馭（せいぎょ）」；第3拍 N3 尋求建議「該怎麼～才好（すればいいですか）」！",
+          "vocab": {
+            "id": "v_mg2_06_shiren",
+            "word": "試練",
+            "reading": "しれん",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "試煉、嚴峻考驗",
+            "conjHint": "讀作 しれん",
+            "answer": "試練",
+            "distractors": [
+              "訓練",
+              "熟練",
+              "鍛錬"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_06_seigyo",
+            "word": "制御",
+            "reading": "せいぎょ",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "控制、操控駕馭",
+            "conjHint": "魔力の制御＝控制魔力",
+            "answer": "制御",
+            "distractors": [
+              "防御",
+              "制限",
+              "統制"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_ba_ii",
+            "pattern": "疑問詞＋〜ばいいですか",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "尋求建議",
+            "meaning": "該～才好呢？（尋求建議）",
+            "connection": "疑問詞…動詞ば形＋いい",
+            "answer": "すればいいですか",
+            "distractors": [
+              "してもいいですか",
+              "するわけですか",
+              "したことがありますか"
+            ],
+            "nuance": "「疑問詞（どう）＋動詞ば形＋いいですか」向導師與前輩請益最道地！"
+          }
+        },
+        {
+          "speaker": "クロード・ナイト",
+          "role": "徹夜熬製抗寒星藥的首席學長",
+          "avatar": "🧪",
+          "stage": "【第7幕・為她特調的溫熱星露魔藥】クロード沒多說一句安撫，卻悄悄把一瓶泛著暖金微光的抗寒ポーション塞進她掌心——那是他徹夜調整配方、專為一年級生打造的秘密溫柔。",
+          "segments": [
+            "このポーションは",
+            "",
+            "配合した特製品だ。極寒の闘技場でも体力を",
+            "できる。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "このポーションは<ruby>初心者<rt>しょしんしゃ</rt></ruby><ruby>向<rt>む</rt></ruby>けに<ruby>配合<rt>はいごう</rt></ruby>した<ruby>特製品<rt>とくせいひん</rt></ruby>だ。<ruby>極寒<rt>ごっかん</rt></ruby>の<ruby>闘技場<rt>とうぎじょう</rt></ruby>でも<ruby>体力<rt>たいりょく</rt></ruby>を<ruby>維持<rt>いじ</rt></ruby>できる。",
+          "fullPlain": "このポーションは初心者向けに配合した特製品だ。極寒の闘技場でも体力を維持できる。",
+          "zh": "這瓶魔藥是專為初學者調配的特製品。就算在極寒競技場也能維持體力。",
+          "ng": "第1拍「初學者（しょしんしゃ）」；第2拍 N3「專為～打造（向けに）」；第3拍「維持（いじ）」！",
+          "vocab": {
+            "id": "v_mg2_07_shoshinsha",
+            "word": "初心者",
+            "reading": "しょしんしゃ",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "初學者、新手",
+            "conjHint": "讀作 しょしんしゃ",
+            "answer": "初心者",
+            "distractors": [
+              "候補者",
+              "指導者",
+              "関係者"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_07_iji",
+            "word": "維持",
+            "reading": "いじ",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "維持、保持",
+            "conjHint": "体力を維持する＝維持體力",
+            "answer": "維持",
+            "distractors": [
+              "支持",
+              "保持",
+              "所持"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_muke",
+            "pattern": "〜向け（に／の）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "目標客群",
+            "meaning": "面向～打造的、專為～設計",
+            "connection": "名詞＋向け",
+            "answer": "向けに",
+            "distractors": [
+              "向きに",
+              "なりに",
+              "ばかりに"
+            ],
+            "nuance": "「〜向け」強調刻意針對特定對象製作，對比下一幕的「〜向き」！"
+          }
+        },
+        {
+          "speaker": "ヴィヴィアン",
+          "role": "看台上急聲指點戰術的千金",
+          "avatar": "🦅",
+          "stage": "【第8幕・第一試煉！冰霜巨龍的吐息】寒冰競技場風雪狂嘯！冰霜巨龍吐出毀滅冰柱，アイリン差點被正面震飛，看台上的ヴィヴィアン急得捏碎魔導望遠鏡高聲提醒！",
+          "segments": [
+            "正面からの",
+            "はあなた",
+            "じゃないわ！素早い飛行で龍の",
+            "を突きなさい！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>正面<rt>しょうめん</rt></ruby>からの<ruby>激突<rt>げきとつ</rt></ruby>はあなた<ruby>向<rt>む</rt></ruby>きじゃないわ！<ruby>素早<rt>すばや</rt></ruby>い<ruby>飛行<rt>ひこう</rt></ruby>で<ruby>龍<rt>りゅう</rt></ruby>の<ruby>死角<rt>しかく</rt></ruby>を<ruby>突<rt>つ</rt></ruby>きなさい！",
+          "fullPlain": "正面からの激突はあなた向きじゃないわ！素早い飛行で龍の死角を突きなさい！",
+          "zh": "正面硬碰硬根本不適合妳的風格！快用靈活飛行直搗巨龍的死角！",
+          "ng": "第1拍「猛烈衝突（げきとつ）」；第2拍 N3「適合～（向き）」；第3拍「死角盲區（しかく）」！",
+          "vocab": {
+            "id": "v_mg2_08_gekitotsu",
+            "word": "激突",
+            "reading": "げきとつ",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "猛烈衝撞、正面對決",
+            "conjHint": "正面からの激突＝正面硬碰硬",
+            "answer": "激突",
+            "distractors": [
+              "衝突",
+              "突入",
+              "突出"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_08_shikaku",
+            "word": "死角",
+            "reading": "しかく",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "死角、視線盲區",
+            "conjHint": "死角を突く＝攻其死角",
+            "answer": "死角",
+            "distractors": [
+              "資格",
+              "視覚",
+              "四角"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_muki",
+            "pattern": "〜向き（に／の）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "特性適配",
+            "meaning": "適合～的（本身特性剛好合適）",
+            "connection": "名詞＋向き",
+            "answer": "向き",
+            "distractors": [
+              "向け",
+              "がち",
+              "気味"
+            ],
+            "nuance": "「あなた向きじゃない」指天生特質不合適，與上一幕刻意打造的「向け」完美對照！"
+          }
+        },
+        {
+          "speaker": "アイリン・スター",
+          "role": "星木魔杖破冰奪鑰的奇蹟新星",
+          "avatar": "🌠",
+          "stage": "【第9幕・星河俯衝！驚豔三校的奇蹟逆轉】アイリン貼著冰牆極限轉彎，星木ワンド綻放銀藍彗星斬碎冰龍鎖鏈，凌空奪下金色星鑰——整座三校競技場瞬間陷入狂熱沸騰！",
+          "segments": [
+            "氷龍の",
+            "をかわした瞬間、数え",
+            "ほどの",
+            "が闘技場に響き渡った！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>氷龍<rt>ひょうりゅう</rt></ruby>の<ruby>衝撃<rt>しょうげき</rt></ruby>をかわした<ruby>瞬間<rt>しゅんかん</rt></ruby>、<ruby>数<rt>かぞ</rt></ruby>えきれないほどの<ruby>歓声<rt>かんせい</rt></ruby>が<ruby>闘技場<rt>とうぎじょう</rt></ruby>に<ruby>響<rt>ひび</rt></ruby>き<ruby>渡<rt>わた</rt></ruby>った！",
+          "fullPlain": "氷龍の衝撃をかわした瞬間、数えきれないほどの歓声が闘技場に響き渡った！",
+          "zh": "就在閃過冰龍衝擊的那一瞬間，數不清的歡呼聲響徹整座競技場！",
+          "ng": "第1拍「衝擊（しょうげき）」；第2拍 N3「無法完全～（きれない）」；第3拍「歡呼聲（かんせい）」！",
+          "vocab": {
+            "id": "v_mg2_09_shougeki",
+            "word": "衝撃",
+            "reading": "しょうげき",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "衝擊、強烈震盪",
+            "conjHint": "讀作 しょうげき",
+            "answer": "衝撃",
+            "distractors": [
+              "攻撃",
+              "襲撃",
+              "反撃"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_09_kansei",
+            "word": "歓声",
+            "reading": "かんせい",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "歡呼聲、喝采聲",
+            "conjHint": "歓声が響き渡る＝歡呼聲響徹全場",
+            "answer": "歓声",
+            "distractors": [
+              "完成",
+              "感性",
+              "慣性"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_kirenai",
+            "pattern": "〜きれない／〜きる",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "無法窮盡",
+            "meaning": "無法完全～／徹底做完～",
+            "connection": "動詞ます幹＋きる・きれない",
+            "answer": "きれない",
+            "distractors": [
+              "かねない",
+              "すぎる",
+              "かける"
+            ],
+            "nuance": "「数えきれないほど（多到數不完）」超實用的熱血場面加強句型！"
+          }
+        },
+        {
+          "speaker": "アルベルト校長",
+          "role": "神色凝重的星輝大院長",
+          "avatar": "🌌",
+          "stage": "【第10幕・第二試煉！星河迷宮的禁忌警告】然而勝利餘溫未散，第二場「星河ラビリンス」迷宮竟提前散發異常黑霧。校長望著翻湧的迷霧，叮囑所有選手千萬守住心神。",
+          "segments": [
+            "星河ラビリンスの深い霧の中では、",
+            "な",
+            "を見失い",
+            "。決して心を乱すな。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>星河<rt>せいが</rt></ruby>ラビリンスの<ruby>深<rt>ふか</rt></ruby>い<ruby>霧<rt>きり</rt></ruby>の<ruby>中<rt>なか</rt></ruby>では、<ruby>冷静<rt>れいせい</rt></ruby>な<ruby>判断<rt>はんだん</rt></ruby>を<ruby>見失<rt>みうしな</rt></ruby>いがちだ。<ruby>決<rt>けっ</rt></ruby>して<ruby>心<rt>こころ</rt></ruby>を<ruby>乱<rt>みだ</rt></ruby>すな。",
+          "fullPlain": "星河ラビリンスの深い霧の中では、冷静な判断を見失いがちだ。決して心を乱すな。",
+          "zh": "在星河迷宮的濃霧之中，人很容易失去冷靜的判斷。切記不可亂了方寸。",
+          "ng": "第1拍「冷靜（れいせい）」；第2拍「判斷（はんだん）」；第3拍 N3 負面傾向「容易～（がちだ）」！",
+          "vocab": {
+            "id": "v_mg2_10_reisei",
+            "word": "冷静",
+            "reading": "れいせい",
+            "pos": "名詞・な形容詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "冷靜、沉著",
+            "conjHint": "冷静な判断＝冷靜的判斷",
+            "answer": "冷静",
+            "distractors": [
+              "安静",
+              "平静",
+              "閑静"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_10_handan",
+            "word": "判断",
+            "reading": "はんだん",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "判斷、裁斷",
+            "conjHint": "判断を見失う＝失去判斷力",
+            "answer": "判断",
+            "distractors": [
+              "決断",
+              "中断",
+              "油断"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_gachi",
+            "pattern": "〜がち",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "負面傾向",
+            "meaning": "動不動就～、容易傾向（負面）",
+            "connection": "動詞ます幹／名詞＋がち",
+            "answer": "がちだ",
+            "distractors": [
+              "向きだ",
+              "向けだ",
+              "きりだ"
+            ],
+            "nuance": "「見失いがちだ」精準點出迷宮恐懼讓人動不動就失神的弱點！"
+          }
+        },
+        {
+          "speaker": "クロード・ナイト",
+          "role": "誓死守候的銀髮首席學長",
+          "avatar": "🛡️",
+          "stage": "【第11幕・迷宮入口的無聲守護誓言】迷宮石門緩緩開啟，クロード察覺霧中藏著與暗影蛇教團同源的魔力，他輕輕握住アイリン微涼的手指，在她耳畔許下不容動搖的誓言。",
+          "segments": [
+            "俺の命が続く",
+            "、どんな",
+            "が潜んでいようと、君を守る",
+            "は揺るがない。"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>俺<rt>おれ</rt></ruby>の<ruby>命<rt>いのち</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>く<ruby>限<rt>かぎ</rt></ruby>り、どんな<ruby>策略<rt>さくりゃく</rt></ruby>が<ruby>潜<rt>ひそ</rt></ruby>んでいようと、<ruby>君<rt>きみ</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>誓<rt>ちか</rt></ruby>いは<ruby>揺<rt>ゆ</rt></ruby>るがない。",
+          "fullPlain": "俺の命が続く限り、どんな策略が潜んでいようと、君を守る誓いは揺るがない。",
+          "zh": "只要我還有一口氣在，無論暗處潛伏著什麼陰謀詭計，守護妳的誓言絕不動搖。",
+          "ng": "第1拍 N3「只要～就（限り）」；第2拍「陰謀策略（さくりゃく）」；第3拍「誓言（ちかい）」！",
+          "vocab": {
+            "id": "v_mg2_11_sakuryaku",
+            "word": "策略",
+            "reading": "さくりゃく",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "計謀、暗算策略",
+            "conjHint": "讀作 さくりゃく",
+            "answer": "策略",
+            "distractors": [
+              "攻略",
+              "侵略",
+              "省略"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_11_chikai",
+            "word": "誓い",
+            "reading": "ちかい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "誓言、約定",
+            "conjHint": "誓いが揺るがない＝誓言毫不動搖",
+            "answer": "誓い",
+            "distractors": [
+              "願い",
+              "狙い",
+              "迷い"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_kagiri",
+            "pattern": "〜限り（かぎり）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "條件極限",
+            "meaning": "只要～就～／在～範圍內盡全力",
+            "connection": "普通形（名詞の）＋限り",
+            "answer": "限り",
+            "distractors": [
+              "わりに",
+              "たびに",
+              "くせに"
+            ],
+            "nuance": "「命が続く限り」是奇幻羅曼史裡最令人心跳加速的深情誓詞！"
+          }
+        },
+        {
+          "speaker": "アイリン・スター",
+          "role": "獨行在變幻星霧中的少女",
+          "avatar": "🌫️",
+          "stage": "【第12幕・星河迷宮裡的幽聲幻覺】踏入迷宮後高牆瞬間移位，霧氣深處竟傳來酷似クロード的求救聲！アイリン猛然停步，想起古籍記載——迷宮最擅長用幻覺蠱惑人心。",
+          "segments": [
+            "このラビリンスでは、",
+            "な",
+            "が仲間の声を真似て旅人を迷わせる",
+            "。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "このラビリンスでは、<ruby>精巧<rt>せいこう</rt></ruby>な<ruby>幻覚<rt>げんかく</rt></ruby>が<ruby>仲間<rt>なかま</rt></ruby>の<ruby>声<rt>こえ</rt></ruby>を<ruby>真似<rt>まね</rt></ruby>て<ruby>旅人<rt>たびびと</rt></ruby>を<ruby>迷<rt>まよ</rt></ruby>わせることがある。",
+          "fullPlain": "このラビリンスでは、精巧な幻覚が仲間の声を真似て旅人を迷わせることがある。",
+          "zh": "在這座迷宮裡，精巧逼真的幻覺有時會模仿夥伴的聲音，誘導旅人迷失方向。",
+          "ng": "第1拍「精巧逼真（せいこう）」；第2拍「幻覺（げんかく）」；第3拍 N3 偶發頻率「有時候會～（ことがある）」！",
+          "vocab": {
+            "id": "v_mg2_12_seikou",
+            "word": "精巧",
+            "reading": "せいこう",
+            "pos": "な形容詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "精巧、逼真細緻",
+            "conjHint": "精巧な幻覚＝極為逼真的幻覺",
+            "answer": "精巧",
+            "distractors": [
+              "成功",
+              "先行",
+              "専攻"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_12_genkaku",
+            "word": "幻覚",
+            "reading": "げんかく",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "幻覺、虛幻錯覺",
+            "conjHint": "讀作 げんかく",
+            "answer": "幻覚",
+            "distractors": [
+              "感覚",
+              "錯覚",
+              "知覚"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_koto_ga_aru_sometimes",
+            "pattern": "V辞書形＋ことがある",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "偶發情況",
+            "meaning": "有時候會～（偶發頻率）",
+            "connection": "動詞辞書形／ない形＋ことがある",
+            "answer": "ことがある",
+            "distractors": [
+              "ことはない",
+              "わけがある",
+              "はずがある"
+            ],
+            "nuance": "「動詞辞書形＋ことがある」表「有時會發生」，別與「た形＋ことがある（曾經）」搞混！"
+          }
+        },
+        {
+          "speaker": "セドリック・ヴァル",
+          "role": "關鍵時刻拔杖相助的緋炎王子",
+          "avatar": "🔥",
+          "stage": "【第13幕・棘藤伏擊！緋炎王子的並肩作戰】一道沾染黑咒的毒荊棘驟然從霧中襲向アイリン！千鈞一髮間，セドリック揮出赤紅烈焰斬斷黑藤，微笑朝她伸出並肩作戰之手。",
+          "segments": [
+            "トーナメントの好敵手であっても、",
+            "な黒魔術を前にしたら互いに",
+            "する",
+            "。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "トーナメントの<ruby>好敵手<rt>こうてきしゅ</rt></ruby>であっても、<ruby>卑劣<rt>ひれつ</rt></ruby>な<ruby>黒魔術<rt>くろまじゅつ</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>にしたら<ruby>互<rt>たが</rt></ruby>いに<ruby>協力<rt>きょうりょく</rt></ruby>するべきだ。",
+          "fullPlain": "トーナメントの好敵手であっても、卑劣な黒魔術を前にしたら互いに協力するべきだ。",
+          "zh": "就算是大賽上的勁敵，面對如此卑劣的黑魔法，我們也理當攜手合作。",
+          "ng": "第1拍「卑劣無恥（ひれつ）」；第2拍「合作協力（きょうりょく）」；第3拍 N3 道義義務「應該～（べきだ）」！",
+          "vocab": {
+            "id": "v_mg2_13_hiretsu",
+            "word": "卑劣",
+            "reading": "ひれつ",
+            "pos": "な形容詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "卑劣、卑鄙無恥",
+            "conjHint": "卑劣な黒魔術＝卑劣的黑魔法",
+            "answer": "卑劣",
+            "distractors": [
+              "強烈",
+              "猛烈",
+              "熾烈"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_13_kyouryoku",
+            "word": "協力",
+            "reading": "きょうりょく",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "合作、協力",
+            "conjHint": "互いに協力する＝彼此協力合作",
+            "answer": "協力",
+            "distractors": [
+              "強力",
+              "努力",
+              "権力"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_beki",
+            "pattern": "〜べきだ／〜べきではない",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "道義應該",
+            "meaning": "應該～（道義與常識義務）",
+            "connection": "動詞辞書形＋べきだ（する→すべき／するべき）",
+            "answer": "べきだ",
+            "distractors": [
+              "わけだ",
+              "ばかりだ",
+              "はずだ"
+            ],
+            "nuance": "「協力するべきだ（亦作すべきだ）」展現緋炎王子的光明磊落與騎士道！"
+          }
+        },
+        {
+          "speaker": "黒薔薇の仮面・ノクス",
+          "role": "暗影蛇教團的神秘幕後黑手",
+          "avatar": "🥀",
+          "stage": "【第14幕・迷宮中央！星盃竟是暗影轉移陷阱】兩人合力衝抵迷宮中央，正當アイリン伸手觸碰星辰獎盃クリスタル的瞬間，漆黑蛇陣轟然引爆——戴著黑薔薇假面的幕後主使ノクス現身！",
+          "segments": [
+            "クリスタルに",
+            "する",
+            "、",
+            "の転移陣が起動したな！待っていたぞ、星光の娘よ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "クリスタルに<ruby>接触<rt>せっしょく</rt></ruby>するかしないかのうちに、<ruby>漆黒<rt>しっこく</rt></ruby>の<ruby>転移陣<rt>てんいじん</rt></ruby>が<ruby>起動<rt>きどう</rt></ruby>したな！<ruby>待<rt>ま</rt></ruby>っていたぞ、<ruby>星光<rt>せいこう</rt></ruby>の<ruby>娘<rt>むすめ</rt></ruby>よ！",
+          "fullPlain": "クリスタルに接触するかしないかのうちに、漆黒の転移陣が起動したな！待っていたぞ、星光の娘よ！",
+          "zh": "就在妳剛觸碰到水晶的電光石火間，漆黑轉移陣立刻啟動了！我等妳很久了，星光之女！",
+          "ng": "第1拍「接觸（せっしょく）」；第2拍 N2 瞬間緊接「剛一～還沒完就立刻（かしないかのうちに）」；第3拍「漆黑（しっこく）」！",
+          "vocab": {
+            "id": "v_mg2_14_sesshoku",
+            "word": "接触",
+            "reading": "せっしょく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "接觸、碰觸",
+            "conjHint": "クリスタルに接触する＝觸碰水晶",
+            "answer": "接触",
+            "distractors": [
+              "感触",
+              "抵触",
+              "侵食"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_14_shikkoku",
+            "word": "漆黒",
+            "reading": "しっこく",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "漆黑、深邃純黑",
+            "conjHint": "漆黒の転移陣＝漆黑轉移陣",
+            "answer": "漆黒",
+            "distractors": [
+              "暗黒",
+              "濃紺",
+              "深紅"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_ka_naika_no_uchini",
+            "pattern": "〜か〜ないかのうちに",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "電光石火",
+            "meaning": "剛一～幾乎還沒完就立刻～",
+            "connection": "動詞辞書形・た形＋か＋ない形＋かのうちに",
+            "answer": "かしないかのうちに",
+            "distractors": [
+              "かと思いきや",
+              "どころではない",
+              "わけではない"
+            ],
+            "nuance": "「するかしないかのうちに」精準定格獎盃化為陷阱的驚悚反轉瞬間！"
+          }
+        },
+        {
+          "speaker": "黒薔薇の仮面・ノクス",
+          "role": "操縱暗影共鳴石的黑巫師首領",
+          "avatar": "🐍",
+          "stage": "【第15幕・血咒反撲！銀髮首席的致命弱點】破霧趕來營救的クロード才踏進結界，ノクス便冷笑捏碎暗影共鳴石——クロード手腕原本沉寂的家族黑紋竟瞬間暴起灼燒！",
+          "segments": [
+            "一度呪いを",
+            "した",
+            "、ナイト家の血に刻まれた闇の",
+            "が消えると思うな！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>一度<rt>いちど</rt></ruby><ruby>呪<rt>のろ</rt></ruby>いを<ruby>抑制<rt>よくせい</rt></ruby>したからといって、ナイト<ruby>家<rt>け</rt></ruby>の<ruby>血<rt>ち</rt></ruby>に<ruby>刻<rt>きざ</rt></ruby>まれた<ruby>闇<rt>やみ</rt></ruby>の<ruby>痕跡<rt>こんせき</rt></ruby>が<ruby>消<rt>き</rt></ruby>えると<ruby>思<rt>おも</rt></ruby>うな！",
+          "fullPlain": "一度呪いを抑制したからといって、ナイト家の血に刻まれた闇の痕跡が消えると思うな！",
+          "zh": "別以為曾經壓制過一次詛咒，刻在奈特家族血脈裡的黑暗痕跡就會從此消失！",
+          "ng": "第1拍「壓制抑制（よくせい）」；第2拍 N2 否定推論「雖說～但別以為（からといって）」；第3拍「痕跡（こんせき）」！",
+          "vocab": {
+            "id": "v_mg2_15_yokusei",
+            "word": "抑制",
+            "reading": "よくせい",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "抑制、壓制",
+            "conjHint": "呪いを抑制する＝壓制詛咒",
+            "answer": "抑制",
+            "distractors": [
+              "規制",
+              "強制",
+              "統制"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_15_konseki",
+            "word": "痕跡",
+            "reading": "こんせき",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "痕跡、殘留印記",
+            "conjHint": "闇の痕跡＝黑暗痕跡",
+            "answer": "痕跡",
+            "distractors": [
+              "奇跡",
+              "遺跡",
+              "業績"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_kara_to_itte",
+            "pattern": "〜からといって",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "打破妄想",
+            "meaning": "雖說因為～但也不能（就斷定）",
+            "connection": "普通形＋からといって＋否定",
+            "answer": "からといって",
+            "distractors": [
+              "からには",
+              "からして",
+              "からみると"
+            ],
+            "nuance": "「〜からといって〜ない」常搭配否定，反派冷血粉碎希望的壓迫感十足！"
+          }
+        },
+        {
+          "speaker": "クロード・ナイト",
+          "role": "苦苦壓制黑咒失控的銀髮學長",
+          "avatar": "⛓️",
+          "stage": "【第16幕・理性崩潰邊緣的嘶吼】黑霧爬上クロード的鎖骨，他單膝跪地死死按住發狂的魔杖，寧可震傷自己也要封住失控黑魔力，對著アイリン沙啞嘶吼要她快逃！",
+          "segments": [
+            "暴走する闇を",
+            "に封じ込め",
+            "が、もう",
+            "が保てない……早く逃げろ、アイリン！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>暴走<rt>ぼうそう</rt></ruby>する<ruby>闇<rt>やみ</rt></ruby>を<ruby>必死<rt>ひっし</rt></ruby>に<ruby>封<rt>ふう</rt></ruby>じ<ruby>込<rt>こ</rt></ruby>めようとするが、もう<ruby>意識<rt>いしき</rt></ruby>が<ruby>保<rt>たも</rt></ruby>てない……<ruby>早<rt>はや</rt></ruby>く<ruby>逃<rt>に</rt></ruby>げろ、アイリン！",
+          "fullPlain": "暴走する闇を必死に封じ込めようとするが、もう意識が保てない……早く逃げろ、アイリン！",
+          "zh": "我拚命想把暴走的黑暗封鎖起來，可意識已經快撐不住了……快逃啊，愛琳！",
+          "ng": "第1拍「拚命竭力（ひっし）」；第2拍 N3 試圖動作「試圖想要～（ようとする）」；第3拍「意識（いしき）」！",
+          "vocab": {
+            "id": "v_mg2_16_hisshi",
+            "word": "必死",
+            "reading": "ひっし",
+            "pos": "名詞・な形容詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "拚命、竭盡全力",
+            "conjHint": "必死に＝拚命地",
+            "answer": "必死",
+            "distractors": [
+              "必然",
+              "必須",
+              "必定"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_16_ishiki",
+            "word": "意識",
+            "reading": "いしき",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "意識、神智",
+            "conjHint": "意識を保つ＝維持神智",
+            "answer": "意識",
+            "distractors": [
+              "知識",
+              "常識",
+              "認識"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_you_to_suru",
+            "pattern": "意向形＋とする",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "竭力試圖",
+            "meaning": "正打算要～／試圖要～",
+            "connection": "動詞意向形＋とする",
+            "answer": "ようとする",
+            "distractors": [
+              "たばかりだ",
+              "るはずだ",
+              "てばかりいる"
+            ],
+            "nuance": "「封じ込めようとするが（試圖封住卻……）」揪心刻畫學長瀕臨失控仍護妻的掙扎！"
+          }
+        },
+        {
+          "speaker": "アイリン・スター",
+          "role": "衝進黑霧緊抱他的星光少女",
+          "avatar": "💧",
+          "stage": "【第17幕・不離不棄的淚光與銀星擁抱】面對肆虐的暗影風暴，アイリン一步未退，反而含淚撲進クロード顫抖的懷裡，將星光魔力毫無保留地渡入他冰冷的胸口！",
+          "segments": [
+            "あなたが",
+            "に苦しむ姿を",
+            "られない",
+            "、どうしても逃げられなかったの！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "あなたが<ruby>孤独<rt>こどく</rt></ruby>に<ruby>苦<rt>くる</rt></ruby>しむ<ruby>姿<rt>すがた</rt></ruby>を<ruby>見捨<rt>みす</rt></ruby>てられないものだから、どうしても<ruby>逃<rt>に</rt></ruby>げられなかったの！",
+          "fullPlain": "あなたが孤独に苦しむ姿を見捨てられないものだから、どうしても逃げられなかったの！",
+          "zh": "就因為我實在無法拋下孤獨受苦的你不管，無論如何都沒辦法自己逃走啊！",
+          "ng": "第1拍「孤獨（こどく）」；第2拍「拋棄捨棄（みすて）」；第3拍 N2 情感緣由「實在是因為～（ものだから）」！",
+          "vocab": {
+            "id": "v_mg2_17_kodoku",
+            "word": "孤独",
+            "reading": "こどく",
+            "pos": "名詞・な形容詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "孤獨、孤單一人",
+            "conjHint": "孤独に苦しむ＝獨自孤獨煎熬",
+            "answer": "孤独",
+            "distractors": [
+              "孤立",
+              "単独",
+              "中毒"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_17_misuteru",
+            "word": "見捨てる",
+            "reading": "みすてる",
+            "pos": "動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "拋棄、見死不救",
+            "conjHint": "見捨てられない＝無法拋棄不管",
+            "answer": "見捨て",
+            "distractors": [
+              "見届け",
+              "見分け",
+              "見上げ"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_monodakara",
+            "pattern": "〜ものだから",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "情感辯解",
+            "meaning": "因為～（無奈辯解原因）",
+            "connection": "普通形（な形な／名詞な）＋ものだから",
+            "answer": "ものだから",
+            "distractors": [
+              "ものなら",
+              "ものの",
+              "ものか"
+            ],
+            "nuance": "「ものだから」帶有情不自禁、滿懷真情的辯解溫度，直擊心臟！"
+          }
+        },
+        {
+          "speaker": "クロード・ナイト",
+          "role": "在星光懷抱中重拾神智的學長",
+          "avatar": "💫",
+          "stage": "【第18幕・銀髮首席的動容與溫柔回護】懷中少女溫熱的淚滴與耀眼星輝奇蹟般逼退黑霧。クロード眼神恢復清明，反手將她護在身後，望著她倔強的側臉滿眼心疼與敬佩。",
+          "segments": [
+            "まだ新入生の君",
+            "、命懸けの",
+            "に耐えるのは酷なはずだ……その",
+            "に頭が下がる。"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "まだ<ruby>新入生<rt>しんにゅうせい</rt></ruby>の<ruby>君<rt>きみ</rt></ruby>にすれば、<ruby>命懸<rt>いのちが</rt></ruby>けの<ruby>重圧<rt>じゅうあつ</rt></ruby>に<ruby>耐<rt>た</rt></ruby>えるのは<ruby>酷<rt>こく</rt></ruby>なはずだ……その<ruby>覚悟<rt>かくご</rt></ruby>に<ruby>頭<rt>あたま</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がる。",
+          "fullPlain": "まだ新入生の君にすれば、命懸けの重圧に耐えるのは酷なはずだ……その覚悟に頭が下がる。",
+          "zh": "站在還只是新生的妳的立場來說，承受這種賭命的重壓本該太殘酷了……我由衷敬佩妳的覺悟。",
+          "ng": "第1拍 N2 換位思考「站在～立場來想（にすれば）」；第2拍「沉重壓力（じゅうあつ）」；第3拍「覺悟決心（かくご）」！",
+          "vocab": {
+            "id": "v_mg2_18_juuatsu",
+            "word": "重圧",
+            "reading": "じゅうあつ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "重壓、沉重壓力",
+            "conjHint": "重圧に耐える＝承受重壓",
+            "answer": "重圧",
+            "distractors": [
+              "気圧",
+              "電圧",
+              "抑圧"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_18_kakugo",
+            "word": "覚悟",
+            "reading": "かくご",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "覺悟、心理準備與決心",
+            "conjHint": "讀作 かくご",
+            "answer": "覚悟",
+            "distractors": [
+              "自覚",
+              "発覚",
+              "感覚"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_nishitara_nisureba",
+            "pattern": "〜にしたら／〜にすれば",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "換位共情",
+            "meaning": "站在～的立場來想的話",
+            "connection": "人名詞＋にしたら・にすれば・にしてみれば",
+            "answer": "にすれば",
+            "distractors": [
+              "に際して",
+              "にかけて",
+              "に沿って"
+            ],
+            "nuance": "「君にすれば」展現冷面學長罕見的換位體貼與深沉愛惜！"
+          }
+        },
+        {
+          "speaker": "アルベルト校長",
+          "role": "破陣馳援並對王宮稟報的院長",
+          "avatar": "⚡",
+          "stage": "【第19幕・院長雷霆破陣！黑薔薇遁逃】千鈞一髮之際，アルベルト校長劈開迷宮穹頂降臨，一道銀雷擊退ノクス！黑薔薇臨逃前奪走星盃クリスタル碎片，院長立刻以星鏡向王國評議會正式稟報。",
+          "segments": [
+            "負傷した生徒の",
+            "を確認し",
+            "、王宮評議会へ詳細な調査結果を",
+            "いたします。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>負傷<rt>ふしょう</rt></ruby>した<ruby>生徒<rt>せいと</rt></ruby>の<ruby>安否<rt>あんぴ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>し<ruby>次第<rt>しだい</rt></ruby>、<ruby>王宮評議会<rt>おうきゅうひょうぎかい</rt></ruby>へ<ruby>詳細<rt>しょうさい</rt></ruby>な<ruby>調査結果<rt>ちょうさけっか</rt></ruby>をご<ruby>報告<rt>ほうこく</rt></ruby>いたします。",
+          "fullPlain": "負傷した生徒の安否を確認し次第、王宮評議会へ詳細な調査結果をご報告いたします。",
+          "zh": "一經確認負傷學生的安危，我便立刻向王宮評議會呈報詳細調查結果。",
+          "ng": "第1拍「安危安否（あんぴ）」；第2拍 N2 正式商務／官方「一～就立刻（次第）」；第3拍謙讓敬語「謹報告（ご報告）」！",
+          "vocab": {
+            "id": "v_mg2_19_anpi",
+            "word": "安否",
+            "reading": "あんぴ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "安危、是否平安",
+            "conjHint": "安否を確認する＝確認安危",
+            "answer": "安否",
+            "distractors": [
+              "可否",
+              "是非",
+              "賛否"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_19_gohoukoku",
+            "word": "ご報告",
+            "reading": "ごほうこく",
+            "pos": "名詞・謙讓語（N3）",
+            "level": "N3",
+            "isKeigo": true,
+            "meaning": "（恭敬地）稟報、報告",
+            "conjHint": "ご＋漢語名詞＋いたします（謙讓語）",
+            "answer": "ご報告",
+            "distractors": [
+              "ご警告",
+              "ご広告",
+              "ご忠告"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_shidai",
+            "pattern": "Vます幹＋次第／名詞＋次第だ",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "即刻銜接",
+            "meaning": "一～就立刻～／全憑～決定",
+            "connection": "動詞ます幹＋次第／名詞＋次第だ",
+            "answer": "次第",
+            "distractors": [
+              "ながら",
+              "つつ",
+              "がてら"
+            ],
+            "nuance": "「確認し次第、ご報告いたします」是日語最高頻正式回報黃金句式！"
+          }
+        },
+        {
+          "speaker": "アイリン・スター",
+          "role": "鎖骨浮現星皇秘紋的覺醒少女",
+          "avatar": "👑",
+          "stage": "【第20幕・星皇血紋覺醒！中卷震撼斷章】硝煙散盡的月光下，アイリン鎖骨處竟浮現與古星靈聖殿如出一轍的銀金皇室星紋！アルベルト校長震驚失色，而アイリン眼眸堅定，向院長恭敬請教塵封千年的真相。",
+          "segments": [
+            "どれほど深い",
+            "の中でも、希望の光は消えない",
+            "と信じます。どうか古聖殿の真実を",
+            "いただけますか。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "どれほど<ruby>深<rt>ふか</rt></ruby>い<ruby>絶望<rt>ぜつぼう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でも、<ruby>希望<rt>きぼう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>は<ruby>消<rt>き</rt></ruby>えないものだと<ruby>信<rt>しん</rt></ruby>じます。どうか<ruby>古聖殿<rt>こせいでん</rt></ruby>の<ruby>真実<rt>しんじつ</rt></ruby>をご<ruby>教示<rt>きょうじ</rt></ruby>いただけますか。",
+          "fullPlain": "どれほど深い絶望の中でも、希望の光は消えないものだと信じます。どうか古聖殿の真実をご教示いただけますか。",
+          "zh": "我相信無論身處多麼深沉的絕望之中，希望之光都絕不會熄滅。懇請院長將古聖殿的真相賜教於我。",
+          "ng": "第1拍「絕望（ぜつぼう）」；第2拍 N3 真理感嘆「本來就是～（ものだ）」；第3拍 N1 敬語「賜教告知（ご教示）」！",
+          "vocab": {
+            "id": "v_mg2_20_zetsubou",
+            "word": "絶望",
+            "reading": "ぜつぼう",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "絕望",
+            "conjHint": "深い絶望＝深沉絕望",
+            "answer": "絶望",
+            "distractors": [
+              "願望",
+              "要望",
+              "羨望"
+            ]
+          },
+          "vocab2": {
+            "id": "v_mg2_20_gokyouji",
+            "word": "ご教示",
+            "reading": "ごきょうじ",
+            "pos": "名詞・尊敬語（N1）",
+            "level": "N1",
+            "isKeigo": true,
+            "meaning": "（請尊長）指教、告知詳情",
+            "conjHint": "ご教示いただけますか＝能否請您賜教",
+            "answer": "ご教示",
+            "distractors": [
+              "ご掲示",
+              "ご暗示",
+              "ご提示"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_mono_da_norm",
+            "pattern": "〜ものだ（常識／感嘆／回憶）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "真理信念",
+            "meaning": "本來就該～／真令人～／以前常常～",
+            "connection": "普通形＋ものだ",
+            "answer": "ものだ",
+            "distractors": [
+              "ばかりだ",
+              "どころだ",
+              "わけがない"
+            ],
+            "nuance": "以溫柔堅定的真理宣言與皇室星紋懸念收束中卷，完美銜接下卷聖殿決戰！"
+          }
+        }
+      ],
+      "recap": [
+        {
+          "q": "「このポーションは初心者向けに配合した」與「正面からの激突はあなた向きじゃない」中，「向け」與「向き」的差別是？",
+          "answer": "「向け」是專為某對象打造；「向き」是本身特質剛好適合某對象",
+          "options": [
+            "「向け」是專為某對象打造；「向き」是本身特質剛好適合某對象",
+            "「向け」只用於敬語；「向き」只用於否定句",
+            "「向け」表示方向移動；「向き」表示時間順序",
+            "兩者意思完全相同，可任意互換"
+          ],
+          "explain": "「初心者向け」強調調配者的刻意目標；「あなた向き」強調個人特質是否合適！"
+        },
+        {
+          "q": "「クリスタルに接触するかしないかのうちに、転移陣が起動した」中 N2「〜か〜ないかのうちに」意思是？",
+          "answer": "剛一～幾乎還沒做完就立刻發生下一件事",
+          "options": [
+            "剛一～幾乎還沒做完就立刻發生下一件事",
+            "不論做或不做都無所謂",
+            "早知道就不該去觸碰",
+            "只要一直持續下去就會成功"
+          ],
+          "explain": "強調前後兩個動作在電光石火間無縫緊接，極具緊張臨場感！"
+        },
+        {
+          "q": "「安否を確認し次第、ご報告いたします」中「〜次第」的正確用法是？",
+          "answer": "動詞ます幹＋次第，表示「一～就立刻～」",
+          "options": [
+            "動詞ます幹＋次第，表示「一～就立刻～」",
+            "動詞た形＋次第，表示「既然已經～」",
+            "動詞ない形＋次第，表示「如果不～就」",
+            "動詞意向形＋次第，表示「正打算要～」"
+          ],
+          "explain": "商務與正式報告超常用句型！「確認し次第（一確認就立刻）」後接未來積極行動！"
+        }
+      ]
+    }
+  ]
+}

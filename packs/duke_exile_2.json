@@ -1,0 +1,1448 @@
+{
+  "id": "pack_duke_exile_2",
+  "tag": "duke_romance",
+  "version": "7.0.0",
+  "episodes": [
+    {
+      "id": "ep-pack-duke-exile-2",
+      "number": "EP.34",
+      "level": "N2",
+      "hasKeigo": true,
+      "isViralAdapted": true,
+      "isLongForm": true,
+      "isNovelLength": true,
+      "is3Slot": true,
+      "subGenre": "dogblood",
+      "seriesTag": "💘 西幻惡役3槽長卷・龍騎士火葬場",
+      "genre": "romance",
+      "genreLabel": "💘 西幻惡役・3槽(2詞+1文法)",
+      "duration": "16 分鐘",
+      "title": "《被流放的惡役王妃（中卷）》帝國議會驚天交鋒！黑龍大公當眾護妻宣示主權，撕開南境教廷百年黑幕！",
+      "hook": "承接上卷北境稱帝！20 幕高能宮廷權謀交鋒（40 個全新 N1–N3 單字 × 20 個 N3–N2 核心文法）：貴族敬語唇槍舌戰、黑龍大公當眾宣示主權、廢太子雨夜跪求與教廷暗黑血陣突襲！",
+      "cliffhanger": "暗黑血陣吞噬水晶議事堂，偽聖女與暗金瞳孔的大司教聯手逼宮——而黑龍大公與龍后並肩展翼，雙聖共鳴的終極決戰一觸即發！",
+      "scenes": [
+        {
+          "speaker": "エレノア",
+          "role": "頭戴黑金冠冕步入帝都的北境準龍后",
+          "avatar": "👑",
+          "stage": "【第1幕・帝國議會前夕的流言暗箭】北境獨立稱帝後首次召開大陸帝國議會。王室殘黨與南境貴族嫉恨エレノア榮登龍后之位，竟在議事廳外四處散播惡毒謠言！",
+          "segments": [
+            "王室派の貴族たちは北境の台頭を恐れる",
+            "、虚偽の",
+            "を流し、私の",
+            "まで偽物だと罵ったのですわ。"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>王室派<rt>おうしつは</rt></ruby>の<ruby>貴族<rt>きぞく</rt></ruby>たちは<ruby>北境<rt>ほっきょう</rt></ruby>の<ruby>台頭<rt>たいとう</rt></ruby>を<ruby>恐<rt>おそ</rt></ruby>れるあまり、<ruby>虚偽<rt>きょぎ</rt></ruby>の<ruby>噂<rt>うわさ</rt></ruby>を<ruby>流<rt>なが</rt></ruby>し、<ruby>私<rt>わたし</rt></ruby>のティアラまで<ruby>偽物<rt>にせもの</rt></ruby>だと<ruby>罵<rt>ののし</rt></ruby>ったのですわ。",
+          "fullPlain": "王室派の貴族たちは北境の台頭を恐れるあまり、虚偽の噂を流し、私のティアラまで偽物だと罵ったのですわ。",
+          "zh": "王室派貴族們因為過度畏懼北境崛起，竟散播虛假謠言，甚至辱罵連我頭上的冠冕都是贗品呢。",
+          "ng": "第1拍 N3 過度導致失態「因為太過於～（あまり）」；第2拍「謠言傳聞（うわさ）」；第3拍外來語「冠冕頭冠（ティアラ）」！",
+          "vocab": {
+            "id": "v_dk2_01_uwasa",
+            "word": "噂",
+            "reading": "うわさ",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "謠言、傳聞",
+            "conjHint": "噂を流す＝散播謠言",
+            "answer": "噂",
+            "distractors": [
+              "嘘",
+              "謎",
+              "影"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_01_tiara",
+            "word": "ティアラ",
+            "reading": "てぃあら",
+            "pos": "名詞（外來語・N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "皇冠、頭冠、冠冕",
+            "conjHint": "宮廷王妃必備的寶石頭冠",
+            "answer": "ティアラ",
+            "distractors": [
+              "ピアス",
+              "リング",
+              "ブローチ"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_amari",
+            "pattern": "〜あまり（に）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "過度失控",
+            "meaning": "因為太過於～（以致產生異常結果）",
+            "connection": "名詞の／な形な／動詞辞書形・た形＋あまり",
+            "answer": "あまり",
+            "distractors": [
+              "わりに",
+              "くせに",
+              "ついでに"
+            ],
+            "nuance": "「恐れるあまり」精準刻畫貴族們驚慌失措到不擇手段的醜態！"
+          }
+        },
+        {
+          "speaker": "ヴァルカン大公",
+          "role": "指尖燃起黑龍魔焰的北境龍帝",
+          "avatar": "🐉",
+          "stage": "【第2幕・無署名血漆威脅信】行館書房內，一封染著暗金封蠟的匿名信遞到案頭，揚言要在明日議會上彈劾北境。ヴァルカン看都沒看第二眼便將信紙燒成灰燼。",
+          "segments": [
+            "この卑劣な",
+            "状の裏には、南境教廷の",
+            "が絡んでいる",
+            "。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "この<ruby>卑劣<rt>ひれつ</rt></ruby>な<ruby>脅迫<rt>きょうはく</rt></ruby><ruby>状<rt>じょう</rt></ruby>の<ruby>裏<rt>うら</rt></ruby>には、<ruby>南境<rt>なんきょう</rt></ruby><ruby>教廷<rt>きょうてい</rt></ruby>の<ruby>陰謀<rt>いんぼう</rt></ruby>が<ruby>絡<rt>から</rt></ruby>んでいるに<ruby>決<rt>き</rt></ruby>まっている。",
+          "fullPlain": "この卑劣な脅迫状の裏には、南境教廷の陰謀が絡んでいるに決まっている。",
+          "zh": "這封卑劣威脅信的背後，肯定牽扯著南境教廷的陰謀。",
+          "ng": "第1拍「脅迫威脅（きょうはく）」；第2拍「陰謀詭計（いんぼう）」；第3拍 N3 強烈斷定「肯定是～（に決まっている）」！",
+          "vocab": {
+            "id": "v_dk2_02_kyouhaku",
+            "word": "脅迫",
+            "reading": "きょうはく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "脅迫、恐嚇威脅",
+            "conjHint": "脅迫状＝威脅信",
+            "answer": "脅迫",
+            "distractors": [
+              "圧迫",
+              "切迫",
+              "緊迫"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_02_inbou",
+            "word": "陰謀",
+            "reading": "いんぼう",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "陰謀、密謀詭計",
+            "conjHint": "讀作 いんぼう",
+            "answer": "陰謀",
+            "distractors": [
+              "無謀",
+              "野望",
+              "人望"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_to_shite_mo_n3",
+            "pattern": "〜に違いない vs 〜に決まっている",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "主觀斷定",
+            "meaning": "肯定是～（口語強烈斷定）",
+            "connection": "普通形（な形・名詞去だ）＋に決まっている",
+            "answer": "に決まっている",
+            "distractors": [
+              "わけではない",
+              "はずがない",
+              "かもしれない"
+            ],
+            "nuance": "比「に違いない」更有覇氣口語斷定感，展現大公洞悉全局的篤定！"
+          }
+        },
+        {
+          "speaker": "ヴァルカン大公",
+          "role": "親手替她整理黑金星紗禮服的寵妻龍帝",
+          "avatar": "🖤",
+          "stage": "【第3幕・星夜更衣室的溫柔定心丸】議會前夜，エレノア換上黑金星辰長裙，微蹙眉頭擔憂明早的唇槍舌戰。ヴァルカン低頭吻過她的耳畔，嗓音低沉而篤定。",
+          "segments": [
+            "黒金の",
+            "を纏った我が龍后が、老害どもの",
+            "など気にする",
+            "。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>黒金<rt>くろがね</rt></ruby>のドレスを<ruby>纏<rt>まと</rt></ruby>った<ruby>我<rt>わ</rt></ruby>が<ruby>龍后<rt>りゅうこう</rt></ruby>が、<ruby>老害<rt>ろうがい</rt></ruby>どもの<ruby>批判<rt>ひはん</rt></ruby>など<ruby>気<rt>き</rt></ruby>にすることはない。",
+          "fullPlain": "黒金のドレスを纏った我が龍后が、老害どもの批判など気にすることはない。",
+          "zh": "身披黑金禮服的我的龍后，完全沒必要在意那些老頑固的批評非難。",
+          "ng": "第1拍外來語「禮服洋裝（ドレス）」；第2拍「批評非難（ひはん）」；第3拍 N3 寬慰句型「沒必要～（ことはない）」！",
+          "vocab": {
+            "id": "v_dk2_03_dress",
+            "word": "ドレス",
+            "reading": "どれす",
+            "pos": "名詞（外來語・N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "禮服、洋裝",
+            "conjHint": "宮廷盛裝必備詞彙",
+            "answer": "ドレス",
+            "distractors": [
+              "マント",
+              "ベール",
+              "コルセット"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_03_hihan",
+            "word": "批判",
+            "reading": "ひはん",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "批評、非難指責",
+            "conjHint": "讀作 ひはん",
+            "answer": "批判",
+            "distractors": [
+              "判断",
+              "評判",
+              "審判"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_koto_wa_nai",
+            "pattern": "〜ことはない",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "無須掛懷",
+            "meaning": "沒必要～、用不著～",
+            "connection": "動詞辞書形＋ことはない",
+            "answer": "ことはない",
+            "distractors": [
+              "はずだ",
+              "べきだ",
+              "ものだ"
+            ],
+            "nuance": "「気にする（不用在意）＋ことはない」是最暖心的撐腰安慰句！"
+          }
+        },
+        {
+          "speaker": "帝國議長",
+          "role": "執掌水晶議事堂的資深首席議長",
+          "avatar": "⚖️",
+          "stage": "【第4幕・水晶議事堂盛大開幕！貴族敬語交鋒】晨鐘九響，大理石巨門轟然開啟。エレノア挽著ヴァルカン大公步入全場焦點，首席議長連忙以最高宮廷禮儀躬身相迎。",
+          "segments": [
+            "帝国議会へ",
+            "賜りました",
+            "は、北境の新たな",
+            "案をご提示いただきたく存じます。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>帝国<rt>ていこく</rt></ruby><ruby>議会<rt>ぎかい</rt></ruby>へご<ruby>臨席<rt>りんせき</rt></ruby><ruby>賜<rt>たまわ</rt></ruby>りました<ruby>際<rt>さい</rt></ruby>には、<ruby>北境<rt>ほっきょう</rt></ruby>の<ruby>新<rt>あら</rt></ruby>たな<ruby>条約<rt>じょうやく</rt></ruby><ruby>案<rt>あん</rt></ruby>をご<ruby>提示<rt>ていじ</rt></ruby>いただきたく<ruby>存<rt>ぞん</rt></ruby>じます。",
+          "fullPlain": "帝国議会へご臨席賜りました際には、北境の新たな条約案をご提示いただきたく存じます。",
+          "zh": "蒙承兩位大駕光臨帝國議會之際，懇請惠予提出北境的新條約草案。",
+          "ng": "第1拍最高敬語「蒞臨出席（ご臨席）」；第2拍 N3 正式書面「在～之際（際に）」；第3拍「條約協定（じょうやく）」！",
+          "vocab": {
+            "id": "v_dk2_04_gorinseki",
+            "word": "ご臨席",
+            "reading": "ごりんせき",
+            "pos": "名詞・尊敬語（N1）",
+            "level": "N1",
+            "isKeigo": true,
+            "meaning": "蒞臨出席（對尊貴者的敬稱）",
+            "conjHint": "ご臨席賜る＝蒙承大駕光臨",
+            "answer": "ご臨席",
+            "distractors": [
+              "ご欠席",
+              "ご着席",
+              "ご退席"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_04_jouyaku",
+            "word": "条約",
+            "reading": "じょうやく",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "條約、國家協定",
+            "conjHint": "讀作 じょうやく",
+            "answer": "条約",
+            "distractors": [
+              "制約",
+              "節約",
+              "要約"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_sai_ni",
+            "pattern": "〜際に（さいに）",
+            "level": "N3",
+            "isKeigo": true,
+            "family": "正式時機",
+            "meaning": "在～之際（正式場合的「とき」）",
+            "connection": "動詞辞書形・た形／名詞の＋際に",
+            "answer": "際に",
+            "distractors": [
+              "くせに",
+              "わりに",
+              "ついでに"
+            ],
+            "nuance": "宮廷與外交場合將「とき」升級為「際に」，搭配「賜る・存じます」盡顯貴族威儀！"
+          },
+          "hasKeigo": true
+        },
+        {
+          "speaker": "カシウス大司教",
+          "role": "暗金瞳孔深藏毒計的南境教廷大司教",
+          "avatar": "⛪",
+          "stage": "【第5幕・南境大司教的發難突襲】話音剛落，身穿緋紅長袍的カシウス大司教冷笑起身，一口咬定北境黑龍血脈帶來災禍，煽動在場百官要求強制搜查北境！",
+          "segments": [
+            "今や帝国",
+            "に黒竜の",
+            "が広まっており、教廷による早急な",
+            "が必要でございます！"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>今<rt>いま</rt></ruby>や<ruby>帝国<rt>ていこく</rt></ruby><ruby>中<rt>じゅう</rt></ruby>に<ruby>黒竜<rt>こくりゅう</rt></ruby>の<ruby>呪<rt>のろ</rt></ruby>いが<ruby>広<rt>ひろ</rt></ruby>まっており、<ruby>教廷<rt>きょうてい</rt></ruby>による<ruby>早急<rt>さっきゅう</rt></ruby>な<ruby>査察<rt>ささつ</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>でございます！",
+          "fullPlain": "今や帝国中に黒竜の呪いが広まっており、教廷による早急な査察が必要でございます！",
+          "zh": "如今整個帝國上下都蔓延著黑龍的詛咒，實在亟需由教廷立即展開查察搜查！",
+          "ng": "第1拍 N3 範圍接尾「整個帝國（帝国中＝じゅう）」；第2拍「詛咒（のろい）」；第3拍「查察搜查（ささつ）」！",
+          "vocab": {
+            "id": "v_dk2_05_noroi",
+            "word": "呪い",
+            "reading": "のろい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "詛咒、魔咒",
+            "conjHint": "讀作 のろい",
+            "answer": "呪い",
+            "distractors": [
+              "祝い",
+              "迷い",
+              "救い"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_05_sasatsu",
+            "word": "査察",
+            "reading": "ささつ",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "查察、強制稽查",
+            "conjHint": "讀作 ささつ",
+            "answer": "査察",
+            "distractors": [
+              "観察",
+              "洞察",
+              "警察"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_chuu_juu",
+            "pattern": "〜中（ちゅう）vs 〜中（じゅう）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "範圍遍及",
+            "meaning": "正在～中（ちゅう）vs 整個範圍內（じゅう）",
+            "connection": "動作名詞＋ちゅう／時間場所＋じゅう",
+            "answer": "中",
+            "distractors": [
+              "ばかり",
+              "だらけ",
+              "ながら"
+            ],
+            "nuance": "「帝国中（ていこくじゅう）」表整個範圍內；對比「審議中（ちゅう）」表正在進行中！"
+          },
+          "hasKeigo": true
+        },
+        {
+          "speaker": "エレノア",
+          "role": "笑意溫雅卻步步緊逼的反殺龍后",
+          "avatar": "🌹",
+          "stage": "【第6幕・優雅反將！無憑無據休想碰北境一根草】全場騷動之際，エレノア端起骨瓷紅茶輕啜一口，徐徐起身以無懈可擊的宮廷敬語當場堵死大司教的嘴！",
+          "segments": [
+            "確かな",
+            "を",
+            "いたし",
+            "、教廷のご要求には応じかねますわ。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>確<rt>たし</rt></ruby>かな<ruby>証拠<rt>しょうこ</rt></ruby>を<ruby>拝見<rt>はいけん</rt></ruby>いたしてからでないと、<ruby>教廷<rt>きょうてい</rt></ruby>のご<ruby>要求<rt>ようきゅう</rt></ruby>には<ruby>応<rt>おう</rt></ruby>じかねますわ。",
+          "fullPlain": "確かな証拠を拝見いたしてからでないと、教廷のご要求には応じかねますわ。",
+          "zh": "若不是在親眼拜見過確鑿證據之後，我實在難以答應教廷的這項要求呢。",
+          "ng": "第1拍「證據（しょうこ）」；第2拍謙讓敬語「拜見拜讀（はいけん）」；第3拍 N3 前提條件「若不是在～之後就無法（てからでないと）」！",
+          "vocab": {
+            "id": "v_dk2_06_shouko",
+            "word": "証拠",
+            "reading": "しょうこ",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "證據、憑證",
+            "conjHint": "確かな証拠＝確鑿鐵證",
+            "answer": "証拠",
+            "distractors": [
+              "根拠",
+              "証言",
+              "保証"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_06_haiken",
+            "word": "拝見",
+            "reading": "はいけん",
+            "pos": "名詞・謙讓語（N3）",
+            "level": "N3",
+            "isKeigo": true,
+            "meaning": "拜見、拜讀（「見る」的謙讓語）",
+            "conjHint": "拝見いたす＝極高規格的貴族謙讓表現",
+            "answer": "拝見",
+            "distractors": [
+              "拝借",
+              "拝聴",
+              "拝啓"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_koto_ni_wa",
+            "pattern": "〜てからでないと",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "前提條件",
+            "meaning": "如果不是在～之後就無法～",
+            "connection": "動詞て形＋からでないと＋否定",
+            "answer": "てからでないと",
+            "distractors": [
+              "てばかりいると",
+              "てたまらないと",
+              "てしまったら"
+            ],
+            "nuance": "搭配「応じかねますわ（實在難以應允）」，優雅笑裡藏刀的頂配貴族話術！"
+          },
+          "hasKeigo": true
+        },
+        {
+          "speaker": "エレノア",
+          "role": "當場甩出邊境血淚陳情書的鐵腕王妃",
+          "avatar": "📜",
+          "stage": "【第7幕・當庭反殺！揭發教廷見死不救】不等カシウス回神，エレノア拍手喚來侍從，將一疊厚重的南境難民陳情書攤在議會中央——原來教廷只顧搜刮香火錢，對魔災撒手不管！",
+          "segments": [
+            "教廷は巨額の",
+            "を奪いながら、辺境の",
+            "を見捨て",
+            "ではありませんか！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>教廷<rt>きょうてい</rt></ruby>は<ruby>巨額<rt>きょがく</rt></ruby>の<ruby>寄付<rt>きふ</rt></ruby>を<ruby>奪<rt>うば</rt></ruby>いながら、<ruby>辺境<rt>へんきょう</rt></ruby>の<ruby>惨状<rt>さんじょう</rt></ruby>を<ruby>見捨<rt>みす</rt></ruby>てっぱなしではありませんか！",
+          "fullPlain": "教廷は巨額の寄付を奪いながら、辺境の惨状を見捨てっぱなしではありませんか！",
+          "zh": "教廷一邊搜刮著巨額捐款，一邊卻對邊境的慘狀始終見死不救、放任不管不是嗎！",
+          "ng": "第1拍「捐款捐獻（きふ）」；第2拍「慘狀（さんじょう）」；第3拍 N3 責難句型「一直放著不管（っぱなし）」！",
+          "vocab": {
+            "id": "v_dk2_07_kifu",
+            "word": "寄付",
+            "reading": "きふ",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "捐款、捐獻",
+            "conjHint": "讀作 きふ",
+            "answer": "寄付",
+            "distractors": [
+              "給付",
+              "交付",
+              "納付"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_07_sanjou",
+            "word": "惨状",
+            "reading": "さんじょう",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "慘狀、悲慘景象",
+            "conjHint": "讀作 さんじょう",
+            "answer": "惨状",
+            "distractors": [
+              "現状",
+              "症状",
+              "表情"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_ppanashi",
+            "pattern": "〜っぱなし",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "放任責難",
+            "meaning": "一直放著不管～（帶有責怪）",
+            "connection": "動詞ます幹＋っぱなし",
+            "answer": "っぱなし",
+            "distractors": [
+              "かけ",
+              "きり",
+              "がち"
+            ],
+            "nuance": "「見捨てっぱなし」強烈控訴教廷收錢不辦事的冷血偽善！"
+          }
+        },
+        {
+          "speaker": "ジュリアン王儲",
+          "role": "遭教廷架空軟禁、憔悴不堪的廢太子",
+          "avatar": "💔",
+          "stage": "【第8幕・廢太子狼狽闖入議會！】正當會場一片譁然，厚重木門被推開——昔日高傲的王儲ジュリアン臉色蒼白地踉蹌走入，望著エレノア的目光滿是絕望與苦楚。",
+          "segments": [
+            "あの雪の夜に",
+            "を告げた",
+            "、俺は教廷に",
+            "され、一度も便りを送れなかったんだ……"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "あの<ruby>雪<rt>ゆき</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に<ruby>別離<rt>べつり</rt></ruby>を<ruby>告<rt>つ</rt></ruby>げたきり、<ruby>俺<rt>おれ</rt></ruby>は<ruby>教廷<rt>きょうてい</rt></ruby>に<ruby>軟禁<rt>なんきん</rt></ruby>され、<ruby>一度<rt>いちど</rt></ruby>も<ruby>便<rt>たよ</rt></ruby>りを<ruby>送<rt>おく</rt></ruby>れなかったんだ……",
+          "fullPlain": "あの雪の夜に別離を告げたきり、俺は教廷に軟禁され、一度も便りを送れなかったんだ……",
+          "zh": "自從那個大雪之夜宣告訣別之後，我便被教廷軟禁，再也沒能寄出一封信……",
+          "ng": "第1拍「訣別離別（べつり）」；第2拍 N3 中斷狀態「自從～後再也沒（きり）」；第3拍「軟禁（なんきん）」！",
+          "vocab": {
+            "id": "v_dk2_08_betsuri",
+            "word": "別離",
+            "reading": "べつり",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "別離、生離死別",
+            "conjHint": "別離を告げる＝宣告訣別",
+            "answer": "別離",
+            "distractors": [
+              "隔離",
+              "分離",
+              "距離"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_08_nankin",
+            "word": "軟禁",
+            "reading": "なんきん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "軟禁、變相幽禁",
+            "conjHint": "讀作 なんきん",
+            "answer": "軟禁",
+            "distractors": [
+              "厳禁",
+              "解禁",
+              "監禁"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_kiri",
+            "pattern": "〜きり（〜ない）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "就此中斷",
+            "meaning": "自從～之後就再也沒～",
+            "connection": "動詞た形＋きり（＋否定）",
+            "answer": "きり",
+            "distractors": [
+              "っぱなし",
+              "たびに",
+              "ついでに"
+            ],
+            "nuance": "「た形＋きり＋否定」道盡廢太子淪為教廷傀儡後的孤立無援！"
+          }
+        },
+        {
+          "speaker": "ヴァルカン大公",
+          "role": "當著滿朝百官霸道宣示主權的黑龍大公",
+          "avatar": "⚔️",
+          "stage": "【第9幕・火葬場名場面！黑龍大公當眾宣示主權】見ジュリアン情不自禁伸手想拉エレノア衣袖，ヴァルカン大公劍鞘一橫擋開他的手，當眾單臂將她霸道攬入懷中！",
+          "segments": [
+            "エレノアは北境の",
+            "である",
+            "、俺が魂ごと捧げた唯一の",
+            "の妻だ。二度と触れるな！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "エレノアは<ruby>北境<rt>ほっきょう</rt></ruby>の<ruby>象徴<rt>しょうちょう</rt></ruby>であるのみならず、<ruby>俺<rt>おれ</rt></ruby>が<ruby>魂<rt>たましい</rt></ruby>ごと<ruby>捧<rt>ささ</rt></ruby>げた<ruby>唯一<rt>ゆいいつ</rt></ruby>の<ruby>最愛<rt>さいあい</rt></ruby>の<ruby>妻<rt>つま</rt></ruby>だ。<ruby>二度<rt>にど</rt></ruby>と<ruby>触<rt>ふ</rt></ruby>れるな！",
+          "fullPlain": "エレノアは北境の象徴であるのみならず、俺が魂ごと捧げた唯一の最愛の妻だ。二度と触れるな！",
+          "zh": "艾蕾諾亞不僅是北境的象徵，更是我連靈魂都奉上的唯一摯愛之妻。別再碰她分毫！",
+          "ng": "第1拍「象徵（しょうちょう）」；第2拍 N3 書面遞進「不僅～而且（のみならず）」；第3拍「最愛摯愛（さいあい）」！",
+          "vocab": {
+            "id": "v_dk2_09_shouchou",
+            "word": "象徴",
+            "reading": "しょうちょう",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "象徵、代表標誌",
+            "conjHint": "讀作 しょうちょう",
+            "answer": "象徴",
+            "distractors": [
+              "印象",
+              "現象",
+              "対象"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_09_saiai",
+            "word": "最愛",
+            "reading": "さいあい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "最愛、此生摯愛",
+            "conjHint": "最愛の妻＝摯愛之妻",
+            "answer": "最愛",
+            "distractors": [
+              "敬愛",
+              "恋愛",
+              "溺愛"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_nomi_narazu",
+            "pattern": "〜のみならず",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "莊重遞進",
+            "meaning": "不僅～而且～（書面版だけでなく）",
+            "connection": "普通形（名詞・な形直接接）＋のみならず",
+            "answer": "のみならず",
+            "distractors": [
+              "にもかかわらず",
+              "かわりに",
+              "くせに"
+            ],
+            "nuance": "比「だけでなく」更莊嚴霸氣，當著渣男前未婚夫的面宣示主權爽度破表！"
+          }
+        },
+        {
+          "speaker": "北境騎士隊長",
+          "role": "星夜截獲密報的鐵騎情報統領",
+          "avatar": "🛡️",
+          "stage": "【第10幕・地牢空空如也！偽聖女被劫獄】首次休會後，騎士隊長急匆匆闖入行館書房單膝跪報——原本囚禁在王都地牢的偽聖女リリアナ竟神秘失蹤了！",
+          "segments": [
+            "南境教廷は闇の",
+            "",
+            "偽聖女を脱獄させ、秘かに",
+            "を企てているとご報告申し上げます！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>南境<rt>なんきょう</rt></ruby><ruby>教廷<rt>きょうてい</rt></ruby>は<ruby>闇<rt>やみ</rt></ruby>の<ruby>組織<rt>そしき</rt></ruby>を<ruby>通<rt>つう</rt></ruby>じて<ruby>偽聖女<rt>にせせいじょ</rt></ruby>を<ruby>脱獄<rt>だつごく</rt></ruby>させ、<ruby>秘<rt>ひそ</rt></ruby>かに<ruby>反乱<rt>はんらん</rt></ruby>を<ruby>企<rt>くわだ</rt></ruby>てているとご<ruby>報告<rt>ほうこく</rt></ruby><ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます！",
+          "fullPlain": "南境教廷は闇の組織を通じて偽聖女を脱獄させ、秘かに反乱を企てているとご報告申し上げます！",
+          "zh": "謹向兩位稟報，南境教廷透過暗黑地下組織救走了偽聖女，正密謀策動叛亂！",
+          "ng": "第1拍「組織（そしき）」；第2拍 N3 媒介途徑「透過～（を通じて）」；第3拍「叛亂造反（はんらん）」！",
+          "vocab": {
+            "id": "v_dk2_10_soshiki",
+            "word": "組織",
+            "reading": "そしき",
+            "pos": "名詞・する動詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "組織、秘密集團",
+            "conjHint": "闇の組織＝地下暗黑組織",
+            "answer": "組織",
+            "distractors": [
+              "知識",
+              "意識",
+              "様式"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_10_hanran",
+            "word": "反乱",
+            "reading": "はんらん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "叛亂、武裝造反",
+            "conjHint": "反乱を企てる＝密謀叛亂",
+            "answer": "反乱",
+            "distractors": [
+              "混乱",
+              "動乱",
+              "波乱"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_wo_tooshite",
+            "pattern": "〜を通じて／〜を通して",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "媒介手段",
+            "meaning": "透過～（媒介）／貫穿整個（期間）",
+            "connection": "名詞＋を通じて・を通して",
+            "answer": "を通じて",
+            "distractors": [
+              "をはじめ",
+              "にかわり",
+              "をめぐり"
+            ],
+            "nuance": "搭配騎士團謙讓敬語「ご報告申し上げます」，軍事諜報張力瞬間拉滿！"
+          },
+          "hasKeigo": true
+        },
+        {
+          "speaker": "エレノア",
+          "role": "在雪夜陽台俯瞰帝都暗流的冷靜謀略家",
+          "avatar": "🌙",
+          "stage": "【第11幕・月下バルコニー的雙人密謀】寒風拂過行館二樓的漢白玉バルコニー。エレノア望著遠處教堂閃爍的詭異紅燈，輕聲點破大司教暗中布下的貴族包圍網。",
+          "segments": [
+            "カシウス大司教は旧貴族の",
+            "",
+            "、この",
+            "の外で包囲網を広げていますわ。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "カシウス<ruby>大司教<rt>だいしきょう</rt></ruby>は<ruby>旧貴族<rt>きゅうきぞく</rt></ruby>の<ruby>派閥<rt>はばつ</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>に、このバルコニーの<ruby>外<rt>そと</rt></ruby>で<ruby>包囲網<rt>ほういもう</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げていますわ。",
+          "fullPlain": "カシウス大司教は旧貴族の派閥を中心に、このバルコニーの外で包囲網を広げていますわ。",
+          "zh": "卡修斯大司教正以舊貴族派閥為中心，在這座陽台之外悄悄張開包圍網呢。",
+          "ng": "第1拍「派系派閥（はばつ）」；第2拍 N3 核心架構「以～為中心（を中心に）」；第3拍外來語「陽台露台（バルコニー）」！",
+          "vocab": {
+            "id": "v_dk2_11_habatsu",
+            "word": "派閥",
+            "reading": "はばつ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "派閥、權貴派系",
+            "conjHint": "讀作 はばつ",
+            "answer": "派閥",
+            "distractors": [
+              "財閥",
+              "門閥",
+              "処罰"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_11_balcony",
+            "word": "バルコニー",
+            "reading": "ばるこにー",
+            "pos": "名詞（外來語・N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "陽台、宮殿露台",
+            "conjHint": "西幻宮廷談心與密謀的經典場景",
+            "answer": "バルコニー",
+            "distractors": [
+              "ギャラリー",
+              "ロビー",
+              "テラス"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_wo_chushin_ni",
+            "pattern": "〜を中心に（して）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "核心勢力",
+            "meaning": "以～為中心",
+            "connection": "名詞＋を中心に",
+            "answer": "を中心に",
+            "distractors": [
+              "のかわりに",
+              "のせいで",
+              "にくらべて"
+            ],
+            "nuance": "清楚點出反派勢力的核心支點，展現大女主洞察朝局的冷靜智謀！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "破譯公爵家秘錄帳冊的智囊龍后",
+          "avatar": "📖",
+          "stage": "【第12幕・查出教廷百年黑金鐵證！】深夜燭火下，エレノア取出亡父暗藏的公爵家密帳，與北境截獲的商隊清單比對，終於挖出教廷吞沒救災國庫的致命鐵證！",
+          "segments": [
+            "父の残した秘密の",
+            "",
+            "調査したところ、教廷の巨額",
+            "が明るみに出ましたの。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>父<rt>ちち</rt></ruby>の<ruby>残<rt>のこ</rt></ruby>した<ruby>秘密<rt>ひみつ</rt></ruby>の<ruby>帳簿<rt>ちょうぼ</rt></ruby>をもとに<ruby>調査<rt>ちょうさ</rt></ruby>したところ、<ruby>教廷<rt>きょうてい</rt></ruby>の<ruby>巨額<rt>きょがく</rt></ruby><ruby>横領<rt>おうりょう</rt></ruby>が<ruby>明<rt>あか</rt></ruby>るみに<ruby>出<rt>で</rt></ruby>ましたの。",
+          "fullPlain": "父の残した秘密の帳簿をもとに調査したところ、教廷の巨額横領が明るみに出ましたの。",
+          "zh": "以父親留下的秘密帳簿為基礎展開調查後，教廷侵吞巨款的罪行終於水落石出了。",
+          "ng": "第1拍「帳簿帳冊（ちょうぼ）」；第2拍 N3 依據素材「以～為基礎（をもとに）」；第3拍「侵占挪用公款（おうりょう）」！",
+          "vocab": {
+            "id": "v_dk2_12_choubo",
+            "word": "帳簿",
+            "reading": "ちょうぼ",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "帳簿、會計帳冊",
+            "conjHint": "讀作 ちょうぼ",
+            "answer": "帳簿",
+            "distractors": [
+              "名簿",
+              "家計簿",
+              "手帳"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_12_ouryou",
+            "word": "横領",
+            "reading": "おうりょう",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "侵占公款、中飽私囊",
+            "conjHint": "巨額横領＝巨額貪汙侵吞",
+            "answer": "横領",
+            "distractors": [
+              "占領",
+              "受領",
+              "要領"
+            ]
+          },
+          "grammar": {
+            "id": "g_n3_wo_moto_ni",
+            "pattern": "〜をもとに（して）",
+            "level": "N3",
+            "isKeigo": false,
+            "family": "依據基礎",
+            "meaning": "以～為基礎／原型素材",
+            "connection": "名詞＋をもとに",
+            "answer": "をもとに",
+            "distractors": [
+              "をめぐって",
+              "にあたって",
+              "に反して"
+            ],
+            "nuance": "「帳簿をもとに調査する」是搜證查案最道地的日語搭配！"
+          }
+        },
+        {
+          "speaker": "エレノア",
+          "role": "隔簾冷看廢太子雨夜跪求的決絕女主",
+          "avatar": "🌧️",
+          "stage": "【第13幕・暴雨跪門！舊情已死絕不再信】深夜傾盆大雨，逃出教廷軟禁的ジュリアン渾身濕透跪在北境行館鐵門外苦苦哀求見一面。エレノア垂下絲絨窗簾，眼神毫無波瀾。",
+          "segments": [
+            "どれほど哀れな",
+            "を聞かされようと、二度とあの男の",
+            "に耳を貸す",
+            "。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "どれほど<ruby>哀<rt>あわ</rt></ruby>れな<ruby>懇願<rt>こんがん</rt></ruby>を<ruby>聞<rt>き</rt></ruby>かされようと、<ruby>二度<rt>にど</rt></ruby>とあの<ruby>男<rt>おとこ</rt></ruby>の<ruby>嘘<rt>うそ</rt></ruby>に<ruby>耳<rt>みみ</rt></ruby>を<ruby>貸<rt>か</rt></ruby>すまい。",
+          "fullPlain": "どれほど哀れな懇願を聞かされようと、二度とあの男の嘘に耳を貸すまい。",
+          "zh": "無論被迫聽進多麼可憐的哀求，我都絕不再對那個男人的謊言傾耳半分。",
+          "ng": "第1拍「懇求哀求（こんがん）」；第2拍「謊言（うそ）」；第3拍 N2 堅決否定意志「絕不再～（まい）」！",
+          "vocab": {
+            "id": "v_dk2_13_kongan",
+            "word": "懇願",
+            "reading": "こんがん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "懇求、苦苦哀求",
+            "conjHint": "讀作 こんがん",
+            "answer": "懇願",
+            "distractors": [
+              "悲願",
+              "請願",
+              "念願"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_13_uso",
+            "word": "嘘",
+            "reading": "うそ",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "謊言、假話",
+            "conjHint": "讀作 うそ",
+            "answer": "嘘",
+            "distractors": [
+              "謎",
+              "罪",
+              "罠"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_mai_n2",
+            "pattern": "〜まい（意志否定／推測否定）",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "堅決否定",
+            "meaning": "絕不再～（決心）／大概不會～吧",
+            "connection": "五段辞書形・一段ない幹＋まい（する→すまい／するまい）",
+            "answer": "まい",
+            "distractors": [
+              "はずだ",
+              "ばかりだ",
+              "べきだ"
+            ],
+            "nuance": "「二度と〜まい（絕不再犯同樣的錯）」是大女主斬斷渣男最俐落的 N2 誓言！"
+          }
+        },
+        {
+          "speaker": "偽聖女リリアナ",
+          "role": "手握暗黑魔石、陷入瘋狂掙扎的逃犯偽聖女",
+          "avatar": "🐍",
+          "stage": "【第14幕・地底密室的魔鬼交易】陰濕的地窖裡，カシウス大司教遞給リリアナ一枚會反噬壽命的暗黑魔晶，要她明日混入議事堂引爆血陣。她緊握魔晶，眼底嫉火狂燒！",
+          "segments": [
+            "大司教の恐ろしい",
+            "を承諾",
+            "、嫉妬と",
+            "が私の理性を焼き尽くすわ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>大司教<rt>だいしきょう</rt></ruby>の<ruby>恐<rt>おそ</rt></ruby>ろしい<ruby>取引<rt>とりひき</rt></ruby>を<ruby>承諾<rt>しょうだく</rt></ruby>しようかすまいか、<ruby>嫉妬<rt>しっと</rt></ruby>と<ruby>執着<rt>しゅうちゃく</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>の<ruby>理性<rt>りせい</rt></ruby>を<ruby>焼<rt>や</rt></ruby>き<ruby>尽<rt>つ</rt></ruby>くすわ！",
+          "fullPlain": "大司教の恐ろしい取引を承諾しようかすまいか、嫉妬と執着が私の理性を焼き尽くすわ！",
+          "zh": "到底要不要答應大司教這場可怕的交易呢？嫉妒與執念正將我的理智徹底燃燒殆盡！",
+          "ng": "第1拍「交易（とりひき）」；第2拍 N2 內心天人交戰「到底要不要～（しようかすまいか）」；第3拍「執著執念（しゅうちゃく）」！",
+          "vocab": {
+            "id": "v_dk2_14_torihiki",
+            "word": "取引",
+            "reading": "とりひき",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "交易、暗盤買賣",
+            "conjHint": "讀作 とりひき",
+            "answer": "取引",
+            "distractors": [
+              "割引",
+              "牽引",
+              "引用"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_14_shuuchaku",
+            "word": "執着",
+            "reading": "しゅうちゃく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "執著、偏執不放",
+            "conjHint": "讀作 しゅうちゃく（亦讀 しゅうじゃく）",
+            "answer": "執着",
+            "distractors": [
+              "接着",
+              "到着",
+              "密着"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_ka_maika",
+            "pattern": "〜ようか〜まいか",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "猶豫掙扎",
+            "meaning": "到底要不要～呢（內心掙扎）",
+            "connection": "意向形＋か＋辞書形・ない幹＋まいか",
+            "answer": "しようかすまいか",
+            "distractors": [
+              "しようとした",
+              "しないではいられない",
+              "したくてたまらない"
+            ],
+            "nuance": "「する」接「ようか〜まいか」變成「しようかすまいか」，精準表現墮落前的最後猶豫！"
+          }
+        },
+        {
+          "speaker": "ヴァルカン大公",
+          "role": "星夜贈予黑龍護身銀劍的深情龍帝",
+          "avatar": "🗡️",
+          "stage": "【第15幕・銀月短劍的生死同契】決戰議會前夜，ヴァルカン親手替エレノア佩上一柄鑲嵌黑曜石與銀薔薇的護身短劍，指腹摩挲著她的手背，深情低語。",
+          "segments": [
+            "永遠の",
+            "と",
+            "",
+            "、この黒竜の銀剣を君の腰に授けよう。"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>永遠<rt>えいえん</rt></ruby>の<ruby>誓<rt>ちか</rt></ruby>いと<ruby>祈<rt>いの</rt></ruby>りを<ruby>込<rt>こ</rt></ruby>めて、この<ruby>黒竜<rt>こくりゅう</rt></ruby>の<ruby>銀剣<rt>ぎんけん</rt></ruby>を<ruby>君<rt>きみ</rt></ruby>の<ruby>腰<rt>こし</rt></ruby>に<ruby>授<rt>さず</rt></ruby>けよう。",
+          "fullPlain": "永遠の誓いと祈りを込めて、この黒竜の銀剣を君の腰に授けよう。",
+          "zh": "傾注我永恆的誓言與祈禱，將這柄黑龍銀劍親手佩授於妳的腰間。",
+          "ng": "第1拍「誓言（ちかい）」；第2拍「祈禱祈願（いのり）」；第3拍 N2 深情傾注「傾注～、懷著～（を込めて）」！",
+          "vocab": {
+            "id": "v_dk2_15_chikai",
+            "word": "誓い",
+            "reading": "ちかい",
+            "pos": "名詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "誓言、莊嚴約定",
+            "conjHint": "永遠の誓い＝永恆誓約",
+            "answer": "誓い",
+            "distractors": [
+              "願い",
+              "違い",
+              "迷い"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_15_inori",
+            "word": "祈り",
+            "reading": "いのり",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "祈禱、祈願",
+            "conjHint": "祈りを込める＝寄託滿滿祈願",
+            "answer": "祈り",
+            "distractors": [
+              "誇り",
+              "怒り",
+              "実り"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_koto_ni_shite_wo_komete",
+            "pattern": "〜を込めて（こめて）",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "傾注深情",
+            "meaning": "傾注～、懷著～（滿滿情感）",
+            "connection": "感情名詞＋を込めて",
+            "answer": "を込めて",
+            "distractors": [
+              "を皮切りに",
+              "をよそに",
+              "を問わず"
+            ],
+            "nuance": "「愛／誓い／祈りを込めて」是日劇與奇幻言情贈禮定情的必殺 N2 句型！"
+          }
+        },
+        {
+          "speaker": "ジュリアン王儲",
+          "role": "暗中截獲教廷引爆計畫、決心贖罪的廢太子",
+          "avatar": "🕯️",
+          "stage": "【第16幕・廢太子最後的良知醒悟】冒雨返回舊宮時，ジュリアン意外聽見教廷死士密談要在明日議會炸毀大廳滅口。明知エレノア已不願見他，他仍咬牙握緊佩劍。",
+          "segments": [
+            "許されぬ罪を犯した俺でも、俺",
+            "過去の",
+            "を償う",
+            "はできている。"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>許<rt>ゆる</rt></ruby>されぬ<ruby>罪<rt>つみ</rt></ruby>を<ruby>犯<rt>おか</rt></ruby>した<ruby>俺<rt>おれ</rt></ruby>でも、<ruby>俺<rt>おれ</rt></ruby>なりに<ruby>過去<rt>かこ</rt></ruby>の<ruby>過<rt>あやま</rt></ruby>ちを<ruby>償<rt>つぐな</rt></ruby>う<ruby>覚悟<rt>かくご</rt></ruby>はできている。",
+          "fullPlain": "許されぬ罪を犯した俺でも、俺なりに過去の過ちを償う覚悟はできている。",
+          "zh": "哪怕是犯下不可饒恕之罪的我，也已做好以自己的方式贖清過往過錯的覺悟。",
+          "ng": "第1拍 N2 盡力而為「以我自己的方式（なりに）」；第2拍「過錯失誤（あやまち）」；第3拍「覺悟決心（かくご）」！",
+          "vocab": {
+            "id": "v_dk2_16_ayamachi",
+            "word": "過ち",
+            "reading": "あやまち",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "過錯、重大失誤",
+            "conjHint": "過ちを償う＝彌補過錯",
+            "answer": "過ち",
+            "distractors": [
+              "誤り",
+              "偽り",
+              "始まり"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_16_kakugo",
+            "word": "覚悟",
+            "reading": "かくご",
+            "pos": "名詞・する動詞（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "覺悟、心理準備",
+            "conjHint": "覚悟ができている＝已有覺悟",
+            "answer": "覚悟",
+            "distractors": [
+              "自覚",
+              "感覚",
+              "錯覚"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_nari_ni",
+            "pattern": "〜なりに／〜なりの",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "盡己所能",
+            "meaning": "以～自身的方式／盡～所能",
+            "connection": "名詞／普通形＋なりに",
+            "answer": "なりに",
+            "distractors": [
+              "くせに",
+              "わりに",
+              "ばかりに"
+            ],
+            "nuance": "「俺なりに（以我僅存的能力與方式）」替追妻火葬場的廢太子寫出一絲悲壯弧光！"
+          }
+        },
+        {
+          "speaker": "帝國元老院議員",
+          "role": "看清貪腐帳冊後憤然倒戈的保守派老臣",
+          "avatar": "🏛️",
+          "stage": "【第17幕・次日議會公審！百官震撼倒戈】隔日議會上，エレノア當眾投影出教廷百年侵吞國庫的鐵證帳目！連一向最忠於教廷的元老院老臣都面色鐵青、拍案而起！",
+          "segments": [
+            "長年教廷に仕えてきた私ども",
+            "、この",
+            "と",
+            "にはお従いいたしかねます！"
+          ],
+          "slotOrder": [
+            "grammar",
+            "vocab",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>長年<rt>ながねん</rt></ruby><ruby>教廷<rt>きょうてい</rt></ruby>に<ruby>仕<rt>つか</rt></ruby>えてきた<ruby>私<rt>わたくし</rt></ruby>どもにしたって、この<ruby>不正<rt>ふせい</rt></ruby>と<ruby>欺瞞<rt>ぎまん</rt></ruby>にはお<ruby>従<rt>したが</rt></ruby>いいたしかねます！",
+          "fullPlain": "長年教廷に仕えてきた私どもにしたって、この不正と欺瞞にはお従いいたしかねます！",
+          "zh": "就算換作長年侍奉教廷的我們，也絕無法遵從這等舞弊與欺瞞行徑！",
+          "ng": "第1拍 N2 舉例強調「就算換作是～也（にしたって）」；第2拍「舞弊不法（ふせい）」；第3拍「欺瞞欺騙（ぎまん）」！",
+          "vocab": {
+            "id": "v_dk2_17_fusei",
+            "word": "不正",
+            "reading": "ふせい",
+            "pos": "名詞・な形（N2）",
+            "level": "N2",
+            "isKeigo": false,
+            "meaning": "不法行為、舞弊貪腐",
+            "conjHint": "讀作 ふせい",
+            "answer": "不正",
+            "distractors": [
+              "不備",
+              "不信",
+              "不当"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_17_giman",
+            "word": "欺瞞",
+            "reading": "ぎまん",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "欺瞞、蒙騙偽善",
+            "conjHint": "讀作 ぎまん",
+            "answer": "欺瞞",
+            "distractors": [
+              "傲慢",
+              "怠慢",
+              "自慢"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_zoku_ni_shitemo",
+            "pattern": "〜にしたって／〜にしろ（舉例）",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "換位舉例",
+            "meaning": "就算換作是～也一樣",
+            "connection": "名詞＋にしたって",
+            "answer": "にしたって",
+            "distractors": [
+              "のせいで",
+              "のかわりに",
+              "ばかりに"
+            ],
+            "nuance": "搭配極致貴族敬語「私ども・お従いいたしかねます」，瞬間扭轉整個議場風向！"
+          },
+          "hasKeigo": true
+        },
+        {
+          "speaker": "カシウス大司教",
+          "role": "撕破慈悲假面、露出身後暗金神紋的幕後黑手",
+          "avatar": "👁️",
+          "stage": "【第18幕・大司教撕破偽善面具！】陰謀敗露、百官倒戈，カシウス大司教非但不慌，反而狂笑著扯斷緋紅披風——他雙瞳驟然轉為妖異暗金色，周身爆出令人窒息的黑霧！",
+          "segments": [
+            "愚かな貴族どもよ、この大陸を統べる",
+            "があるのは教廷の",
+            "",
+            "でございますぞ！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>愚<rt>おろ</rt></ruby>かな<ruby>貴族<rt>きぞく</rt></ruby>どもよ、この<ruby>大陸<rt>たいりく</rt></ruby>を<ruby>統<rt>す</rt></ruby>べる<ruby>資格<rt>しかく</rt></ruby>があるのは<ruby>教廷<rt>きょうてい</rt></ruby>の<ruby>権威<rt>けんい</rt></ruby>のみでございますぞ！",
+          "fullPlain": "愚かな貴族どもよ、この大陸を統べる資格があるのは教廷の権威のみでございますぞ！",
+          "zh": "愚蠢的貴族們啊，唯有教廷的權威才擁有統御這片大陸的資格！",
+          "ng": "第1拍「資格（しかく）」；第2拍「權威（けんい）」；第3拍 N2 書面唯一「唯有～、僅僅～（のみ）」！",
+          "vocab": {
+            "id": "v_dk2_18_shikaku",
+            "word": "資格",
+            "reading": "しかく",
+            "pos": "名詞（N3）",
+            "level": "N3",
+            "isKeigo": false,
+            "meaning": "資格、條件",
+            "conjHint": "讀作 しかく",
+            "answer": "資格",
+            "distractors": [
+              "人格",
+              "品格",
+              "性格"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_18_keni",
+            "word": "権威",
+            "reading": "けんい",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "權威、威信",
+            "conjHint": "讀作 けんい",
+            "answer": "権威",
+            "distractors": [
+              "権力",
+              "権利",
+              "脅威"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_nomi",
+            "pattern": "〜のみ",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "莊嚴唯一",
+            "meaning": "唯有～、僅僅～（書面版だけ）",
+            "connection": "名詞／動詞辞書形＋のみ",
+            "answer": "のみ",
+            "distractors": [
+              "ほど",
+              "すら",
+              "など"
+            ],
+            "nuance": "「〜のみでございます」以極度優雅的敬語說出狂妄暴君宣言，反派壓迫感滿點！"
+          },
+          "hasKeigo": true
+        },
+        {
+          "speaker": "エレノア",
+          "role": "在議事堂血陣轟鳴中拔劍護民的龍后",
+          "avatar": "⚡",
+          "stage": "【第19幕・議事堂暗黑血陣啟動！】大司教法杖頓地，穹頂竟現出偽聖女リリアナ的瘋狂身影！整座水晶議事堂瞬間被紫黑魔陣封鎖，エレノア瞳孔驟縮！",
+          "segments": [
+            "教廷が神聖な議事堂にこれほど卑劣な",
+            "を仕掛け、偽聖女さえ",
+            "にしていた",
+            "……！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "vocab2",
+            "grammar"
+          ],
+          "fullRuby": "<ruby>教廷<rt>きょうてい</rt></ruby>が<ruby>神聖<rt>しんせい</rt></ruby>な<ruby>議事堂<rt>ぎじどう</rt></ruby>にこれほど<ruby>卑劣<rt>ひれつ</rt></ruby>な<ruby>罠<rt>わな</rt></ruby>を<ruby>仕掛<rt>しか</rt></ruby>け、<ruby>偽聖女<rt>にせせいじょ</rt></ruby>さえ<ruby>手先<rt>てさき</rt></ruby>にしていたとは……！",
+          "fullPlain": "教廷が神聖な議事堂にこれほど卑劣な罠を仕掛け、偽聖女さえ手先にしていたとは……！",
+          "zh": "教廷竟然在神聖的議事堂裡埋下如此卑劣的陷阱，甚至連偽聖女都淪為了他們的爪牙……！",
+          "ng": "第1拍「陷阱圈套（わな）」；第2拍「爪牙走狗（てさき）」；第3拍 N2 驚愕感嘆「竟然會～（とは）」！",
+          "vocab": {
+            "id": "v_dk2_19_wana",
+            "word": "罠",
+            "reading": "わな",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "陷阱、圈套",
+            "conjHint": "罠を仕掛ける＝設下陷阱",
+            "answer": "罠",
+            "distractors": [
+              "毒",
+              "闇",
+              "壁"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_19_tesaki",
+            "word": "手先",
+            "reading": "てさき",
+            "pos": "名詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "爪牙、走狗傀儡",
+            "conjHint": "手先にする＝收作爪牙棋子",
+            "answer": "手先",
+            "distractors": [
+              "指先",
+              "目先",
+              "足先"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_ta_bakari_ni_vs_to_wa",
+            "pattern": "〜とは（驚訝感嘆）",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "驚愕感嘆",
+            "meaning": "竟然會～！（不敢置信）",
+            "connection": "普通形＋とは",
+            "answer": "とは",
+            "distractors": [
+              "にしては",
+              "からには",
+              "だけでは"
+            ],
+            "nuance": "句尾「〜とは……！」傳達目睹驚天背叛時倒抽一口氣的震撼感！"
+          }
+        },
+        {
+          "speaker": "ヴァルカン大公",
+          "role": "展開黑龍雙翼與王妃並肩迎戰的北境龍帝",
+          "avatar": "🔥",
+          "stage": "【第20幕・星雪雙聖共鳴！迎向教廷最終決戰】暗黑血霧吞噬帝都長空！ヴァルカン大公長劍出鞘，漆黑龍焰與エレノア的純金聖光交織沖天，兩人並肩迎向最終決戰！",
+          "segments": [
+            "君と共に闇へ立ち向かえる日がどれほど",
+            "",
+            "。今こそ教廷との",
+            "をつけよう！"
+          ],
+          "slotOrder": [
+            "vocab",
+            "grammar",
+            "vocab2"
+          ],
+          "fullRuby": "<ruby>君<rt>きみ</rt></ruby>と<ruby>共<rt>とも</rt></ruby>に<ruby>闇<rt>やみ</rt></ruby>へ<ruby>立<rt>た</rt></ruby>ち<ruby>向<rt>む</rt></ruby>かえる<ruby>日<rt>ひ</rt></ruby>がどれほど<ruby>誇<rt>ほこ</rt></ruby>らしいことか。<ruby>今<rt>いま</rt></ruby>こそ<ruby>教廷<rt>きょうてい</rt></ruby>との<ruby>決着<rt>けっちゃく</rt></ruby>をつけよう！",
+          "fullPlain": "君と共に闇へ立ち向かえる日がどれほど誇らしいことか。今こそ教廷との決着をつけよう！",
+          "zh": "能與妳並肩迎戰這片黑暗的日子，是多麼令人感到驕傲啊！現在就與教廷做個徹底了結吧！",
+          "ng": "第1拍「驕傲自豪的（ほこらしい）」；第2拍 N2 強烈感嘆「多麼地～啊（どれほど～ことか）」；第3拍「了結決斷（けっちゃく）」！",
+          "vocab": {
+            "id": "v_dk2_20_hokorashii",
+            "word": "誇らしい",
+            "reading": "ほこらしい",
+            "pos": "い形容詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "驕傲的、引以為豪的",
+            "conjHint": "讀作 ほこらしい",
+            "answer": "誇らしい",
+            "distractors": [
+              "恨めしい",
+              "痛ましい",
+              "騒がしい"
+            ]
+          },
+          "vocab2": {
+            "id": "v_dk2_20_kecchaku",
+            "word": "決着",
+            "reading": "けっちゃく",
+            "pos": "名詞・する動詞（N1）",
+            "level": "N1",
+            "isKeigo": false,
+            "meaning": "了結、最終定案勝負",
+            "conjHint": "決着をつける＝做個徹底了結",
+            "answer": "決着",
+            "distractors": [
+              "定着",
+              "到着",
+              "密着"
+            ]
+          },
+          "grammar": {
+            "id": "g_n2_koto_ka",
+            "pattern": "どれほど〜ことか／どんなに〜ことか",
+            "level": "N2",
+            "isKeigo": false,
+            "family": "深情詠嘆",
+            "meaning": "是多麼地～啊！（強烈感嘆）",
+            "connection": "疑問詞…普通形（な形な）＋ことか",
+            "answer": "ことか",
+            "distractors": [
+              "ものか",
+              "わけか",
+              "はずか"
+            ],
+            "nuance": "「どれほど〜ことか」搭配強強聯手迎戰前夕的熱血宣言，中卷帥氣收官！"
+          }
+        }
+      ],
+      "recap": [
+        {
+          "q": "「エレノアは北境の象徴であるのみならず、最愛の妻だ」中 N3「〜のみならず」的意思是？",
+          "answer": "不僅～而且～（書面莊重版だけでなく）",
+          "options": [
+            "不僅～而且～（書面莊重版だけでなく）",
+            "儘管～卻仍然～",
+            "與其～不如～",
+            "既然～就必須～"
+          ],
+          "explain": "「〜のみならず」是比「だけでなく」更莊嚴霸氣的書面遞進句型！"
+        },
+        {
+          "q": "「大司教の取引を承諾しようかすまいか」中 N2「〜ようか〜まいか」傳達的心情是？",
+          "answer": "到底要不要～呢（內心猶豫掙扎）",
+          "options": [
+            "到底要不要～呢（內心猶豫掙扎）",
+            "不管～還是不～都一樣",
+            "絕不再～（堅定決心）",
+            "剛一～就立刻～"
+          ],
+          "explain": "注意區分「ようか〜まいか（猶豫要不要）」與 N1「ようが〜まいが（不管做不做都沒差）」！"
+        },
+        {
+          "q": "「永遠の誓いと祈りを込めて、この銀剣を授けよう」中 N2「〜を込めて」表示？",
+          "answer": "傾注～、懷著滿滿情感",
+          "options": [
+            "傾注～、懷著滿滿情感",
+            "以～為開端接連發生",
+            "無視～不顧後果",
+            "不管～全都包含"
+          ],
+          "explain": "感情名詞（愛・誓い・祈り・感謝）＋を込めて，是表達深情寄託的必學句型！"
+        }
+      ]
+    }
+  ]
+}

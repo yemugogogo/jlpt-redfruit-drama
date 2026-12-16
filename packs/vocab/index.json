@@ -1,0 +1,41 @@
+{
+  "version": "8.0.0",
+  "totalVocab": 6731,
+  "levels": [
+    {
+      "level": "N1",
+      "file": "packs/vocab/n1.json",
+      "count": 1852,
+      "volumesCount": 93,
+      "sizeKB": 1065.3
+    },
+    {
+      "level": "N2",
+      "file": "packs/vocab/n2.json",
+      "count": 1546,
+      "volumesCount": 78,
+      "sizeKB": 880.1
+    },
+    {
+      "level": "N3",
+      "file": "packs/vocab/n3.json",
+      "count": 1393,
+      "volumesCount": 70,
+      "sizeKB": 715.5
+    },
+    {
+      "level": "N4",
+      "file": "packs/vocab/n4.json",
+      "count": 894,
+      "volumesCount": 45,
+      "sizeKB": 389.6
+    },
+    {
+      "level": "N5",
+      "file": "packs/vocab/n5.json",
+      "count": 1046,
+      "volumesCount": 53,
+      "sizeKB": 310.4
+    }
+  ]
+}
